@@ -32,8 +32,7 @@ BAYS = [
 MAP_ICON = (10482, 150661, -20791)   # CarSeller4_2 (Car Dealer, Seoguipo Luxury Cars)
 GARAGE = (10371, 152235, -20895, -295.0)   # GarageActorBP3_2: the working garage behind the showroom
 DEALERS = {   # tag: (showroom spec, actor prefix, map label, cars, output)
-    "nfs": ("showroom.txt", "NFSD", "NFS", ["PS_350Z", "PS_SUPRA", "PS_ELISE", "PS_997TT", "PS_SKYLINE", "PS_SHELBY67",
-                                           "PS_CHALLENGER71", "PS_CHEVELLE", "PS_VIPER", "HEAT_RX7"], "spots_nfs.txt"),
+    "nfs": ("showroom.txt", "NFSD", "NFS", ["PS_SHELBY67", "PS_CHALLENGER71", "PS_CHEVELLE", "HEAT_RX7"], "spots_nfs.txt"),   # 2026-12-13: PS 350Z/Supra/Elise/997TT/Skyline/Viper removed (MW twins)
     "mw": ("showroom_mw.txt", "MWD", "MOST WANTED", ["MW_SUPRA", "MW_VIPER", "MW_ELISE", "MW_M3GTR", "MW_993RWB", "MW_350Z", "MW_997TT", "MW_SKYLINE", "MW_CLIO", "MW_CORVETTE"], "spots_mw.txt"),
 }
 
@@ -43,7 +42,7 @@ def main():
     showroom, pre, _, CARS, out_name = DEALERS[tag]
     # EXCLUDE_CARS=HEAT_RX7,...: leave cars out (release builds of the friends' pack / server without a work-in-progress car)
     CARS = [c for c in CARS if c not in os.environ.get("EXCLUDE_CARS", "").split(",")]
-    ver = {"nfs": "v6", "mw": "v16"}[tag]   # new name = fresh display car (dealer cars are saved with the world)
+    ver = {"nfs": "v7", "mw": "v16"}[tag]   # new name = fresh display car (dealer cars are saved with the world)
     (px, py, pz), (tx, ty, tz, tyaw) = transform(showroom)
     parts = {}
     for line in open(os.path.join(HERE, "..", "spots.txt")):

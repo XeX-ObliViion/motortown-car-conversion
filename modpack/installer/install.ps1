@@ -79,7 +79,7 @@ try {
     }
     if ($copied) { Write-Host "`nDone: $copied file(s) installed. Start Motor Town, click ALLOW, then restart it once." }
     else { Write-Host "`nAlready up to date." }
-    Write-Host "Still needed once (from Nexus, see README): More Tuning; recommended: Maja's Motor Works + Wheel Works."
+    Write-Host "Also needed (from Nexus, see README): DataTable Framework 1.9 and More Tuning 3.2. Remove old Maja's Motor Works, Trailer Works and AusV paks, they crash Motor Town 0.7.21."
 } catch {
     Write-Host "`nINSTALL FAILED: $($_.Exception.Message)"
 }

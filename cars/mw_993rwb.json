@@ -71,7 +71,7 @@
      14,
      -13.5,
      100,
-     20.5,
+     26,
      13.5,
      114
     ]
@@ -99,6 +99,80 @@
       0.991
      ],
      "note": "3D needle (small dials)"
+    }
+   ],
+   "recolor_boxes": [
+    {
+     "dialtexels": true,
+     "from": "Tex_993_INTERIOR",
+     "to": "Tex_993_INTERIOR",
+     "uv": [
+      0.773,
+      0.805
+     ],
+     "box": [
+      20,
+      0,
+      10,
+      42,
+      14,
+      48
+     ],
+     "uv_box": [
+      0.556,
+      0.555,
+      0.986,
+      0.985
+     ],
+     "note": "centre-console faces share the tach dial texels: showed tach markings after the dial redraw"
+    },
+    {
+     "dialtexels": true,
+     "from": "Tex_993_INTERIOR",
+     "to": "Tex_993_INTERIOR",
+     "uv": [
+      0.773,
+      0.805
+     ],
+     "box": [
+      20,
+      52,
+      15,
+      65,
+      72,
+      60
+     ],
+     "uv_box": [
+      0.026,
+      0.19,
+      0.286,
+      0.45
+     ],
+     "note": "door speakers share the fuel/temp dial texels: showed dial markings (user 2026-11-27)"
+    },
+    {
+     "dialtexels": true,
+     "from": "Tex_993_INTERIOR",
+     "to": "Tex_993_INTERIOR",
+     "uv": [
+      0.773,
+      0.805
+     ],
+     "box": [
+      20,
+      52,
+      15,
+      65,
+      72,
+      60
+     ],
+     "uv_box": [
+      0.388,
+      0.27,
+      0.648,
+      0.53
+     ],
+     "note": "door speakers share the fuel/temp dial texels: showed dial markings (user 2026-11-27)"
     }
    ]
   },
@@ -768,12 +842,12 @@
    {
     "name": "SteeringWheel",
     "loc": [
-     26.89,
-     -30.58,
+     24.78,
+     -31.0,
      67.92
     ],
     "rot": [
-     -11.47,
+     -14.63,
      0,
      0
     ]
@@ -848,53 +922,53 @@
    {
     "name": "Niddle_Speed",
     "loc": [
-     15.49,
-     10.38,
-     8.347
+     17.047,
+     10.8,
+     9.721
     ],
     "rot": [
      0.0,
      -90.0,
-     -88.97
+     -92.13
     ]
    },
    {
     "name": "Niddle_RPM",
     "loc": [
-     15.48,
-     -0.34,
-     8.141
+     17.05,
+     0.08,
+     9.515
     ],
     "rot": [
      0.0,
      -90.0,
-     -88.97
+     -92.13
     ]
    },
    {
     "name": "Niddle_Fuel",
     "loc": [
-     15.486,
-     -21.2,
-     8.315
+     17.045,
+     -20.78,
+     9.689
     ],
     "rot": [
      0.0,
      -90.0,
-     -88.97
+     -92.13
     ]
    },
    {
     "name": "Niddle_Temp",
     "loc": [
-     15.486,
-     -11.8,
-     8.264
+     17.048,
+     -11.38,
+     9.639
     ],
     "rot": [
      0.0,
      -90.0,
-     -88.97
+     -92.13
     ]
    }
   ],
@@ -1174,11 +1248,12 @@
    "socket": "SteeringWheel",
    "align_x": true,
    "pivot": [
-    26.892449999999997,
-    -30.581950000000003,
+    24.77765,
+    -31.001399999999997,
     67.91985000000001
    ],
-   "tilt_deg": 11.47
+   "tilt_deg": 14.63,
+   "static_behind": 7
   }
  },
  "overlay_textures": {

@@ -27,3 +27,8 @@ Only the **host** (single player, or whoever hosts the session) or a **server ad
 ## Status
 - Verified at the main menu on 2026-10-19: the overlay draws, F8 toggles it, and the Lua mod reads 171 vehicle rows.
 - Not yet tested in a world: spawning and removing.
+
+## Wash Car
+F8 > Admin > My car > Wash Car opens a short native wash volume on the current vehicle in single-player. Stay parked for three seconds and keep clear of other vehicles. It does not run in multiplayer.
+
+The Wash Car button is also available to existing admins on a dedicated server running the matching MTAdminServer update. The server accepts no target arguments; it checks that the admin is parked in their own car with adequate clearance. Ordinary players cannot start a wash through F8.

@@ -508,8 +508,11 @@ def build(build_dir):
             slot_materials[slot] = mi
             log("glow instance %s (texture %s, glow %s)" % (mi_path, e["texture_slot"], e.get("glow")))
     # meshes
+    wheels_only = bool(os.environ.get("PSCAR_WHEELS_ONLY"))   # wheel-only fixes: keep the already-imported body etc.
     for mesh in car["meshes"]:
         dest = mesh.get("dest", model_dir)
+        if wheels_only and dest != "/Game/Cars/Parts/Wheels":
+            continue
         opts = unreal.FbxImportUI()
         opts.import_mesh = True
         opts.import_materials = False

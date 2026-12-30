@@ -157,6 +157,81 @@ def set_vector(prop, xyz):
 
 
 
+def _loc_of(e):
+    p = find_prop(e, "RelativeLocation")
+    if not p:
+        return None
+    v = p["Value"][0]["Value"] if isinstance(p["Value"], list) else p["Value"]
+    return [v["X"], v["Y"], v["Z"]]
+
+
+def _set_loc(d, e, xyz):
+    """Set a component's RelativeLocation, adding the property when the export inherits it (no tag of its own)."""
+    p = find_prop(e, "RelativeLocation")
+    if p is None:
+        tmpl = next(find_prop(x, "RelativeLocation") for x in d["Exports"] if find_prop(x, "RelativeLocation"))
+        p = copy.deepcopy(tmpl)
+        e.setdefault("Data", []).append(p)
+    set_vector(p, xyz)
+
+
+def seat_fix_rhd(d, bp):
+    """(1) Passenger cameras: the game puts a passenger's view at the seat + the base car's own head offset
+    (base CockpitCamera - base DriverSeat, e.g. Zino (-21, 3, 70)), not at our cockpit camera. Our seats sit lower and
+    further forward of the eye than the base's, so passengers looked out from behind their own headrest near the floor
+    (user 2026-11-26). Front passenger seats go to the driver's eye mirrored, minus that offset.
+    (2) Right-hand drive: getting in on the driver's (right) side put you in the passenger seat. The seat you enter
+    comes from the door's DoorType (Zino/Vista doors) or the Driver/PassengerSeatInteractionSphere you face (Fortem,
+    Magis: no doors) -> both swapped when the driver seat is at +y."""
+    ex = {str(e.get("ObjectName")): e for e in d["Exports"]}
+    seats, eye = bp.get("seats", {}), bp.get("cockpit_camera")
+    drv = seats.get("DriverSeat_GEN_VARIABLE")
+    bcam, bdrv = _loc_of(ex.get("CockpitCamera", {})), _loc_of(ex.get("DriverSeat_GEN_VARIABLE", {}))
+    if eye and drv and bcam and bdrv and bp.get("passenger_rule", True):   # off: the spec's own seats are used as given
+        drivers_too = bp.get("seats_from_eye", False)   # drivers: opt-in until verified in game on the 350Z
+        # The seated character's head sits at seat + (base CockpitCamera - base DriverSeat) - the base car's own design
+        # (Zino (-21.3, 2.9, 70.5)). F6 probe + user screenshot 2026-11-26: with seat = eye + (3, 0, -79) the MW 350Z
+        # driver's head was at the headrest (x -45.7, z 80) behind/below the camera (-27.6, 90.7): body "inside" the seat.
+        # Driver + front-row seats go to eye - offset (passengers mirrored); front-row seats on the driver's side
+        # (two-seaters' spare seats) take the driver's spot.
+        off = [bcam[k] - bdrv[k] for k in range(3)]
+        dnew = [round(eye[0] - off[0], 1), drv[1], round(eye[2] - off[2], 1)]
+        for n, loc in list(seats.items()):
+            if n == "DriverSeat_GEN_VARIABLE" or (abs(loc[0] - drv[0]) < 25 and loc[1] * drv[1] > 0):
+                if not drivers_too:
+                    continue
+                new = list(dnew)
+            elif abs(loc[0] - drv[0]) < 25 and loc[1] * drv[1] < 0:
+                # MEASURED twice (F6 probe + user screenshots, 350Z 2026-11-26): a passenger's view = seat + 53.6 cm
+                # straight up. The base-offset guess put the view 21 cm too far forward (into the wheel).
+                new = [round(eye[0], 1), loc[1], round(eye[2] - 53.6, 1)]
+            else:
+                continue
+            if new != loc:
+                print("  %s: %s -> %s (head at the eye, base offset %s)" % (n, loc, new, [round(v, 1) for v in off]))
+                seats[n] = new
+    if not drv or drv[1] <= 0:
+        return
+    sp = bp.get("set_props", {})
+    for side, role in (("LeftDoor_GEN_VARIABLE", "PassengerDoor"), ("RightDoor_GEN_VARIABLE", "DriverDoor")):
+        pr = find_prop(ex[side], "DoorType") if side in ex else None
+        if pr is not None and "DoorType" not in sp.get(side, {}):
+            pr["Value"] = role
+            if role not in d["NameMap"]:
+                d["NameMap"].append(role)
+            print("  RHD: %s DoorType = %s" % (side, role))
+    ds, ps = ex.get("DriverSeatInteractionSphere"), ex.get("PassengerSeatInteractionSphere")
+    if ds is not None and ps is not None:
+        known = _loc_of(ps) or _loc_of(ds)
+        if known and abs(known[1]) > 1:
+            y = abs(known[1])
+        else:   # Vista/Tuscan/Raton keep both at the default; doors decide there
+            return
+        _set_loc(d, ds, [known[0], y, known[2]])
+        _set_loc(d, ps, [known[0], -y, known[2]])
+        print("  RHD: seat interaction spheres driver y +%.0f / passenger y -%.0f" % (y, y))
+
+
 def _imp(d, path, cls, cls_pkg="/Script/Engine"):
     """Package + object import for an asset path; returns the object import index."""
     obj = path.rsplit("/", 1)[1]
@@ -252,8 +327,13 @@ def clone_blueprint(spec, work, out_root):
                         if p["Value"] not in d["NameMap"]:
                             d["NameMap"].append(p["Value"])
                         print("  gauge %s text -> %s" % (key, p["Value"]))
-                    if want and p["Name"] == "MaxValue":
+                    if want and "max" in want and p["Name"] == "MaxValue":
                         print("  gauge %s max %s -> %s" % (key, p["Value"], want["max"])); p["Value"] = float(want["max"])
+                    # source dial art with its own sweep (C6: tach 225..45 deg): needle start/end angles (deg clockwise
+                    # from 3 o'clock, the bases use 140..400) and min value
+                    for k_, prop in (("start", "NiddleStartDegree"), ("end", "NiddleEndDegree"), ("min", "MinValue")):
+                        if want and k_ in want and p["Name"] == prop:
+                            print("  gauge %s %s %s -> %s" % (key, prop, p["Value"], want[k_])); p["Value"] = float(want[k_])
                     if p["Name"] == "NiddleMeshScale" and key in spec.get("needle_scales", {}):
                         # per-car needle size: 85% of that dial's measured radius (the game needle is 4.39 cm long,
                         # the small one 2.2 cm; bases scaled them 1.0 or 0.5 whatever the dial size)
@@ -328,6 +408,12 @@ def clone_blueprint(spec, work, out_root):
                 e["Data"] = [p for p in e["Data"] if p["Name"] != "DashboardAttachSocketName"] + [tmpl]
                 print("  Dashboard: DashboardAttachSocketName -> None (car-space sockets)")
     if "SteeringWheel" in spec.get("extract", {}):
+        # base SteeringOffsetX (Zino -7, Fortem -12, ...) slides the wheel back off our socket = wheel floating
+        # in front of the seat, gap to the column (user 2026-12-12, every Zino/Fortem/Magis/Cora port)
+        for e in d["Exports"]:
+            if any(p.get("Name") == "SteeringOffsetX" for p in e.get("Data", [])):
+                e["Data"] = [p for p in e["Data"] if p.get("Name") != "SteeringOffsetX"]
+                print("  SteeringOffsetX removed (wheel sits on its socket)")
         # the StaticMesh import inside the steering wheel package is named after the base car too
         for imp in d["Imports"]:
             outer = imp.get("OuterIndex", 0)
@@ -431,6 +517,7 @@ def clone_blueprint(spec, work, out_root):
     wheel_locs = {"Wheel0": (w["front_x"], w["half_track"], w["z"]), "Wheel1": (w["front_x"], -w["half_track"], w["z"]),
                   "Wheel2": (w["rear_x"], rt, rz), "Wheel3": (w["rear_x"], -rt, rz)}
     bp = spec.get("blueprint", {})
+    seat_fix_rhd(d, bp)
     # MW-style handling (user, 2026-10-31): every port rides much stiffer than the base car; springs, dampers and
     # anti-roll bars are scaled on the blueprint so the garage's Spring/Damper parts still multiply on top
     susp = dict(SUSPENSION, **spec.get("suspension", {}))
@@ -557,7 +644,7 @@ def clone_blueprint(spec, work, out_root):
                 d["NameMap"].append(n_)
         print("  CDO %s = %s" % (prop, val))
     if spec.get("drivetrain") == "awd":
-        make_awd(d, work)
+        make_awd(d, work, class_vars=spec.get("awd_class_vars", True))
     elif spec.get("drivetrain") == "rwd":
         make_rwd(d)
     extra = spec.get("extra_mesh_imports") or []
@@ -625,7 +712,7 @@ def make_rwd(d):
     print("  RWD: %s <- Transmission, front wheels undriven, %s/%s nodes removed (%d)" % (rear_name, centre_name, front_name, len(gone)))
 
 
-def make_awd(d, work):
+def make_awd(d, work, class_vars=True):
     """All-wheel drive on a RWD base blueprint, wired like the game's Neo: the base's 'Differential' (fed by the
     Transmission) becomes the centre diff (CenterLSD), new components DifferentialF (FrontLSD, LinkGearRatio -1) and
     DifferentialR (RearLSD) hang off it, front wheels drive through DifferentialF, rear wheels through DifferentialR.
@@ -689,9 +776,10 @@ def make_awd(d, work):
                 p["Value"].append(q)
         scs["CreateBeforeSerializationDependencies"] = scs.get("CreateBeforeSerializationDependencies", []) + [n_i]
         cdo["SerializationBeforeSerializationDependencies"] = cdo.get("SerializationBeforeSerializationDependencies", []) + [t_i, n_i]
-        lp = copy.deepcopy(next(p for p in cls["LoadedProperties"] if p["Name"] == "Differential"))
-        lp["Name"] = comp
-        cls["LoadedProperties"].insert(0, lp)
+        if class_vars:   # spec awd_class_vars false: MW 997 (Fortem) CDO became unreadable with them -> game crash (2026-11-28)
+            lp = copy.deepcopy(next(p for p in cls["LoadedProperties"] if p["Name"] == "Differential"))
+            lp["Name"] = comp
+            cls["LoadedProperties"].insert(0, lp)
     # wheels: 0/1 front through DifferentialF, 2/3 rear through DifferentialR; the right-hand wheel of each axle mirrored
     tmpl = None
     for e in ex:
@@ -1595,12 +1683,12 @@ def psi_turbo(psi):
     # at 51.5 psi (2026-10-22).
     gain = 0.08 * psi
     return {"Turbocharger": {"BaseTorqueMultiplier": round(1.0 + 0.6 * gain, 4), "TorqueMultiplier": round(1.0 + gain, 4),
-                             "TurbineAspectRatio": round(1.0 + 0.01 * psi, 3), "IntakePressureMultiplier": 0.99,
+                             "TurbineAspectRatio": 1.0, "IntakePressureMultiplier": 0.99,
                              "HeatingMultiplier": round(1.0 + 0.012 * psi, 4), "FuelConsumptionMultiplier": round(1.0 + 0.02 * psi, 4),
-                             "TurbineWeight": round(20.0 + 0.15 * psi, 2)}}
+                             "TurbineWeight": 10.0}}   # small light turbine at every psi: 1+0.01psi / 20+0.15psi kg never reached full boost at 58 psi (Evo, 2026-12-13)
 
 
-PSI_STEPS = [x / 2 for x in range(2, 104)]          # 1.0 .. 51.5 psi in 0.5 steps
+PSI_STEPS = [x / 2 for x in range(2, 213)]          # 1.0 .. 106 psi in 0.5 steps (51.5 until 2026-12-13)
 psi_row = lambda psi: "PS_Boost_%03dpsi" % round(psi * 10)   # 14.5 psi -> PS_Boost_145psi (no trailing digits: FName would split them off) (the F8 menu uses the same names)
 # The adjustable turbo is the only one sold in the garage; buying it unlocks the PSI picker in the F8 menu, which swaps
 # the part to one of the hidden PSI rows below.

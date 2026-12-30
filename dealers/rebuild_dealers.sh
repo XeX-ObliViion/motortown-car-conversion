@@ -25,7 +25,7 @@ fi
 # full mappings (incl. blueprint structs, dumped on the local server with DumpUSMAP): without them the light vendor,
 # spotlights and car lift are unreadable raw exports and get left out
 USMAP="$(cygpath -w ~/mt-work/MotorTown-full.usmap)"
-export DOTNET_ROOT="$(cygpath -w ~/tools/dotnet8)"
+# .NET 10 is installed machine-wide since the 2026-12-14 reset (the old ~/tools/dotnet8 DOTNET_ROOT is gone)
 w() { cygpath -w "$1"; }
 rm -rf "$WORK"; mkdir -p "$WORK/src" "$WORK/tmp" "$WORK/stage/MotorTown/Content/Maps/Jeju"
 for ext in umap uexp; do

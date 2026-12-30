@@ -127,7 +127,7 @@ s["gauge_faces"] = {T + "INTERIOR": [
      "line_step": 0.25, "start": 210, "end": 330, "font": 0.4, "labels": {"0": "E", "1": "F"}},
     {"center": [0.252, 0.295], "radius": 0.021, "min": 40, "max": 120, "text_step": 80, "line_step": 20, "start": 30,
      "end": 150, "font": 0.4, "labels": {"40": "C", "120": "H"}, "red_from": 110}]}
-s["gauge_ranges"] = {"RPM": {"max": 8}, "Speed": {"max": 180}}
+s["gauge_ranges"] = {"RPM": {"max": 8}, "Speed": {"max": 180, "value_scale": 1.609344}}   # mph face: the game feeds km/h
 # ---- liveries: full-body vinyl sets only (user) ----
 BL = ["01RAZORCALLAHAN", "02TUROSATO", "03RONNIEMCCREA", "04JOEVEGA", "05WESALLEN", "06HECTORDOMINGO", "07KIRANAZAKATO",
       "08JADEBARRETT", "09PIERREDUPONT", "10KARLSMIT", "11LOUPARK", "12ISABELDIAZ", "13VICTORVASQUEZ", "14VINCEKILIC",

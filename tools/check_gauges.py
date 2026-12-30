@@ -36,7 +36,8 @@ def blockers(pt):
     e1 = ALL[:, 1] - ALL[:, 0]; e2 = ALL[:, 2] - ALL[:, 0]; h = np.cross(d, e2); det = (e1 * h).sum(1)
     okd = np.abs(det) > 1e-9; inv = np.where(okd, 1 / np.where(okd, det, 1), 0)
     s_ = eye - ALL[:, 0]; u = (s_ * h).sum(1) * inv; q = np.cross(s_, e1); v = (q @ d) * inv; t = (e2 * q).sum(1) * inv
-    return int(((u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0.5) & (t < L - 0.8) & okd).sum())
+    front = (np.cross(e1, e2) @ -d) > 0        # the game culls back faces (2026-11-27: 993 hub-cap backs counted)
+    return int(((u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0.5) & (t < L - 0.8) & okd & front).sum())
 
 
 ok = True
@@ -51,7 +52,9 @@ for tslot, faces in spec.get("gauge_faces", {}).items():
             for p, uv in zip(P, U):
               # compare inside one texture tile: AC meshes keep their UVs whole tiles away (v 1..2 up to 5..6)
               uv = uv - np.floor(uv.min(0) + 1e-6)
-              for q in (np.array([u, 1 - row]),):
+              # the exact centre may be a small hub hole (AC needle cap left out, R34 temp): the face around it counts
+              for q in [np.array([u, 1 - row])] + [np.array([u + r_ * np.cos(a_), 1 - row + r_ * np.sin(a_)])
+                                                   for r_ in (0.02, 0.04) for a_ in np.linspace(0, 2 * np.pi, 8, endpoint=False)]:
                 b = bary(q, *uv)
                 if b is None or (b < -1e-4).any():
                     continue

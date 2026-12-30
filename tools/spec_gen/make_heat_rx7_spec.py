@@ -161,7 +161,7 @@ spec = {
         "cdo_names": {"BodyMaterialName": "Body"}},   # pods painted natively (Panther route; Magis paint slot = Body)
     "extract": {"SteeringWheel": {"from": "Body", "center": [12.5, 40.0, 56.5], "radius": 18.5, "x_range": [-4, 30],
                                   "uv_box": [-99, -99, 99, 99], "uv_slots": ["Tex_HeatSteer"],
-                                  "socket": "SteeringWheel", "align_x": True}},
+                                  "socket": "SteeringWheel", "align_x": True, "static_behind": 7}},
     "dashboard": {"sockets": [
         {"name": "Niddle_RPM", "loc": [25.93, 38.86, 61.43], "rot": [0, -90, -90]},
         {"name": "Niddle_Speed", "loc": [26.57, 49.85, 58.62], "rot": [0, -90, -90]},

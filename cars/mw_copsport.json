@@ -526,49 +526,6 @@
      99
     ]
    ],
-   "inner_skin": {
-    "boxes": [
-     [
-      -160,
-      60,
-      40,
-      90,
-      110,
-      125
-     ],
-     [
-      -160,
-      40,
-      80,
-      0,
-      110,
-      125
-     ],
-     [
-      25,
-      45,
-      75,
-      90,
-      110,
-      125
-     ],
-     [
-      30,
-      0,
-      95,
-      90,
-      110,
-      125
-     ]
-    ],
-    "slot": "Tex_CORVETTE_INTERIOR",
-    "uv": [
-     0.238,
-     0.965
-    ],
-    "inset": 0.0,
-    "note": "black backs for single-sided cabin sides/pillars/roof edge seen through the windows (user 2026-11-06); uv = black texel of the MW interior atlas (never Bottom: M_Body_Bottom is light beige); flush (an inset poked out at corners)"
-   },
    "recolor_boxes": [
     {
      "from": "Bottom",
@@ -648,6 +605,76 @@
       67
      ],
      "note": "cluster hood lip 8-10 cm in front of the dials: crossed the dials from our eye height (user 2026-11-06)"
+    }
+   ],
+   "inner_skin_replaced": {
+    "boxes": [
+     [
+      -160,
+      60,
+      40,
+      90,
+      110,
+      125
+     ],
+     [
+      -160,
+      40,
+      80,
+      0,
+      110,
+      125
+     ],
+     [
+      25,
+      45,
+      75,
+      90,
+      110,
+      125
+     ],
+     [
+      30,
+      0,
+      95,
+      90,
+      110,
+      125
+     ]
+    ],
+    "slot": "Tex_CORVETTE_INTERIOR",
+    "uv": [
+     0.238,
+     0.965
+    ],
+    "inset": 0.0,
+    "note": "black backs for single-sided cabin sides/pillars/roof edge seen through the windows (user 2026-11-06); uv = black texel of the MW interior atlas (never Bottom: M_Body_Bottom is light beige); flush (an inset poked out at corners)"
+   },
+   "extra_tris": [
+    {
+     "file": "cars/fill/mw_copsport_glass.json",
+     "slot": "Tex_CORVETTE_MISC",
+     "uv": [
+      0.492,
+      0.164
+     ]
+    },
+    {
+     "file": "cars/fill/mw_copsport_frit.json",
+     "slot": "Tex_CORVETTE_MISC",
+     "uv": [
+      0.492,
+      0.164
+     ]
+    },
+    {
+     "file": "cars/fill/mw_copsport_lining.json",
+     "slot": "Tex_CORVETTE_MISC",
+     "uv": [
+      0.492,
+      0.164
+     ],
+     "note": "dark lining of culled panel faces seen through cabin slits (tools/cockpit_patch.py --lining)"
     }
    ]
   },
@@ -2081,5 +2108,26 @@
    94.62,
    73.09
   ]
+ },
+ "exterior_check": {
+  "dark": {
+   "slot": "Tex_CORVETTE_MISC",
+   "uv": [
+    0.492,
+    0.164
+   ]
+  }
+ },
+ "vertex_moves": "cars/fix/mw_copsport_moves.json",
+ "fix_tris": "cars/fix/mw_copsport.json",
+ "lining": {
+  "slot": "Tex_CORVETTE_MISC",
+  "uv": [
+   0.492,
+   0.164
+  ],
+  "z_min": -50.0,
+  "inset": 0.3,
+  "_sgn": 1.0
  }
 }

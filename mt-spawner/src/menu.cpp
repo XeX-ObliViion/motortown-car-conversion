@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstdio>
+#include <ctime>
 #include <cstring>
 #include <map>
 #include <set>
@@ -111,13 +112,90 @@ bool tuning_sent;           // what Lua was last told about the Tuning tab
 ULONGLONG g_menu_drawn_at;  // menu hidden (F8) = tab not visible either
 
 // ProStreet-style popup for the driving-style combo (hud=) and the banked XP / crash line (hud2=), top centre.
+// PSHeat writes a short-lived local snapshot. Keep race and driving-style text independent.
+struct HeatView {
+    int level = 0, score = 0, remaining = 0, duration = 0;
+    std::string phase;
+};
+const HeatView& ReadHeat() {
+    static HeatView view;
+    static ULONGLONG next = 0;
+    static time_t last = 0;
+    auto now = GetTickCount64();
+    if (now < next) return view;
+    next = now + 200;
+    static const std::wstring path = [] {
+        wchar_t buf[MAX_PATH] = {};
+        GetEnvironmentVariableW(L"LOCALAPPDATA",buf,MAX_PATH);
+        return std::wstring(buf) + L"\\PSHeat_hud.txt";
+    }();
+    const auto wall = time(nullptr);
+    if (wall < last || wall - last >= 3) view = {};
+    FILE* f = _wfopen(path.c_str(), L"rb");
+    if (!f) return view;
+    char line[128] = {}, phase[16] = {};
+    bool complete = fgets(line, sizeof(line), f) && strchr(line,'\n');
+    fclose(f);
+    long long stamp = 0;
+    HeatView h;
+    if (complete && sscanf(line,"%lld %15s %d %d %d %d",&stamp,phase,&h.level,&h.score,&h.remaining,&h.duration)==6
+        && stamp <= wall && stamp > wall-3 && h.level>=0 && h.level<=5 && h.score>=0 && h.score<=200
+        && h.duration>=0 && h.duration<=60 && h.remaining>=0 && h.remaining<=h.duration) {
+        h.phase=phase;
+        if (h.phase=="hidden") h={};
+        last=stamp;
+        view=h;
+    }
+    return view;
+}
+void DrawHeat() {
+    const auto& h=ReadHeat();
+    if (h.phase.empty()) return;
+    const auto screen=ImGui::GetIO().DisplaySize;
+    const float scale=std::min(screen.x/420.f,std::clamp(screen.y/1080.f,0.78f,2.4f));
+    const float x=std::round(screen.x*0.5f-152*scale), y=std::round(screen.y*0.036f);
+    auto pt=[&](float u,float v){return ImVec2(x+u*scale,y+v*scale);};
+    auto* d=ImGui::GetForegroundDrawList();
+    const bool chase=h.phase=="pursuit", search=h.phase=="search", cool=h.phase=="cooldown";
+    const ImU32 accent=chase?IM_COL32(255,79,60,255):search?IM_COL32(255,187,51,255):
+        cool?IM_COL32(68,211,255,255):h.level?IM_COL32(255,163,70,255):IM_COL32(158,188,205,255);
+    const ImU32 white=IM_COL32(245,248,255,255);
+    auto bar=[&](float a,float b,float c,float e,ImU32 col,float r=0.f){
+        d->AddRectFilled(pt(a,b),pt(c,e),col,r*scale);
+    };
+    auto label=[&](float u,float v,float size,const char* t,ImU32 col,bool right=false){
+        float w=right?ImGui::GetFont()->CalcTextSizeA(size*scale,FLT_MAX,0,t).x/scale:0;
+        d->AddText(ImGui::GetFont(),size*scale,pt(u-w,v),col,t);
+    };
+    bar(0,2,304,67,IM_COL32(0,0,0,100),9);
+    bar(0,0,304,64,IM_COL32(9,15,23,222),9);
+    char left[20],right[36];
+    snprintf(left,sizeof left,"HEAT %d/5",h.level);
+    const char* state=chase?"PURSUIT":search?"SEARCH":cool?"COOLDOWN":h.level?"ON FILE":"CLEAR";
+    if (h.duration) snprintf(right,sizeof right,"%s  %ds",state,h.remaining);
+    else snprintf(right,sizeof right,"%s",state);
+    label(14,8,19,left,white);
+    label(290,8,18,right,accent,true);
+    for(int i=0;i<5;++i){
+        float a=14+i*56.f;
+        bar(a,33,a+52,45,i<h.level?accent:IM_COL32(68,79,92,220),2);
+    }
+    static constexpr int edges[]={0,1,25,55,95,145};
+    float fill=h.duration?float(h.remaining)/h.duration:h.level==5?1.f:
+        float(h.score-edges[h.level])/(edges[h.level+1]-edges[h.level]);
+    bar(14,52,290,55,IM_COL32(75,88,99,200));
+    if(fill>0) bar(14,52,14+276*std::min(fill,1.f),55,accent);
+}
+
 bool HudWantedImpl() {
+    if (!ReadHeat().phase.empty()) return true;
     if (!ipc::Connected()) return false;
     State s = ipc::State();
     return !Get(s, "hud").empty() || !Get(s, "hud2").empty();
 }
 
 void DrawHudImpl() {
+    DrawHeat();
     State s = ipc::State();
     std::string a = Get(s, "hud"), b = Get(s, "hud2");
     if (a.empty() && b.empty()) return;
@@ -335,6 +413,12 @@ void DrawAdminTab(const State& s, bool can, bool host) {
     if (ImGui::Button("Refuel")) ipc::Send("refuel");
     ImGui::SameLine();
     if (ImGui::Button("Flip upright")) ipc::Send("flip");
+    ImGui::SameLine();
+    ImGui::BeginDisabled(!(can && (host || Get(s, "admin") == "1")));
+    if (ImGui::Button("Wash Car")) ipc::Send("wash_car");
+    ImGui::EndDisabled();
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+        ImGui::SetTooltip("Wash your parked car. On a dedicated server this requires admin permissions.");
 
     ImGui::SeparatorText("Player's cars");
     ImGui::BeginDisabled(!picked);
@@ -443,12 +527,12 @@ void DrawTuningTab(const State& s, bool connected, bool in_game) {
     }
     ImGui::Text("Fitted boost: %.1f psi", fitted);
     ImGui::SetNextItemWidth(-ImGui::GetFontSize() * 7);
-    ImGui::SliderFloat("Boost##slider", &psi, 1.0f, 51.5f, "%.1f psi");
+    ImGui::SliderFloat("Boost##slider", &psi, 1.0f, 106.0f, "%.1f psi");
     ImGui::SetNextItemWidth(ImGui::GetFontSize() * 9);
     ImGui::InputFloat("psi##input", &psi, 0.5f, 5.0f, "%.1f");
-    psi = std::clamp(std::round(psi * 2.0f) / 2.0f, 1.0f, 51.5f);
-    const float presets[] = {7.0f, 10.0f, 14.7f, 21.0f, 29.0f, 36.0f, 44.0f, 51.5f};
-    for (int i = 0; i < 8; i++) {
+    psi = std::clamp(std::round(psi * 2.0f) / 2.0f, 1.0f, 106.0f);
+    const float presets[] = {7.0f, 14.7f, 21.0f, 29.0f, 36.0f, 51.5f, 58.0f, 80.0f, 106.0f};
+    for (int i = 0; i < (int)(sizeof presets / sizeof *presets); i++) {
         if (i) ImGui::SameLine();
         char b[16];
         snprintf(b, sizeof b, "%g##p%d", presets[i], i);

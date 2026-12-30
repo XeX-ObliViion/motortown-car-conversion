@@ -5,21 +5,21 @@
  "blueprint": {
   "seats": {
    "DriverSeat_GEN_VARIABLE": [
-    8,
-    -34,
-    -1
+    13.8,
+    -30.6,
+    1.1
    ],
    "PassengerSeat1_GEN_VARIABLE": [
-    8,
-    34,
-    -1
+    13.8,
+    30.6,
+    1.1
    ]
   },
   "components": {
    "RoomMirror_GEN_VARIABLE": [
-    52.5,
-    0,
-    85.7
+    56.32,
+    -0.09,
+    84.43
    ],
    "FrontDomeLightSlot_GEN_VARIABLE": [
     30,
@@ -69,25 +69,25 @@
   },
   "keep_body_materials": 1,
   "cockpit_camera": [
-   8,
-   -34,
-   80
+   10.8,
+   -30.6,
+   80.1
   ],
   "body_mass": 950,
   "component_rotations": {
    "RoomMirror_GEN_VARIABLE": [
-    2.0,
-    18.6,
+    1.8,
+    16.9,
     0
    ],
    "LeftSideMirror_GEN_VARIABLE": [
-    -1.8,
-    12.6,
+    -2.1,
+    15.4,
     0
    ],
    "RightSideMirror_GEN_VARIABLE": [
-    -0.1,
-    -1.6,
+    -0.5,
+    -5.6,
     0
    ]
   }
@@ -105,12 +105,12 @@
    {
     "name": "SteeringWheel",
     "loc": [
-     57.61,
-     -32.27,
-     58.66
+     58.81,
+     -30.58,
+     57.11
     ],
     "rot": [
-     -18.6,
+     -19.32,
      0,
      0
     ]
@@ -186,9 +186,9 @@
    {
     "name": "Niddle_RPM",
     "loc": [
-     91.37,
-     -26.35,
-     59.56
+     90.76,
+     -26.33,
+     59.91
     ],
     "rot": [
      0,
@@ -199,9 +199,9 @@
    {
     "name": "Niddle_Speed",
     "loc": [
-     91.37,
-     -35.54,
-     59.56
+     90.64,
+     -34.84,
+     59.91
     ],
     "rot": [
      0,
@@ -212,9 +212,9 @@
    {
     "name": "Niddle_Fuel",
     "loc": [
-     91.37,
-     -18.63,
-     57.85
+     90.91,
+     -17.83,
+     55.87
     ],
     "rot": [
      0,
@@ -225,9 +225,9 @@
    {
     "name": "Niddle_Temp",
     "loc": [
-     91.37,
-     -30.99,
-     61.36
+     90.86,
+     -20.56,
+     58.87
     ],
     "rot": [
      0,
@@ -263,63 +263,23 @@
    ]
   }
  ],
- "gauge_style": {
-  "face_color": [
-   18,
-   18,
-   20
-  ],
-  "ink": [
-   236,
-   236,
-   232
-  ],
-  "minor_ink": [
-   170,
-   170,
-   170
-  ],
-  "red_color": [
-   225,
-   40,
-   25
-  ],
-  "font_file": "seguisb.ttf",
-  "ring": [
-   [
-    120,
-    120,
-    126
-   ],
-   0.05
-  ],
-  "glow_face": [
-   90,
-   95,
-   105
-  ],
-  "glow_red": [
-   255,
-   40,
-   20
-  ]
- },
  "needle_color": [
   230,
   30,
   25
  ],
  "needle_scales": {
-  "RPM": 0.802,
-  "Speed": 0.685,
-  "Fuel": 0.734,
-  "Temp": 0.567
+  "RPM": 0.62,
+  "Speed": 0.62,
+  "Fuel": 0.3,
+  "Temp": 0.3
  },
  "ai_upscale": [
   "Tex_DIABLO_LOGO"
  ],
  "texture_upscale": {
-  "Tex_DIABLO_LOGO": 8
+  "Tex_DIABLO_LOGO": 8,
+  "Tex_ACDIA_DIALS": 2
  },
  "car": "MW_DIABLOSV",
  "display_name": "Lamborghini Diablo SV (Most Wanted)",
@@ -342,14 +302,64 @@
   "0x78B9B99D": "Bottom",
   "0x2C420D64": "Bottom",
   "0x8FDFC892": "Tex_DIABLO_SKIN4",
-  "0xD2A4A875": "Tex_DIABLO_BADGING"
+  "0xD2A4A875": "Tex_DIABLO_BADGING",
+  "int_leather": "Tex_ACDIA_LEATHER",
+  "int_leather_pf": "Tex_ACDIA_LEATHER",
+  "int_leather_piping": "Tex_ACDIA_LEATHER",
+  "int_leather_black": "Tex_ACDIA_LEATHER",
+  "int_plastic": "Tex_ACDIA_PLASTIC",
+  "int_rubber": "Tex_ACDIA_PLASTIC",
+  "int_metal_black": "Tex_ACDIA_PLASTIC",
+  "int_metal": "Tex_ACDIA_METAL",
+  "int_metal_chrome": "Tex_ACDIA_CHROME",
+  "int_carpet": "Tex_ACDIA_CARPET",
+  "int_plastic_red": "Tex_ACDIA_RED",
+  "int_metal_green": "Tex_ACDIA_GREEN",
+  "int_plastic_green": "Tex_ACDIA_GREEN2",
+  "int_plastic_soft": "Tex_ACDIA_SOFT",
+  "int_carbon": "Tex_ACDIA_CARBON",
+  "steer_leather": "Tex_ACDIA_STEER",
+  "int_stitch": "Tex_ACDIA_STITCH",
+  "icons": "Tex_ACDIA_ICONS",
+  "icons_b": "Tex_ACDIA_ICONSB",
+  "gauges": "Tex_ACDIA_DIALS",
+  "int_seatbelt": "Tex_ACDIA_BELT",
+  "int_speakers": "Tex_ACDIA_GRILLE",
+  "screen": "Tex_ACDIA_SCREEN",
+  "bull_emb": "Tex_ACDIA_BLACK",
+  "steer_stitch": "Tex_ACDIA_BLACK",
+  "steer_shield": "Tex_ACDIA_BADGE",
+  "body_int": "Paint"
  },
  "texture_sources": {
   "Tex_DIABLO_MISC": "0x78B5E315",
   "Tex_DIABLO_LOGO": "0x78B56EBA",
   "Tex_DIABLO_RIM": "0x513BE5D1",
   "Tex_DIABLO_SKIN4": "0x8FDFC892",
-  "Tex_DIABLO_BADGING": "0xD2A4A875"
+  "Tex_DIABLO_BADGING": "0xD2A4A875",
+  "Tex_ACDIA_LEATHER": "baked/DIA_LEATHER.png",
+  "Tex_ACDIA_PLASTIC": "baked/DIA_PLASTIC.png",
+  "Tex_ACDIA_METAL": "baked/DIA_METAL.png",
+  "Tex_ACDIA_CHROME": "baked/DIA_CHROME.png",
+  "Tex_ACDIA_CARPET": "baked/DIA_CARPET.png",
+  "Tex_ACDIA_RED": "baked/DIA_RED.png",
+  "Tex_ACDIA_GREEN": "baked/DIA_GREEN.png",
+  "Tex_ACDIA_GREEN2": "baked/DIA_GREEN2.png",
+  "Tex_ACDIA_SOFT": "baked/DIA_SOFT.png",
+  "Tex_ACDIA_CARBON": "baked/DIA_CARBON.png",
+  "Tex_ACDIA_STEER": "baked/DIA_STEER.png",
+  "Tex_ACDIA_STITCH": "cuciture.dds",
+  "Tex_ACDIA_ICONS": "icons.dds",
+  "Tex_ACDIA_ICONSB": "int_icons_b.dds",
+  "Tex_ACDIA_DIALS": "gauges.dds",
+  "Tex_ACDIA_BELT": "seatbelt.dds",
+  "Tex_ACDIA_GRILLE": "grille1.dds",
+  "Tex_ACDIA_SCREEN": "screen.dds",
+  "Tex_ACDIA_BLACK": "blackmaterial.dds",
+  "Tex_ACDIA_BADGE": "steer_badge.dds",
+  "Tex_ACDIA_SW_STEER": "baked/DIA_STEER.png",
+  "Tex_ACDIA_SW_BLACK": "blackmaterial.dds",
+  "Tex_ACDIA_SW_BADGE": "steer_badge.dds"
  },
  "final_slot_names": {
   "Paint": "Body_0",
@@ -383,6 +393,90 @@
       -165.0,
       168.0
      ]
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/diablo/geo",
+     "prefix": "AC_DIABLO",
+     "xform": {
+      "s": [
+       0.88,
+       0.94,
+       0.88
+      ],
+      "t": [
+       12.7,
+       0.0,
+       -2.75
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "COCKPIT_HR",
+     "skip_groups": [
+      2,
+      4,
+      5,
+      27,
+      33,
+      45,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      64,
+      70
+     ],
+     "note": "out: AC needles + caps (game needles), dial glass, room-mirror glass, cabin-side window layers, frit dots"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/diablo/geo",
+     "prefix": "AC_DIABLO",
+     "part": "STEER_LEATHER",
+     "src_scale": 100.0,
+     "xform": {
+      "t": [
+       6.41,
+       1.96,
+       -10.91
+      ]
+     },
+     "slot": "Tex_ACDIA_SW_STEER"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/diablo/geo",
+     "prefix": "AC_DIABLO",
+     "part": "STEER_STITCH",
+     "src_scale": 100.0,
+     "xform": {
+      "t": [
+       6.41,
+       1.96,
+       -10.91
+      ]
+     },
+     "slot": "Tex_ACDIA_SW_BLACK"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/diablo/geo",
+     "prefix": "AC_DIABLO",
+     "part": "STEER_BADGEB",
+     "src_scale": 100.0,
+     "xform": {
+      "t": [
+       6.41,
+       1.96,
+       -10.91
+      ]
+     },
+     "slot": "Tex_ACDIA_SW_BADGE"
     }
    ],
    "drop_slots": [
@@ -390,32 +484,32 @@
    ],
    "uv_split": [
     {
-     "from": "Tex_DIABLO_LOGO",
+     "from": "Tex_ACDIA_DIALS",
      "to": "Gauges",
      "box": [
-      0.07,
-      0.3,
-      0.4,
-      0.4
+      -2,
+      -2,
+      3,
+      3
+     ],
+     "box3d": [
+      88.38,
+      -47.0,
+      50.05,
+      93.66,
+      -13.16,
+      65.89
      ]
     }
    ],
    "drop_boxes": [
     [
-     81.9,
-     -97,
-     57.9,
-     89.5,
-     -82.5,
-     68.3
-    ],
-    [
-     81.9,
-     82.5,
-     57.9,
-     89.5,
-     97,
-     68.3
+     46.32,
+     -12,
+     76.43,
+     64.32,
+     12,
+     92.43
     ],
     [
      47,
@@ -425,6 +519,41 @@
      11,
      92
     ]
+   ],
+   "drop_outside_shell": {
+    "prefix": [
+     "Tex_ACDIA_"
+    ],
+    "z_min": 84,
+    "note": "headliner / pillar-top / stalk faces poking out of the MW roof (check_pokethru); lower = dash ends + vents at the doors get cut"
+   },
+   "boxes_union": true,
+   "drop_centroid_boxes": {
+    "prefix": [
+     "Tex_ACDIA_"
+    ],
+    "boxes": [
+     [
+      47.32,
+      -17,
+      74.43,
+      68.32,
+      17,
+      92.43
+     ]
+    ],
+    "note": "AC mirror housing faces straddling the vertex box (C6 'C' frame in the windscreen)"
+   },
+   "extra_tris": [
+    {
+     "file": "cars/fill/mw_diablosv_bulkhead.json",
+     "slot": "Tex_ACDIA_PLASTIC",
+     "uv": [
+      0.6078,
+      1.3595
+     ],
+     "note": "solid rear bulkhead behind the seats: engine-cover underside showed through the open rear frame (user 2026-12-11)"
+    }
    ]
   },
   "Wheel_L": {
@@ -951,8 +1080,8 @@
    "recenter": true,
    "counter_rotate": {
     "rot": [
-     -1.8,
-     12.6,
+     -2.1,
+     15.4,
      0
     ]
    }
@@ -984,8 +1113,8 @@
    "recenter": true,
    "counter_rotate": {
     "rot": [
-     -0.1,
-     -1.6,
+     -0.5,
+     -5.6,
      0
     ]
    }
@@ -999,7 +1128,7 @@
   "Wheel_RR": "MW_DIABLOSV_REAR_L"
  },
  "wheels": {
-  "front_x": 130.1,
+  "front_x": 132.3,
   "rear_x": -126.6,
   "half_track": 73,
   "z": 20,
@@ -1148,14 +1277,26 @@
   "RearWing": "MW_DIABLOSV_RearWing_STOCK"
  },
  "emissive_slots": {
-  "Gauges": {
-   "texture_slot": "Tex_DIABLO_LOGO",
-   "glow": 1.5,
-   "mask_from_gauges": true
-  },
   "NeedleGlow": {
    "texture_slot": "Tex_DIABLOSV_NEEDLE",
    "glow": 2.0
+  },
+  "Gauges": {
+   "texture_slot": "Tex_ACDIA_DIALS",
+   "glow": 0.8,
+   "mask_from_gauges": true,
+   "glow_circles": [
+    [
+     0.7206,
+     0.2782,
+     0.085
+    ],
+    [
+     0.907,
+     0.2618,
+     0.085
+    ]
+   ]
   }
  },
  "signal_lamps": [
@@ -1344,7 +1485,7 @@
    "to": "MirrorGlassDup",
    "box": [
     76,
-    93,
+    82,
     54,
     94,
     103,
@@ -1370,107 +1511,236 @@
    ],
    "drop": true,
    "note": "MW floating grey knob; add_shapes puts the real chrome gated shifter there"
+  },
+  {
+   "meshes": [
+    "Body"
+   ],
+   "from": "Tex_DIABLO_LOGO",
+   "to": "OldCabin_Tex_DIABLO_LOGO",
+   "box": [
+    -85,
+    -86,
+    -2,
+    122,
+    86,
+    99
+   ],
+   "drop": true,
+   "centroid": true,
+   "keep_up_above": 84,
+   "old_cabin": true
+  },
+  {
+   "meshes": [
+    "Body"
+   ],
+   "from": "Trim",
+   "to": "OldCabin_Trim",
+   "box": [
+    -85,
+    -86,
+    -2,
+    122,
+    86,
+    99
+   ],
+   "drop": true,
+   "centroid": true,
+   "keep_up_above": 84,
+   "old_cabin": true
+  },
+  {
+   "meshes": [
+    "Body"
+   ],
+   "from": "Bottom",
+   "to": "OldCabin_Bottom",
+   "box": [
+    -60,
+    -70,
+    15,
+    110,
+    70,
+    100
+   ],
+   "drop": true,
+   "keep_up_above": 84,
+   "centroid": true,
+   "old_cabin": true,
+   "note": "MW seats / console sides (the old cabin_remap box)"
   }
  ],
  "extract": {
   "SteeringWheel": {
    "from": "Body",
    "center": [
-    56,
-    -32,
-    60
+    58.83,
+    -30.58,
+    57.11
    ],
-   "radius": 16,
+   "radius": 17.7,
    "x_range": [
-    50,
-    64
+    46.83,
+    70.83
    ],
    "socket": "SteeringWheel",
    "align_x": true,
-   "pivot": [
-    57.61365000000001,
-    -32.2652,
-    58.661150000000006
+   "static_behind": 7,
+   "uv_slots": [
+    "Tex_ACDIA_SW_STEER",
+    "Tex_ACDIA_SW_BLACK",
+    "Tex_ACDIA_SW_BADGE"
    ],
-   "tilt_deg": 18.6,
-   "discard": true,
-   "note": "MW wheel was a blocky Bottom-only ring; add_shapes builds the real car round leather wheel in its place"
+   "pivot": [
+    58.8063,
+    -30.576700000000002,
+    57.10905000000001
+   ],
+   "tilt_deg": 19.32
   }
  },
  "gauge_faces": {
-  "Tex_DIABLO_LOGO": [
+  "Tex_ACDIA_DIALS": [
    {
+    "face_color": [
+     246,
+     246,
+     244
+    ],
+    "ink": [
+     62,
+     10,
+     12
+    ],
+    "minor_ink": [
+     62,
+     10,
+     12
+    ],
+    "red_color": [
+     150,
+     20,
+     20
+    ],
+    "font_file": "arialbd.ttf",
     "center": [
-     0.18,
-     0.345
+     0.5296,
+     0.6478
     ],
     "face": [
-     0.18,
-     0.345,
-     0.026
+     0.5296,
+     0.6478,
+     0.178
     ],
-    "radius": 0.023,
-    "aspect": 1.0,
-    "rotate": 0,
+    "radius": 0.165,
     "min": 0,
     "max": 220,
     "text_step": 40,
     "line_step": 10,
     "start": 140,
     "end": 400,
-    "font": 0.2,
+    "font": 0.24,
+    "number_radius": 0.58,
     "captions": [
      [
       "MPH",
-      0.3,
+      0.42,
       90
      ]
     ],
-    "caption_font": 0.14
+    "caption_font": 0.12
    },
    {
+    "face_color": [
+     246,
+     246,
+     244
+    ],
+    "ink": [
+     62,
+     10,
+     12
+    ],
+    "minor_ink": [
+     62,
+     10,
+     12
+    ],
+    "red_color": [
+     150,
+     20,
+     20
+    ],
+    "font_file": "arialbd.ttf",
     "center": [
-     0.28,
-     0.345
+     0.1791,
+     0.6463
     ],
     "face": [
-     0.28,
-     0.345,
-     0.026
+     0.1791,
+     0.6463,
+     0.178
     ],
-    "radius": 0.023,
-    "aspect": 1.0,
-    "rotate": 0,
+    "radius": 0.165,
     "min": 0,
     "max": 9,
     "text_step": 1,
     "line_step": 0.5,
     "start": 140,
     "end": 400,
-    "red_from": 7.5,
     "font": 0.26,
-    "captions": []
+    "number_radius": 0.6,
+    "red_from": 7.5,
+    "captions": [
+     [
+      "x1000",
+      0.42,
+      90
+     ]
+    ],
+    "caption_font": 0.12
    },
    {
+    "face_color": [
+     246,
+     246,
+     244
+    ],
+    "ink": [
+     62,
+     10,
+     12
+    ],
+    "minor_ink": [
+     62,
+     10,
+     12
+    ],
+    "red_color": [
+     150,
+     20,
+     20
+    ],
+    "font_file": "arialbd.ttf",
     "center": [
-     0.2295,
-     0.3313
+     0.8225,
+     0.5808
     ],
     "face": [
-     0.2295,
-     0.3313,
-     0.017
+     0.8225,
+     0.5808,
+     0.088
     ],
-    "radius": 0.014,
-    "aspect": 1.0,
-    "rotate": 0,
+    "radius": 0.08,
     "min": 40,
     "max": 120,
     "text_step": 80,
     "line_step": 20,
     "start": 210,
     "end": 330,
-    "font": 0.36,
+    "font": 0.5,
+    "number_radius": 0.5,
     "labels": {
      "40": "C",
      "120": "H"
@@ -1478,117 +1748,49 @@
     "red_from": 110
    },
    {
+    "face_color": [
+     246,
+     246,
+     244
+    ],
+    "ink": [
+     62,
+     10,
+     12
+    ],
+    "minor_ink": [
+     62,
+     10,
+     12
+    ],
+    "red_color": [
+     150,
+     20,
+     20
+    ],
+    "font_file": "arialbd.ttf",
     "center": [
-     0.364,
-     0.358
+     0.9101,
+     0.9009
     ],
     "face": [
-     0.364,
-     0.358,
-     0.016
+     0.9101,
+     0.9009,
+     0.088
     ],
-    "radius": 0.013,
-    "aspect": 1.0,
-    "rotate": 0,
+    "radius": 0.08,
     "min": 0,
     "max": 1,
     "text_step": 1,
-    "line_step": 0.25,
+    "line_step": 0.5,
     "start": 210,
     "end": 330,
-    "font": 0.36,
+    "font": 0.5,
+    "number_radius": 0.5,
     "labels": {
      "0": "E",
      "1": "F"
     }
-   },
-   {
-    "center": [
-     0.1,
-     0.358
-    ],
-    "face": [
-     0.1,
-     0.358,
-     0.016
-    ],
-    "radius": 0.013,
-    "aspect": 1.0,
-    "rotate": 0,
-    "min": 0,
-    "max": 100,
-    "text_step": 100,
-    "line_step": 25,
-    "start": 210,
-    "end": 330,
-    "font": 0.36,
-    "captions": [
-     [
-      "OIL PSI",
-      0.35,
-      90
-     ]
-    ],
-    "caption_font": 0.3
-   },
-   {
-    "center": [
-     0.132,
-     0.337
-    ],
-    "face": [
-     0.132,
-     0.337,
-     0.016
-    ],
-    "radius": 0.013,
-    "aspect": 1.0,
-    "rotate": 0,
-    "min": 100,
-    "max": 300,
-    "text_step": 200,
-    "line_step": 50,
-    "start": 210,
-    "end": 330,
-    "font": 0.36,
-    "captions": [
-     [
-      "OIL F",
-      0.35,
-      90
-     ]
-    ],
-    "caption_font": 0.3,
-    "red_from": 270
-   },
-   {
-    "center": [
-     0.3284,
-     0.336
-    ],
-    "face": [
-     0.3284,
-     0.336,
-     0.016
-    ],
-    "radius": 0.013,
-    "aspect": 1.0,
-    "rotate": 0,
-    "min": 8,
-    "max": 16,
-    "text_step": 8,
-    "line_step": 2,
-    "start": 210,
-    "end": 330,
-    "font": 0.36,
-    "captions": [
-     [
-      "VOLT",
-      0.35,
-      90
-     ]
-    ],
-    "caption_font": 0.3
    }
   ]
  },
@@ -1606,9 +1808,9 @@
    {
     "name": "Niddle_RPM",
     "loc": [
-     91.37,
-     -26.35,
-     59.56
+     90.76,
+     -26.33,
+     59.91
     ],
     "rot": [
      0,
@@ -1619,9 +1821,9 @@
    {
     "name": "Niddle_Speed",
     "loc": [
-     91.37,
-     -35.54,
-     59.56
+     90.64,
+     -34.84,
+     59.91
     ],
     "rot": [
      0,
@@ -1632,9 +1834,9 @@
    {
     "name": "Niddle_Fuel",
     "loc": [
-     91.37,
-     -18.63,
-     57.85
+     90.91,
+     -17.83,
+     55.87
     ],
     "rot": [
      0,
@@ -1645,9 +1847,9 @@
    {
     "name": "Niddle_Temp",
     "loc": [
-     91.37,
-     -30.99,
-     61.36
+     90.86,
+     -20.56,
+     58.87
     ],
     "rot": [
      0,
@@ -1805,6 +2007,10 @@
   "Bonnet"
  ],
  "masked_texture_slots": [
+  "Tex_ACDIA_GRILLE",
+  "Tex_ACDIA_ICONS",
+  "Tex_ACDIA_ICONSB",
+  "Tex_ACDIA_STITCH",
   "Tex_DIABLO_SKIN4"
  ],
  "texture_region_gain": {
@@ -1821,476 +2027,6 @@
    }
   ]
  },
- "add_shapes": [
-  {
-   "mesh": "SteeringWheel",
-   "type": "torus",
-   "note": "leather rim (real wheel ~36 cm)",
-   "center": [
-    -1,
-    0,
-    0
-   ],
-   "normal": [
-    1,
-    0,
-    0
-   ],
-   "R": 14.6,
-   "r": [
-    1.7,
-    2.1
-   ],
-   "seg": 48,
-   "tseg": 12,
-   "slot": "Bottom"
-  },
-  {
-   "mesh": "SteeringWheel",
-   "type": "spokes",
-   "note": "4 spokes: 3/9 o'clock + lower pair",
-   "center": [
-    0,
-    0,
-    0
-   ],
-   "angles": [
-    -8,
-    188,
-    -62,
-    -118
-   ],
-   "r0": 4.5,
-   "r1": 13.5,
-   "x0": 1.2,
-   "x1": -0.8,
-   "section": [
-    1.0,
-    2.6
-   ],
-   "slot": "Bottom"
-  },
-  {
-   "mesh": "SteeringWheel",
-   "type": "cylinder",
-   "note": "airbag hub pad (99 SV)",
-   "center": [
-    0.2,
-    0,
-    0
-   ],
-   "axis": [
-    3.6,
-    0,
-    0
-   ],
-   "r": [
-    6.6,
-    6.0
-   ],
-   "seg": 28,
-   "slot": "Bottom"
-  },
-  {
-   "mesh": "SteeringWheel",
-   "type": "ellipsoid",
-   "note": "padded airbag cushion face",
-   "center": [
-    -0.2,
-    0,
-    0
-   ],
-   "r": [
-    1.6,
-    6.4,
-    5.8
-   ],
-   "seg": 20,
-   "slot": "Bottom"
-  },
-  {
-   "mesh": "SteeringWheel",
-   "type": "disc",
-   "note": "Lamborghini shield on the hub",
-   "center": [
-    -1.85,
-    0,
-    0.2
-   ],
-   "normal": [
-    -1,
-    0,
-    0
-   ],
-   "r": [
-    2.1,
-    2.4
-   ],
-   "seg": 20,
-   "slot": "Tex_DIABLO_LOGO",
-   "uv_box": [
-    0.171,
-    0.806,
-    0.288,
-    0.938
-   ],
-   "flip_u": true
-  },
-  {
-   "mesh": "Body",
-   "type": "box",
-   "note": "chrome open shift gate",
-   "center": [
-    48,
-    0,
-    44
-   ],
-   "snap": [
-    2,
-    -1,
-    -0.25
-   ],
-   "size": [
-    10,
-    6.5,
-    0.5
-   ],
-   "slot": "Tex_DIABLO_LOGO",
-   "uv": [
-    0.475,
-    0.115
-   ],
-   "top_uv_box": [
-    0.195,
-    0.555,
-    0.265,
-    0.625
-   ]
-  },
-  {
-   "mesh": "Body",
-   "type": "tube",
-   "note": "chrome shift stalk",
-   "center": [
-    48,
-    0,
-    44
-   ],
-   "snap": [
-    2,
-    -1,
-    0
-   ],
-   "points": [
-    [
-     0,
-     0,
-     0
-    ],
-    [
-     -1,
-     0,
-     9
-    ],
-    [
-     -2.5,
-     0,
-     17
-    ]
-   ],
-   "r": 0.55,
-   "seg": 10,
-   "slot": "Trim"
-  },
-  {
-   "mesh": "Body",
-   "type": "ellipsoid",
-   "note": "polished aluminium shift ball",
-   "center": [
-    48,
-    0,
-    44
-   ],
-   "snap": [
-    2,
-    -1,
-    0
-   ],
-   "offset": [
-    -2.8,
-    0,
-    18.8
-   ],
-   "r": [
-    1.9,
-    1.9,
-    2.0
-   ],
-   "slot": "Trim"
-  },
-  {
-   "mesh": "Body",
-   "type": "torus",
-   "note": "round dash vent bezel",
-   "center": [
-    70,
-    -64,
-    56
-   ],
-   "snap": [
-    0,
-    1,
-    -0.45
-   ],
-   "normal": [
-    -1,
-    0,
-    0
-   ],
-   "R": 3.6,
-   "r": 0.45,
-   "seg": 28,
-   "tseg": 8,
-   "slot": "Trim",
-   "align": true
-  },
-  {
-   "mesh": "Body",
-   "type": "disc",
-   "note": "round dash vent",
-   "center": [
-    70,
-    -64,
-    56
-   ],
-   "snap": [
-    0,
-    1,
-    -0.3
-   ],
-   "normal": [
-    -1,
-    0,
-    0
-   ],
-   "r": 3.4,
-   "slot": "Tex_DIABLO_LOGO",
-   "align": true,
-   "uv_box": [
-    0.37,
-    0.02,
-    0.44,
-    0.09
-   ]
-  },
-  {
-   "mesh": "Body",
-   "type": "torus",
-   "note": "round dash vent bezel",
-   "center": [
-    70,
-    64,
-    56
-   ],
-   "snap": [
-    0,
-    1,
-    -0.45
-   ],
-   "normal": [
-    -1,
-    0,
-    0
-   ],
-   "R": 3.6,
-   "r": 0.45,
-   "seg": 28,
-   "tseg": 8,
-   "slot": "Trim",
-   "align": true
-  },
-  {
-   "mesh": "Body",
-   "type": "disc",
-   "note": "round dash vent",
-   "center": [
-    70,
-    64,
-    56
-   ],
-   "snap": [
-    0,
-    1,
-    -0.3
-   ],
-   "normal": [
-    -1,
-    0,
-    0
-   ],
-   "r": 3.4,
-   "slot": "Tex_DIABLO_LOGO",
-   "align": true,
-   "uv_box": [
-    0.37,
-    0.02,
-    0.44,
-    0.09
-   ]
-  },
-  {
-   "mesh": "Body",
-   "type": "disc",
-   "note": "dash-top speaker grille",
-   "center": [
-    100,
-    24,
-    95
-   ],
-   "snap": [
-    2,
-    -1,
-    -0.25
-   ],
-   "normal": [
-    0,
-    0,
-    1
-   ],
-   "r": 3.2,
-   "slot": "Tex_DIABLO_LOGO",
-   "align": true,
-   "uv_box": [
-    0.37,
-    0.1,
-    0.41,
-    0.14
-   ]
-  },
-  {
-   "mesh": "Body",
-   "type": "torus",
-   "note": "speaker ring",
-   "center": [
-    100,
-    24,
-    95
-   ],
-   "snap": [
-    2,
-    -1,
-    -0.3
-   ],
-   "normal": [
-    0,
-    0,
-    1
-   ],
-   "R": 3.3,
-   "r": 0.3,
-   "seg": 24,
-   "tseg": 6,
-   "slot": "Trim",
-   "align": true
-  },
-  {
-   "mesh": "Body",
-   "type": "disc",
-   "note": "dash-top speaker grille",
-   "center": [
-    100,
-    33,
-    95
-   ],
-   "snap": [
-    2,
-    -1,
-    -0.25
-   ],
-   "normal": [
-    0,
-    0,
-    1
-   ],
-   "r": 3.2,
-   "slot": "Tex_DIABLO_LOGO",
-   "align": true,
-   "uv_box": [
-    0.37,
-    0.1,
-    0.41,
-    0.14
-   ]
-  },
-  {
-   "mesh": "Body",
-   "type": "torus",
-   "note": "speaker ring",
-   "center": [
-    100,
-    33,
-    95
-   ],
-   "snap": [
-    2,
-    -1,
-    -0.3
-   ],
-   "normal": [
-    0,
-    0,
-    1
-   ],
-   "R": 3.3,
-   "r": 0.3,
-   "seg": 24,
-   "tseg": 6,
-   "slot": "Trim",
-   "align": true
-  },
-  {
-   "mesh": "Body",
-   "type": "piping",
-   "note": "red seat piping",
-   "box": [
-    -15,
-    -58,
-    8,
-    46,
-    -15,
-    84
-   ],
-   "angle": 38,
-   "min_len": 3,
-   "r": 0.32,
-   "slot": "Tex_DIABLO_LOGO",
-   "uv": [
-    0.435,
-    0.115
-   ]
-  },
-  {
-   "mesh": "Body",
-   "type": "piping",
-   "note": "red seat piping",
-   "box": [
-    -15,
-    15,
-    8,
-    46,
-    58,
-    84
-   ],
-   "angle": 38,
-   "min_len": 3,
-   "r": 0.32,
-   "slot": "Tex_DIABLO_LOGO",
-   "uv": [
-    0.435,
-    0.115
-   ]
-  }
- ],
  "texture_paint": {
   "Tex_DIABLO_LOGO": [
    {
@@ -2403,47 +2139,6 @@
    }
   ]
  },
- "cabin_remap": [
-  {
-   "note": "plain Bottom cabin panels (seats, console sides, floor) -> the alcantara region",
-   "from": "Bottom",
-   "to": "Tex_DIABLO_LOGO",
-   "box": [
-    -60,
-    -70,
-    15,
-    110,
-    70,
-    100
-   ],
-   "uv_box": [
-    0.47,
-    0.54,
-    0.78,
-    0.81
-   ],
-   "size_cm": 180
-  }
- ],
- "tessellate": [
-  {
-   "note": "round off the low-poly MW cabin (dash, binnacle, console, seats)",
-   "slots": [
-    "Tex_DIABLO_LOGO"
-   ],
-   "box": [
-    -60,
-    -70,
-    15,
-    110,
-    70,
-    100
-   ],
-   "level": 3,
-   "alpha": 0.6,
-   "angle": 45
-  }
- ],
  "mirror_components": {
   "LeftSideMirror_GEN_VARIABLE": "SideMirror_Left",
   "RightSideMirror_GEN_VARIABLE": "SideMirror_Right"
@@ -2463,5 +2158,31 @@
  "base_row": "Sports_01",
  "needle_width": 0.35,
  "drivetrain": "rwd",
- "stance_note": "2026-11-06 front half_track 79 -> 73 (fronts stuck out past the fenders), drivetrain rwd (real SV is RWD; Raton base is AWD)"
+ "stance_note": "2026-11-06 front half_track 79 -> 73 (fronts stuck out past the fenders), drivetrain rwd (real SV is RWD; Raton base is AWD)",
+ "texture_dirs": {
+  "Tex_ACDIA_SOFT": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_CARPET": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_STITCH": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_DIALS": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_GRILLE": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_CARBON": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_ICONSB": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_STEER": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_CHROME": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_SCREEN": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_GREEN": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_BELT": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_RED": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_ICONS": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_BADGE": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_LEATHER": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_PLASTIC": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_BLACK": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_GREEN2": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_METAL": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_SW_STEER": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_SW_BLACK": "C:\\Users\\noust/nfs-work/ac/diablo/textures",
+  "Tex_ACDIA_SW_BADGE": "C:\\Users\\noust/nfs-work/ac/diablo/textures"
+ },
+ "mirror_outward": 0.3
 }

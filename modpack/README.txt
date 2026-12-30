@@ -1,3 +1,41 @@
+Update of 29 Dec 2026: Lamborghini Diablo SV body kits
+All five Diablo body kits were rebuilt: smooth panels, clean hood scoops and no more holes or see-through spots.
+Kit 1 can have working pop-up headlights: fit the kit, then the headlight part "Pop-up Headlights (Lamborghini Diablo
+SV Kit 1)" in the garage. Run the installer again to update. There are no new file names to allow in the game's mod list.
+If you skipped the 28 or 23 Dec updates, read the notes below too.
+
+Update of 28 Dec 2026: Motor Town update of 25 Dec
+The game changed its map, so our dealership map had to be rebuilt. Let Steam update Motor Town first, then run the
+installer again. Only the dealerships changed: no new cars, and no new file names to allow in the game's mod list.
+If you skipped the 23 Dec update, read the note below too.
+
+Update of 23 Dec 2026: Motor Town 0.7.21
+The game update changed how mods are stored, and older versions of this pack crash. Run the installer again: it replaces
+our cars, parts, dealerships and the F8 menu (the vehicle spawner works again).
+Also get the new versions of the Nexus mods in step 3 and delete the old files. The old versions crash the game too.
+Until their authors release 0.7.21 versions, REMOVE these from your Paks folder:
+  MajasMnTrailerworksV8.2-7.20_P.pak, MajasMotorWorksV8-7.20_P.pak and AusV_Tuning_3_P.pak
+The server keeps running its own copies, so their parts can be missing or invisible for you for now.
+New pak names (Maja's V7 / V4.4) must be allowed in the game's mod list, then restart once.
+
+Update of 19 Dec 2026
+New at the Assetto Corsa dealership: GTR Takeover Nissan Skyline GT-R R32 Drag and LowBoost Ford GT.
+The R32 keeps its AWD drag setup and original engine sound. The Ford GT has paint presets,
+stock/race front bumpers, paintable rim lips and the optional ProStreet Adjustable Turbo.
+Mazda RX-7 Savanna FC: restored pop-up lens textures and lid paint; the Most Wanted and ProStreet
+rims are available again and the ProStreet Volk TE37 lip can be painted separately.
+The included F8 menu adds Wash Car in single-player and under Admin on supported dedicated servers.
+PSHeat is included as an experimental single-player police heat prototype. It shows local heat and pursuit status
+in the F8 overlay and includes trial police reinforcement logic. It is unfinished and does not promise dedicated
+server or multiplayer support. It starts automatically like the local build; to opt out, close Motor Town and
+move the ue4ss\Mods\PSHeat folder out of the Mods directory.
+After updating, enable the two new car paks in Mods Review and restart once.
+
+Update of 18 Dec 2026
+Depots and large garages complete without deliveries on the updated server. Local hosts need the included
+FreeDepots script in the F8 Menu files. All six S550 transmissions are available in the garage.
+Download Maja's Motor Works V8 separately from the link below and enable it in mod review.
+
 NFS CAR PACK FOR MOTOR TOWN (for Obliv's server)
 =================================================
 
@@ -22,7 +60,8 @@ their own engines (the NFS cars also with full body kits and liveries):
   the 1320Video "Unicorn" Corvette C5 Z06 (twin-turbo LS, pop-up headlights, roll cage, chute) from the same AC drag pack
   Ferrari F40 and Chevrolet Silverado drag truck (Assetto Corsa), Porsche Cayman S (Most Wanted, 6 body kits and 60 liveries),
   Shelby GT350R and drag Shelby GT500 (BeamNG), Rockport PD5U police car (Most Wanted),
-  Mazda RX-7 Savanna FC (Most Wanted, working pop-up headlights, 6 body kits and 60 liveries)
+  Mazda RX-7 Savanna FC (Most Wanted, working pop-up headlights, 6 body kits and 60 liveries),
+  Nissan Skyline GT-R R32 Drag (GTR Takeover) and Ford GT (LowBoost Cruise Pack).
 
 The Most Wanted versions use their own Most Wanted bodies, so all their Most Wanted kits fit properly.
 
@@ -48,25 +87,29 @@ Install (5 minutes)
    (In Steam: right-click Motor Town > Manage > Browse local files, then open MotorTown\Content\Paks.
     The game's own MotorTown-Windows.pak is already in there.)
 
-3. Game version 0.7.20: also install these mods from Nexus Mods (free). Use the 0.7.20 versions and delete
-   the 0.7.19 ones (MajasMotorWorksV7.1-7.19, MajasMoWheelWorksV5.1-7.19, old qxZap_MoreTuning paks):
+3. Game version 0.7.21: also install these mods from Nexus Mods (free). Use these versions or newer, and delete the
+   older files first:
    REQUIRED (our cars and parts are registered through it, without it they do not show up):
-   - DataTable Framework (by qxZap):    https://www.nexusmods.com/motortownbehindthewheel/mods/208
-   - More Tuning 3.0 (by qxZap):        https://www.nexusmods.com/motortownbehindthewheel/mods/18
-     (Files tab: take the 180 MB "qxZap_MoreTuningV3"; the small 191 KB one is only the server version)
-   - Maja's Trailer Works V8 (7.20, needed by More Tuning 3.0):
-                                        https://www.nexusmods.com/motortownbehindthewheel/mods/13
+   - DataTable Framework 1.9 (by qxZap): https://www.nexusmods.com/motortownbehindthewheel/mods/208
+   - More Tuning 3.2 (by qxZap):         https://www.nexusmods.com/motortownbehindthewheel/mods/18
+     (Files tab: take the 180 MB "qxZap_MoreTuningV3"; the small one is only the server version)
    Recommended, to match the server:
-   - More Tuning - No Limits 3.0:       https://www.nexusmods.com/motortownbehindthewheel/mods/49
-   - Maja's Wheel Works V6 (7.20; makes the game's own rims paintable; pick the "Unlocked Wheels" pak):
-                                        https://www.nexusmods.com/motortownbehindthewheel/mods/68
-   (Maja's Motor Works has no 0.7.20 version yet: leave it out until it is updated.)
+   - More Tuning - No Limits 3.2:        https://www.nexusmods.com/motortownbehindthewheel/mods/49
+   - Maja's Wheel Works V7 (7.21; makes the game's own rims paintable; pick the "Unlocked Wheels" pak, and delete
+     MajasMoWheelWorksV6-7.20_P.pak):    https://www.nexusmods.com/motortownbehindthewheel/mods/68
    Optional, works with the pack (only on your own PC, the server doesn't need it):
-   - ECU Tuning (by qxZap; engine tuning, pops/bangs, turbo flutter):  https://www.nexusmods.com/motortownbehindthewheel/mods/212
-   - Suspension Tuning (by qxZap; big brakes, suspension geometry): https://www.nexusmods.com/motortownbehindthewheel/mods/213
-     needs Plugin Loader (by qxZap):                                    https://www.nexusmods.com/motortownbehindthewheel/mods/209
+   - Maja's Detail Works V4.4 (7.21):    https://www.nexusmods.com/motortownbehindthewheel/mods/34
+   - ECU Tuning 1.04 (by qxZap):         https://www.nexusmods.com/motortownbehindthewheel/mods/212
+   - Suspension Tuning 1.05 (by qxZap):  https://www.nexusmods.com/motortownbehindthewheel/mods/213
+     both need Plugin Loader 1.2 (by qxZap): https://www.nexusmods.com/motortownbehindthewheel/mods/209
      Install them AFTER this pack. The Plugin Loader replaces our F8 menu's version.dll; that's fine, the pack's
      installer also puts the F8 menu in the plugins folder, where the Plugin Loader starts it.
+   WAIT for a 0.7.21 version of these (the 0.7.20 files are not compatible; do not install them on 0.7.21):
+   - Maja's Trailer Works:  https://www.nexusmods.com/motortownbehindthewheel/mods/13
+   - Maja's Motor Works:    https://www.nexusmods.com/motortownbehindthewheel/mods/9
+   - AusV Tuner and Nitrous: https://www.nexusmods.com/motortownbehindthewheel/mods/229
+     When it is updated, take the "Windows Client" file and copy ONLY the AusV_Tuning pak into Paks. Do NOT install its
+     ReservedVehicleFramework pak: it blanks the tables our cars use (all NFS cars vanish).
    Put their .pak files in the same Paks folder.
 
    F8 menu (Tuning tab for the adjustable turbo, plus the vehicle spawner for hosts/admins):
@@ -85,6 +128,27 @@ Updating
 --------
 When there's a new version: close the game, extract the new zip and double-click "Install NFS Pack.cmd" (or replace
 the old .pak files by hand), then start the game, allow the mods again and restart once. If body kits are missing after that, restart one more time.
+Update of 16 Dec 2026: the old ProStreet 350Z, Supra, Elise, 911 Turbo, Skyline and Viper are back as hidden cars - not for
+sale anywhere, only so copies you already own keep loading (they caused "invalid vehicle" errors). Run the installer again.
+Also fixes the "invalid vehicle type" message on load.
+
+Update of 15 Dec 2026: Motor Town game update (build 1171) - PS_Dealers_P.pak is rebuilt for the new map; install it
+or the dealerships may break. PS_Common_P.pak adds new Mustang S550 gearbox options.
+
+Update of 14 Dec 2026: the F8 menu files (version.dll and plugins\mt_plugin_MTSpawner.dll) were rebuilt fresh from source
+  and virus-scanned - nothing else changed (same cars, .pak files, F8 menu features and UE4SS). To update: extract the new zip
+  and double-click "Install NFS Pack.cmd"; it replaces only those two files. No new paks, so the game won't ask to allow mods.
+Update of 13 Dec 2026: the ProStreet duplicates (PS 350Z, Supra, Elise, Skyline R34, Viper, 911 Turbo) are removed -
+  the Most Wanted versions stay. The installer moves the old PS paks aside by itself; if you install by hand, delete
+  PS_350Z_P, PS_SUPRA_P, PS_ELISE_P, PS_SKYLINE_P, PS_VIPER_P and PS_997TT_P. Also: no more black squares behind the
+  Most Wanted stock wheels, Lotus Elise seat/speedo/door fixes, Supra rear-window fix, Shelby GT350R/GT500 steering wheels.
+Update of 4 Dec 2026: the server now runs Maja's Trailer Works V8.2 - get it from the link below and delete
+  MajasMnTrailerworksV8.1-7.20_P.pak. If you use Maja's Detail Works, V4.1 is out (bug fixes). Both are new pak
+  names: allow them in the game's mod list, then restart.
+Update of 24 Nov 2026 (2): AusV Tuner and Nitrous added (link below) - install only AusV_Tuning_3_P.pak, never its
+  ReservedVehicleFramework pak.
+Update of 24 Nov 2026: get the newest DataTable Framework (1.06), Trailer Works V8.1, More Tuning 3.1, ECU Tuning 1.2
+  and Suspension Tuning 1.02 from the links below - the server now runs DataTable Framework 1.06 and Trailer Works V8.1.
 Update of 20 Nov 2026: new Mazda RX-7 Savanna FC (MW_RX7FC_P - NEW pak: enable it in the game's mod list, then restart)
   with working pop-up headlights and backlit gauges. Most Wanted Supra: now has the Assetto Corsa Supra's full interior
   (right-hand drive), and its widebody kit 5 no longer has gaps at the hood/fender. The Cayman and RX-7 FC moved to their
@@ -142,7 +206,7 @@ from your Paks folder if you have them.
 Free buildings
 --------------
 ZZZZZ_FreeBuildings_P.pak: the depots and the large garage you build on your own land need no materials
-(the server has it too).
+on the updated server. For your own world install the included F8 Menu files with UE4SS and FreeDepots. Allow about 40 seconds after launch.
 
 
 Tuning parts
@@ -166,6 +230,7 @@ This pack depends on these mods. They are not included (their authors don't allo
 download them from their Nexus pages and endorse them there:
   - qxZap:    DataTable Framework, More Tuning, More Tuning - No Limits
               https://www.nexusmods.com/motortownbehindthewheel/users/qxZap  (mods 208, 18, 49)
+  - AusV Tuner and Nitrous: its author (Nexus mod 229)
   - Majataka: Maja's Trailer Works, Maja's Wheel Works (and Maja's Motor Works)
               https://www.nexusmods.com/motortownbehindthewheel/mods/13 , /68 , /9
   - UE4SS (the F8 menu's loader): https://github.com/UE4SS-RE/RE-UE4SS

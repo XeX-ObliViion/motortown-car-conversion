@@ -18,14 +18,14 @@
  "blueprint": {
   "seats": {
    "DriverSeat_GEN_VARIABLE": [
-    -46,
-    -39.8,
-    12
+    -50.0,
+    -37.8,
+    9.9
    ],
    "PassengerSeat1_GEN_VARIABLE": [
-    -46,
-    39.8,
-    12
+    -50.0,
+    37.8,
+    9.9
    ],
    "PassengerSeat2_GEN_VARIABLE": [
     -46,
@@ -40,9 +40,9 @@
   },
   "components": {
    "RoomMirror_GEN_VARIABLE": [
-    6,
-    0,
-    94.5
+    -1.79,
+    -1.26,
+    94.35
    ],
    "FrontDomeLightSlot_GEN_VARIABLE": [
     -30,
@@ -87,15 +87,15 @@
   },
   "keep_body_materials": 1,
   "cockpit_camera": [
-   -46,
-   -39.8,
-   91
+   -53.0,
+   -37.8,
+   88.9
   ],
   "body_mass": 1015,
   "component_rotations": {
    "RoomMirror_GEN_VARIABLE": [
-    2.7,
-    18.7,
+    4.0,
+    17.7,
     0
    ]
   }
@@ -214,20 +214,96 @@
   "0x69C032BA": "Tex_MWG_GRILL02",
   "0x69C032B9": "Tex_MWG_GRILL01",
   "0x68100815": "Tex_MWG_RADIATOR",
-  "0x8C283C65": "Bottom"
+  "0x8C283C65": "Bottom",
+  "INT_Leather": "Tex_ACC6_LEATHER",
+  "INT_Plastic_Bump": "Tex_ACC6_DASH",
+  "INT_Plastic": "Tex_ACC6_PLAST",
+  "INT_Plastic_Dark": "Tex_ACC6_PDARK",
+  "INT_Trim": "Tex_ACC6_TRIM",
+  "INT_Speakers": "Tex_ACC6_SPEAK",
+  "INT_Pedals": "Tex_ACC6_PEDAL",
+  "INT_Pattern": "Tex_ACC6_PATTERN",
+  "INT_Ceiling": "Tex_ACC6_CEIL",
+  "INT_Carpet": "Tex_ACC6_CARPET",
+  "INT_Carpet_NM": "Tex_ACC6_CARPET",
+  "INT_Plastic_Steer_PH": "Tex_ACC6_PLAST",
+  "INT_Plastic_Red": "Tex_ACC6_RED",
+  "INT_Plastic_Blue": "Tex_ACC6_BLUE",
+  "INT_A_Pillar_Misc": "Tex_ACC6_PILLAR",
+  "INT_Mirror_Black": "Tex_ACC6_BLACK",
+  "INT_Belt_Chrome": "Tex_ACC6_CHROME",
+  "INT_Light_Innner": "Tex_ACC6_LIGHT",
+  "INT_Gauge": "Tex_ACC6_DIALS",
+  "INT_Stitching_C": "Tex_ACC6_STITCH",
+  "INT_Stitching_S": "Tex_ACC6_KNOBST",
+  "INT_Badge": "Tex_ACC6_BADGE",
+  "INT_Z06_Seat": "Tex_ACC6_Z06SEAT",
+  "INT_Belt": "Tex_ACC6_BELT",
+  "INT_Badge_Steer": "Tex_ACC6_SBADGE",
+  "INT_Emblem_BG": "Tex_ACC6_EMBG",
+  "INT_Emblem_Steer": "Tex_ACC6_SEMB",
+  "INT_MFD": "Tex_ACC6_MFD",
+  "INT_Badge_Mirror": "Tex_ACC6_MBADGE",
+  "INT_Climate_Screen": "Tex_ACC6_CLIMATE",
+  "INT_Shift_Pattern": "Tex_ACC6_SHIFTPAT",
+  "INT_RedBlue": "Tex_ACC6_REDBLUE",
+  "INT_Gauge_screen": "Tex_ACC6_DIC",
+  "INT_Carpet_Vette": "Tex_ACC6_MAT",
+  "EXT_TL_Glass_Q": "Glass",
+  "0xDA95F0D7": "Tex_CORVETTE_HEADLIGHT"
  },
  "texture_sources": {
   "Tex_CORVETTE_BRAKELIGHT": "0x15DE574A",
   "Tex_CORVETTE_BADGING": "0x7526F216",
   "Tex_CORVETTE_MISC": "0x8E0EA856",
-  "Tex_CORVETTE_HEADLIGHT": "0x971C3A50",
+  "Tex_CORVETTE_HEADLIGHT": "0xDA95F0D7",
   "Tex_CORVETTE_INTERIOR": "0x9DBA5156",
   "Tex_CORVETTE_TIRE": "0x8E127EDE",
   "Tex_MWG_CARBONFIBRE": "0x721AFF7C",
   "Tex_MWG_GRILL02": "0x69C032BA",
   "Tex_MWG_GRILL01": "0x69C032B9",
   "Tex_MWG_INTERCOOLER": "0x427B4565",
-  "Tex_MWG_RADIATOR": "0x68100815"
+  "Tex_MWG_RADIATOR": "0x68100815",
+  "Tex_ACC6_LEATHER": "baked/C6_LEATHER.png",
+  "Tex_ACC6_DASH": "baked/C6_DASH.png",
+  "Tex_ACC6_PLAST": "baked/C6_PLAST.png",
+  "Tex_ACC6_PDARK": "baked/C6_PDARK.png",
+  "Tex_ACC6_TRIM": "baked/C6_TRIM.png",
+  "Tex_ACC6_SPEAK": "baked/C6_SPEAK.png",
+  "Tex_ACC6_PEDAL": "baked/C6_PEDAL.png",
+  "Tex_ACC6_PATTERN": "baked/C6_PATTERN.png",
+  "Tex_ACC6_CEIL": "baked/C6_CEIL.png",
+  "Tex_ACC6_CARPET": "baked/C6_CARPET.png",
+  "Tex_ACC6_RED": "baked/C6_RED.png",
+  "Tex_ACC6_BLUE": "baked/C6_BLUE.png",
+  "Tex_ACC6_PILLAR": "baked/C6_PILLAR.png",
+  "Tex_ACC6_BLACK": "baked/C6_BLACK.png",
+  "Tex_ACC6_CHROME": "baked/C6_CHROME.png",
+  "Tex_ACC6_LIGHT": "baked/C6_LIGHT.png",
+  "Tex_ACC6_DIALS": "baked/C6_DIALS.png",
+  "Tex_ACC6_STITCH": "INT_Stiches_DIFF.dds",
+  "Tex_ACC6_KNOBST": "knob_s_d.dds",
+  "Tex_ACC6_BADGE": "int_badge.dds",
+  "Tex_ACC6_Z06SEAT": "z06_seat_d.dds",
+  "Tex_ACC6_BELT": "cinture.dds",
+  "Tex_ACC6_SBADGE": "steer_badge.dds",
+  "Tex_ACC6_EMBG": "144.DDS",
+  "Tex_ACC6_SEMB": "steer_emblem_d.dds",
+  "Tex_ACC6_MFD": "mfd_logo.dds",
+  "Tex_ACC6_MBADGE": "int_badge_mirror.dds",
+  "Tex_ACC6_CLIMATE": "climate_screen.dds",
+  "Tex_ACC6_SHIFTPAT": "shift_pattern_d.dds",
+  "Tex_ACC6_REDBLUE": "attempt1.dds",
+  "Tex_ACC6_DIC": "dvd_disp.dds",
+  "Tex_ACC6_MAT": "c6_carpet_d.dds",
+  "Tex_ACC6_SW_SBADGE": "steer_badge.dds",
+  "Tex_ACC6_SW_EMBG": "144.DDS",
+  "Tex_ACC6_SW_DASH": "baked/C6_DASH.png",
+  "Tex_ACC6_SW_PLAST": "baked/C6_PLAST.png",
+  "Tex_ACC6_SW_TRIM": "baked/C6_TRIM.png",
+  "Tex_ACC6_SW_SEMB": "steer_emblem_d.dds",
+  "Tex_ACC6_SW_LEATHER": "baked/C6_LEATHER.png",
+  "Tex_ACC6_SW_KNOBST": "knob_s_d.dds"
  },
  "meshes": {
   "Body": {
@@ -289,93 +365,284 @@
     "KIT00_LEFT_BRAKELIGHT",
     "KIT00_RIGHT_BRAKELIGHT",
     {
-     "part": "KIT00_INTERIOR",
-     "note": "MW Remaster stock C6 interior (seats, dash, door cards, rear deck); Rework IV had the C6.R caged one with a broken vertex count"
+     "geo": "C:\\Users\\noust/nfs-work/ac/c6/geo",
+     "prefix": "AC_C6",
+     "xform": {
+      "t": [
+       -7.5,
+       0.0,
+       -12.5
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "COCKPIT_HR",
+     "skip_groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      42,
+      43,
+      47,
+      48,
+      49,
+      50,
+      51,
+      61,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      80,
+      82,
+      87,
+      92,
+      97,
+      100,
+      101,
+      109
+     ],
+     "note": "out: HUD, frit/gradient/windscreen/defrost layers, room-mirror glass, needles+caps, dial glass, warning overlay, duplicate groups 100/101"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/c6/geo",
+     "prefix": "AC_C6",
+     "xform": {
+      "t": [
+       -7.5,
+       0.0,
+       -12.5
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      0
+     ],
+     "slot": "Tex_ACC6_SW_SBADGE"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/c6/geo",
+     "prefix": "AC_C6",
+     "xform": {
+      "t": [
+       -7.5,
+       0.0,
+       -12.5
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      1
+     ],
+     "slot": "Tex_ACC6_SW_EMBG"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/c6/geo",
+     "prefix": "AC_C6",
+     "xform": {
+      "t": [
+       -7.5,
+       0.0,
+       -12.5
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      2
+     ],
+     "slot": "Tex_ACC6_SW_DASH"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/c6/geo",
+     "prefix": "AC_C6",
+     "xform": {
+      "t": [
+       -7.5,
+       0.0,
+       -12.5
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      3
+     ],
+     "slot": "Tex_ACC6_SW_PLAST"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/c6/geo",
+     "prefix": "AC_C6",
+     "xform": {
+      "t": [
+       -7.5,
+       0.0,
+       -12.5
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      4
+     ],
+     "slot": "Tex_ACC6_SW_TRIM"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/c6/geo",
+     "prefix": "AC_C6",
+     "xform": {
+      "t": [
+       -7.5,
+       0.0,
+       -12.5
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      5
+     ],
+     "slot": "Tex_ACC6_SW_PLAST"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/c6/geo",
+     "prefix": "AC_C6",
+     "xform": {
+      "t": [
+       -7.5,
+       0.0,
+       -12.5
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      6
+     ],
+     "slot": "Tex_ACC6_SW_SEMB"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/c6/geo",
+     "prefix": "AC_C6",
+     "xform": {
+      "t": [
+       -7.5,
+       0.0,
+       -12.5
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      8
+     ],
+     "slot": "Tex_ACC6_SW_LEATHER"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/c6/geo",
+     "prefix": "AC_C6",
+     "xform": {
+      "t": [
+       -7.5,
+       0.0,
+       -12.5
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      9
+     ],
+     "slot": "Tex_ACC6_SW_KNOBST"
     }
    ],
    "drop_slots": [
-    "LampGlass"
+    "LampGlass",
+    "Tex_CORVETTE_INTERIOR"
    ],
    "uv_split": [
     {
-     "from": "Tex_CORVETTE_INTERIOR",
+     "from": "Tex_ACC6_DIALS",
      "to": "Gauges",
      "box": [
-      0.0,
-      0.2,
-      0.42,
-      0.4
+      -2,
+      -2,
+      3,
+      3
      ],
      "box3d": [
-      26,
-      -70,
-      50,
-      40,
-      -10,
-      76
+      20.5,
+      -64.0,
+      49.5,
+      32.5,
+      -12.0,
+      71.5
      ]
     }
    ],
    "drop_boxes": [
     [
-     2.5,
-     -11.5,
-     90,
-     6,
-     11.5,
-     99
+     -7.79,
+     -12,
+     87.35,
+     7.21,
+     12,
+     103.35
     ]
    ],
-   "inner_skin": {
-    "boxes": [
-     [
-      -160,
-      60,
-      40,
-      90,
-      110,
-      125
-     ],
-     [
-      -160,
-      40,
-      80,
-      0,
-      110,
-      125
-     ],
-     [
-      25,
-      45,
-      75,
-      90,
-      110,
-      125
-     ],
-     [
-      30,
-      0,
-      95,
-      90,
-      110,
-      125
-     ]
-    ],
-    "slot": "Tex_CORVETTE_INTERIOR",
-    "uv": [
-     0.238,
-     0.965
-    ],
-    "inset": 0.0,
-    "note": "black backs for single-sided cabin sides/pillars/roof edge seen through the windows (user 2026-11-06); uv = black texel of the MW interior atlas (never Bottom: M_Body_Bottom is light beige); flush (an inset poked out at corners)"
-   },
    "recolor_boxes": [
     {
      "from": "Bottom",
-     "to": "Tex_CORVETTE_INTERIOR",
+     "to": "Tex_ACC6_PDARK",
      "uv": [
-      0.238,
-      0.965
+      0.5,
+      0.5
      ],
      "box": [
       -160,
@@ -385,10 +652,10 @@
       78,
       112
      ],
-     "note": "cabin-side Bottom lips (hatch corners, dash ends) to black: M_Body_Bottom renders beige"
+     "note": "cabin-side Bottom lips (hatch corners, dash ends) to black: M_Body_Bottom renders beige (2026-11-06 fix)"
     },
     {
-     "from": "Tex_CORVETTE_INTERIOR",
+     "from": "Tex_ACC6_PDARK",
      "to": "Paint",
      "uv": [
       0.5,
@@ -404,12 +671,12 @@
      ],
      "note": "hatch-corner gap: the rear-deck edge (and its black back) seen from outside -> body colour (user 2026-11-06 black spot)",
      "only_uv": [
-      0.238,
-      0.965
+      0.5,
+      0.5
      ]
     },
     {
-     "from": "Tex_CORVETTE_INTERIOR",
+     "from": "Tex_ACC6_PDARK",
      "to": "Paint",
      "uv": [
       0.5,
@@ -425,29 +692,449 @@
      ],
      "note": "roof rear corner where the hatch glass meets the sail: black inner faces seen from outside (user 2026-11-06 screenshot)",
      "only_uv": [
-      0.238,
-      0.965
+      0.5,
+      0.5
      ]
-    }
-   ],
-   "drop_uv_boxes": [
+    },
     {
-     "slot": "Tex_CORVETTE_INTERIOR",
+     "from": "Tex_ACC6_PDARK",
+     "to": "Paint",
      "uv": [
-      0.1,
-      0.58,
-      0.34,
-      0.666
+      0.5,
+      0.5
      ],
      "box": [
-      14,
-      -57,
-      48,
-      41,
-      -27,
-      67
+      -12,
+      78.6,
+      60,
+      16,
+      112,
+      88
      ],
-     "note": "cluster hood lip 8-10 cm in front of the dials: crossed the dials from our eye height (user 2026-11-06)"
+     "only_uv": [
+      0.5,
+      0.5
+     ],
+     "note": "side-mirror housing: the cabin inner_skin put dark copies inside the cup -> dark/grey patches seen from the seat; body colour like the real C6 (user 2026-11-27); |y| from 78.6 (outside the door glass): dark copies left paint slivers at the mirror foot (user 2026-12-11)"
+    },
+    {
+     "from": "Tex_ACC6_PDARK",
+     "to": "Tex_ACC6_DASH",
+     "uv": [
+      0.165,
+      0.568
+     ],
+     "box": [
+      -100,
+      50,
+      74,
+      -74,
+      68,
+      102
+     ],
+     "only_uv": [
+      0.5,
+      0.5
+     ],
+     "note": "black inner-skin strip behind the chewed AC B-pillar trim showed as jagged shards (user 2026-12-11) -> trim colour"
+    },
+    {
+     "from": "Paint",
+     "to": "Tex_ACC6_PDARK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "box": [
+      -81,
+      58,
+      74,
+      -78,
+      74,
+      98
+     ],
+     "note": "B-pillar front jamb face: paint edge strip seen from inside along the door-glass rear edge (user 2026-12-11)"
+    }
+   ],
+   "drop_outside_shell": {
+    "prefix": [
+     "Tex_ACC6_"
+    ],
+    "z_min": 84,
+    "note": "headliner / pillar-top / stalk faces poking out of the MW roof (check_pokethru); lower = dash ends + vents at the doors get cut"
+   },
+   "boxes_union": true,
+   "drop_centroid_boxes": {
+    "prefix": [
+     "Tex_ACC6_"
+    ],
+    "boxes": [
+     [
+      -10.79,
+      -17,
+      84.35,
+      10.21,
+      17,
+      102.35
+     ],
+     [
+      -113,
+      -43,
+      99,
+      -105,
+      -28,
+      104
+     ],
+     [
+      -113,
+      28,
+      99,
+      -105,
+      43,
+      104
+     ],
+     [
+      -115,
+      -57,
+      92,
+      -101.5,
+      57,
+      106
+     ]
+    ],
+    "note": "AC mirror housing faces straddling the vertex box (C6 'C' frame in the windscreen); AC rear header aft of the MW roof edge sat under the hatch glass = black teeth from outside (user 2026-12-11)"
+   },
+   "drop_near_skin": [
+    {
+     "prefix": [
+      "Tex_ACC6_"
+     ],
+     "boxes": [
+      [
+       -105,
+       45,
+       70,
+       -77,
+       95,
+       115
+      ]
+     ],
+     "margin": 1.0,
+     "shell_slots": [
+      "Paint",
+      "Glass",
+      "Tex_CORVETTE_MISC"
+     ],
+     "skip_uv": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.165,
+       0.568
+      ]
+     ]
+    },
+    {
+     "on_glass": true,
+     "mode": "near3d",
+     "prefix": [
+      "Tex_ACC6_"
+     ],
+     "boxes": [
+      [
+       -82,
+       50,
+       62,
+       30,
+       80,
+       94
+      ]
+     ],
+     "margin": 0.4,
+     "shell_slots": [
+      "Glass"
+     ],
+     "note": "AC window-seal trim lying in the door glass plane: z-fought with the glass at the top edge"
+    },
+    {
+     "on_glass_top": true,
+     "mode": "near3d",
+     "prefix": [
+      "Tex_ACC6_"
+     ],
+     "boxes": [
+      [
+       -82,
+       50,
+       94,
+       0,
+       70,
+       106
+      ]
+     ],
+     "margin": 1.2,
+     "shell_slots": [
+      "Glass"
+     ],
+     "note": "top edge: AC door-top seal strip in the glass plane (coplanar = z-fight band)"
+    }
+   ],
+   "extra_tris": [
+    {
+     "file": "cars/fill/mw_corvette_body3.json",
+     "slot": "Tex_ACC6_PDARK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": " body2 = same seals; the outward faces at the roof-rear corner above the hatch in body colour (black crack/triangle, user 2026-11-27)"
+    },
+    {
+     "file": "cars/fill/mw_corvette_tunnelfloor.json",
+     "slot": "Tex_ACC6_PDARK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": "dark floor plate over the open tunnel strip: through the windscreen base you saw down to the ground (user: C6 windshield)"
+    },
+    {
+     "file": "cars/fill/mw_corvette_doorglass_ext3.json",
+     "slot": "Glass",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": "door glass grown 3 cm in its own plane under the frame (glass_frit --seal --flat, clamped inside the shell): the MW glass stopped short of the A-pillar/roof edge -> untinted band = 'two pieces' (user 2026-11-27)"
+    },
+    {
+     "file": "cars/fill/mw_corvette_cornerpatch.json",
+     "slot": "Paint",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": "paint surface lofted across the roof/pillar corner gap (pillar top edge -94..-79.6 to roof rear edge): the visible triangle (user 2026-11-27)"
+    },
+    {
+     "file": "cars/fill/mw_corvette_cowl.json",
+     "slot": "Tex_ACC6_PDARK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": "dark cowl panel from the dash front edge to the windscreen base: the 10 cm slot showed the ground through the windscreen (user 2026-11-27)"
+    },
+    {
+     "file": "cars/fill/mw_corvette_mirrorback.json",
+     "slot": "Paint",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": "side-mirror cup: back sides for the 45 single-sided housing faces turned away from the driver (bottom lip under the glass was see-through, user 2026-11-27)"
+    },
+    {
+     "file": "cars/fill/mw_corvette_winframe.json",
+     "slot": "Tex_ACC6_PDARK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": "black window frame 0.6 cm inside the door glass: top band (headliner edge up to glass top - covered the open roof cavity) and 3 cm rear band (stepped B-pillar trim); coplanar seal bits dropped via drop_face_list (user 2026-11-27 choppy top/back of window)"
+    },
+    {
+     "file": "cars/fill/mw_corvette_glass_holes.json",
+     "slot": "Glass",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": "side windows: notches between the source pane and the extension at the rear edge filled (dark teeth over the frame, user 2026-11-27); cars/fill/make_c6_glass_holes.py"
+    },
+    {
+     "file": "cars/fill/mw_corvette_cardtop.json",
+     "slot": "Tex_ACC6_DASH",
+     "uv": [
+      0.6265,
+      1.8276
+     ],
+     "note": "backing plate just under the AC door-card top by the mirror foot: torn slivers showed body paint (user 2026-12-11); uv -> card grey (the old texel was pure black = the black triangles, 2026-12-12)"
+    },
+    {
+     "file": "cars/fill/mw_corvette_doorglass_under.json",
+     "slot": "Tex_ACC6_DASH",
+     "uv": [
+      0.6265,
+      1.8276
+     ],
+     "note": "door-glass extension under the AC door-card top in card colour: the dark glass showed through the card's slivers as black triangles (user 2026-12-12); uv -> card grey (the old texel was pure black = the black triangles, 2026-12-12)"
+    }
+   ],
+   "inner_skin": [
+    {
+     "boxes": [
+      [
+       -160,
+       60,
+       40,
+       90,
+       110,
+       125
+      ],
+      [
+       -160,
+       40,
+       80,
+       0,
+       110,
+       125
+      ],
+      [
+       25,
+       45,
+       75,
+       90,
+       110,
+       125
+      ],
+      [
+       30,
+       0,
+       95,
+       90,
+       110,
+       125
+      ]
+     ],
+     "slot": "Tex_ACC6_PDARK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "only_slots": [
+      "Paint",
+      "Bottom",
+      "Trim",
+      "Tex_CORVETTE_MISC"
+     ],
+     "inset": 0.0
+    },
+    {
+     "boxes": [
+      [
+       -145,
+       0,
+       85,
+       20,
+       90,
+       125
+      ]
+     ],
+     "slot": "Tex_ACC6_CEIL",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "only_slots": [
+      "Paint",
+      "Tex_CORVETTE_MISC"
+     ],
+     "inset": 0.8
+    },
+    {
+     "kickpanel": true,
+     "boxes": [
+      [
+       -62,
+       62,
+       5,
+       82,
+       95,
+       72
+      ]
+     ],
+     "slot": "Tex_ACC6_PDARK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "only_slots": [
+      "Paint",
+      "Bottom",
+      "Tex_CORVETTE_MISC"
+     ],
+     "inset": 0.8,
+     "note": "door/kick-panel outer skin between the dash ends and the door cards: single-sided, so through the windscreen you saw out of the car (user 2026-11-27, red circle) + whole door length (rear lower door showed through, 2026-11-27)"
+    }
+   ],
+   "drop_face_list": "cars/fill/mw_corvette_outside_glass_drop.json",
+   "shift_in_boxes": [
+    {
+     "boxes": [
+      [
+       -100,
+       50,
+       64,
+       -66,
+       77,
+       100
+      ]
+     ],
+     "prefix": [
+      "Tex_ACC6_"
+     ],
+     "inward": 1.5,
+     "skip_uv": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.165,
+       0.568
+      ]
+     ],
+     "note": "AC B/C-pillar trim behind the MW inner skin = shards (user 2026-12-11)"
+    },
+    {
+     "boxes": [
+      [
+       -127,
+       54,
+       74,
+       -106,
+       70,
+       94
+      ]
+     ],
+     "prefix": [
+      "Tex_ACC6_"
+     ],
+     "inward": 4.0,
+     "note": "AC rear-quarter trim poking through the hatch-glass side edges = black teeth from behind (user 2026-12-11)"
+    }
+   ],
+   "double_boxes": [
+    {
+     "boxes": [
+      [
+       -100,
+       50,
+       64,
+       -74,
+       77,
+       100
+      ]
+     ],
+     "prefix": [
+      "Tex_ACC6_PLAST",
+      "Tex_ACC6_DASH",
+      "Tex_ACC6_BELT"
+     ],
+     "note": "B/C-pillar trim seen from behind through the hatch glass: culled backs = black triangles (user 2026-12-11)"
     }
    ]
   },
@@ -489,10 +1176,19 @@
      "slot": "Mirror",
      "groups": [
       2
+     ],
+     "offset": [
+      -0.3,
+      0,
+      0
      ]
     }
    ],
-   "planar_uv": {}
+   "planar_uv": {},
+   "smooth_outline": {
+    "segments": 40,
+    "power": 2.6
+   }
   },
   "SideMirror_R": {
    "parts": [
@@ -501,11 +1197,20 @@
      "slot": "Mirror",
      "groups": [
       2
+     ],
+     "offset": [
+      -0.3,
+      0,
+      0
      ]
     }
    ],
    "planar_uv": {
     "flip_u": true
+   },
+   "smooth_outline": {
+    "segments": 40,
+    "power": 2.6
    }
   },
   "Aero_FrontBumper_KIT00": {
@@ -1108,6 +1813,17 @@
   "MW STYLE02_HOOD dump is empty (no float_array): left out"
  ],
  "masked_texture_slots": [
+  "Tex_ACC6_BADGE",
+  "Tex_ACC6_KNOBST",
+  "Tex_ACC6_MBADGE",
+  "Tex_ACC6_SBADGE",
+  "Tex_ACC6_SEMB",
+  "Tex_ACC6_SHIFTPAT",
+  "Tex_ACC6_STITCH",
+  "Tex_ACC6_SW_KNOBST",
+  "Tex_ACC6_SW_SBADGE",
+  "Tex_ACC6_SW_SEMB",
+  "Tex_ACC6_Z06SEAT",
   "Tex_CORVETTE_BADGING",
   "Tex_MWG_GRILL01",
   "Tex_MWG_GRILL02"
@@ -1148,44 +1864,80 @@
   "Tex_MWG_GRILL02": "C:\\Users\\noust/nfs-work/mwglobal_tex/textures",
   "Tex_MWG_GRILL01": "C:\\Users\\noust/nfs-work/mwglobal_tex/textures",
   "Tex_MWG_INTERCOOLER": "C:\\Users\\noust/nfs-work/mwglobal_tex/textures",
-  "Tex_MWG_RADIATOR": "C:/Users/noust/nfs-work/mwglobal_tex/textures"
+  "Tex_MWG_RADIATOR": "C:/Users/noust/nfs-work/mwglobal_tex/textures",
+  "Tex_ACC6_CARPET": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_MAT": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_RED": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_CLIMATE": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_Z06SEAT": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_DASH": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_BLUE": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_MBADGE": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_BADGE": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_SEMB": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_SHIFTPAT": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_CEIL": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_PDARK": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_BELT": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_DIALS": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_REDBLUE": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_PATTERN": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_KNOBST": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_EMBG": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_CHROME": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_MFD": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_PEDAL": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_BLACK": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_SPEAK": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_SBADGE": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_LEATHER": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_DIC": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_STITCH": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_TRIM": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_LIGHT": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_PLAST": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_PILLAR": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_SW_SBADGE": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_SW_EMBG": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_SW_DASH": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_SW_PLAST": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_SW_TRIM": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_SW_SEMB": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_SW_LEATHER": "C:\\Users\\noust/nfs-work/ac/c6/textures",
+  "Tex_ACC6_SW_KNOBST": "C:\\Users\\noust/nfs-work/ac/c6/textures"
  },
  "extract": {
   "SteeringWheel": {
    "from": "Body",
    "center": [
-    11.7,
-    -39.8,
-    62.4
+    -3.02,
+    -37.79,
+    61.93
    ],
-   "radius": 19,
+   "radius": 19.7,
    "x_range": [
-    2,
-    21
+    -15.02,
+    8.98
    ],
    "socket": "SteeringWheel",
    "align_x": true,
-   "pivot": [
-    12.42315,
-    -39.7577,
-    61.8693
-   ],
-   "tilt_deg": 14.91,
-   "socket_offset": [
-    0,
-    0,
-    0
-   ],
-   "uv_box": [
-    0.6,
-    0.38,
-    1.0,
-    0.8
-   ],
+   "static_behind": 7,
    "uv_slots": [
-    "Tex_CORVETTE_INTERIOR"
+    "Tex_ACC6_SW_DASH",
+    "Tex_ACC6_SW_EMBG",
+    "Tex_ACC6_SW_KNOBST",
+    "Tex_ACC6_SW_LEATHER",
+    "Tex_ACC6_SW_PLAST",
+    "Tex_ACC6_SW_SBADGE",
+    "Tex_ACC6_SW_SEMB",
+    "Tex_ACC6_SW_TRIM"
    ],
-   "note": "uv_slots leaves the Gauges strip (cluster face behind the wheel) in the dash: lowered 4 cm with the wheel it showed as a line across the dials (user 2026-11-06)"
+   "pivot": [
+    -2.47994,
+    -37.67875,
+    61.92959999999999
+   ],
+   "tilt_deg": 19.88
   }
  },
  "sockets": {
@@ -1193,12 +1945,12 @@
    {
     "name": "SteeringWheel",
     "loc": [
-     12.42,
-     -39.76,
-     61.87
+     -2.48,
+     -37.68,
+     61.93
     ],
     "rot": [
-     -14.91,
+     -19.88,
      0,
      0
     ]
@@ -1273,53 +2025,53 @@
    {
     "name": "Niddle_RPM",
     "loc": [
-     28.23,
-     -47.11,
-     62.97
+     27.48,
+     -43.0,
+     61.9
     ],
     "rot": [
      0,
      -90,
-     -97.2
+     -72.5
     ]
    },
    {
     "name": "Niddle_Speed",
     "loc": [
-     28.21,
-     -35.87,
-     63.09
+     26.55,
+     -32.37,
+     62.18
     ],
     "rot": [
      0,
      -90,
-     -97.2
+     -72.5
     ]
    },
    {
     "name": "Niddle_Fuel",
     "loc": [
-     28.7,
-     -24.24,
-     59.25
+     24.75,
+     -21.4,
+     57.96
     ],
     "rot": [
      0,
      -90,
-     -97.2
+     -72.5
     ]
    },
    {
     "name": "Niddle_Temp",
     "loc": [
-     28.69,
-     -57.74,
-     59.32
+     24.91,
+     -54.16,
+     57.96
     ],
     "rot": [
      0,
      -90,
-     -97.2
+     -72.5
     ]
    }
   ],
@@ -1327,13 +2079,13 @@
    {
     "name": "SideMirror_L",
     "loc": [
-     0.22,
+     -0.08,
      -94.62,
      73.09
     ],
     "rot": [
-     -8.02,
-     -20.18,
+     -6.5,
+     -18.95,
      0
     ]
    }
@@ -1342,230 +2094,131 @@
    {
     "name": "SideMirror_R",
     "loc": [
-     0.22,
+     -0.08,
      94.62,
      73.09
     ],
     "rot": [
-     -4.67,
-     31.06,
+     -4.03,
+     29.7,
      0
     ]
    }
   ]
  },
  "gauge_faces": {
-  "Tex_CORVETTE_INTERIOR": [
+  "Tex_ACC6_DIALS": [
    {
     "center": [
-     0.188,
-     0.288
+     0.763671875,
+     0.484375
     ],
-    "face": [
-     0.188,
-     0.288,
-     0.036
-    ],
-    "radius": 0.0306,
-    "rotate": 0,
+    "radius": 0.205,
     "min": 0,
-    "max": 7,
-    "text_step": 1,
-    "line_step": 0.5,
-    "start": 140,
-    "end": 400,
-    "red_from": 6.5,
-    "font": 0.2,
-    "captions": [
-     [
-      "x1000",
-      0.22,
-      270
-     ]
-    ],
-    "caption_font": 0.11
-   },
-   {
-    "center": [
-     0.2594,
-     0.2869
-    ],
-    "face": [
-     0.2594,
-     0.2869,
-     0.043
-    ],
-    "radius": 0.0369,
-    "rotate": 0,
-    "min": 0,
-    "max": 200,
+    "max": 220,
     "text_step": 20,
     "line_step": 10,
-    "start": 140,
-    "end": 400,
-    "font": 0.17,
+    "start": 171,
+    "end": 403,
+    "font": 0.13,
+    "number_radius": 0.74,
+    "tick_major": 0.84,
+    "tick_minor": 0.91,
     "captions": [
      [
       "MPH",
-      0.3,
+      0.42,
       90
      ]
     ],
-    "caption_font": 0.12
-   },
-   {
-    "center": [
-     0.334,
-     0.3217
+    "caption_font": 0.09,
+    "face_color": [
+     30,
+     30,
+     30
     ],
-    "face": [
-     0.334,
-     0.3217,
-     0.0184
+    "ink": [
+     236,
+     236,
+     232
     ],
-    "radius": 0.0148,
-    "rotate": 0,
-    "min": 0,
-    "max": 1,
-    "text_step": 1,
-    "line_step": 0.25,
-    "start": 210,
-    "end": 330,
-    "font": 0.34,
-    "labels": {
-     "0": "E",
-     "1": "F"
-    }
-   },
-   {
-    "center": [
-     0.119,
-     0.321
+    "minor_ink": [
+     205,
+     205,
+     200
     ],
-    "face": [
-     0.119,
-     0.321,
-     0.0176
+    "red_color": [
+     200,
+     50,
+     30
     ],
-    "radius": 0.014,
-    "rotate": 0,
-    "min": 40,
-    "max": 120,
-    "text_step": 80,
-    "line_step": 20,
-    "start": 210,
-    "end": 330,
-    "font": 0.34,
-    "labels": {
-     "40": "C",
-     "120": "H"
-    },
-    "red_from": 110
-   },
-   {
-    "center": [
-     0.133,
-     0.2955
-    ],
-    "face": [
-     0.133,
-     0.2955,
-     0.0163
-    ],
-    "radius": 0.0129,
-    "rotate": 0,
-    "min": 0,
-    "max": 80,
-    "text_step": 80,
-    "line_step": 20.0,
-    "start": 210,
-    "end": 330,
-    "font": 0.34,
-    "labels": {
-     "0": "0",
-     "80": "80"
-    }
-   },
-   {
-    "center": [
-     0.319,
-     0.2955
-    ],
-    "face": [
-     0.319,
-     0.2955,
-     0.0163
-    ],
-    "radius": 0.0129,
-    "rotate": 0,
-    "min": 8,
-    "max": 18,
-    "text_step": 10,
-    "line_step": 2.5,
-    "start": 210,
-    "end": 330,
-    "font": 0.34,
-    "labels": {
-     "8": "8",
-     "18": "18"
-    }
+    "font_file": "ariali.ttf"
    }
-  ]
- },
- "gauge_style": {
-  "face_color": [
-   52,
-   52,
-   54
-  ],
-  "ink": [
-   238,
-   238,
-   234
-  ],
-  "minor_ink": [
-   170,
-   170,
-   170
-  ],
-  "red_color": [
-   225,
-   35,
-   25
-  ],
-  "font_file": "arialbd.ttf",
-  "glow_face": [
-   90,
-   95,
-   105
-  ],
-  "glow_red": [
-   255,
-   40,
-   20
   ]
  },
  "gauge_ranges": {
   "RPM": {
-   "max": 7
+   "max": 7,
+   "start": 136,
+   "end": 312
   },
   "Speed": {
-   "max": 200,
-   "value_scale": 1.609344
+   "max": 220,
+   "value_scale": 1.609344,
+   "start": 171,
+   "end": 403
+  },
+  "Fuel": {
+   "start": 180,
+   "end": 360
+  },
+  "Temp": {
+   "min": 37.8,
+   "max": 126.7,
+   "start": 180,
+   "end": 360
   }
  },
  "texture_upscale": {
-  "Tex_CORVETTE_INTERIOR": 4
+  "Tex_CORVETTE_INTERIOR": 4,
+  "Tex_ACC6_DIALS": 2
  },
  "emissive_slots": {
-  "Gauges": {
-   "texture_slot": "Tex_CORVETTE_INTERIOR",
-   "glow": 1.5,
-   "mask_from_gauges": true
-  },
   "NeedleGlow": {
    "texture_slot": "Tex_CORVETTE_NEEDLE",
    "glow": 2.0
+  },
+  "Gauges": {
+   "texture_slot": "Tex_ACC6_DIALS",
+   "glow": 2.0,
+   "mask_from_gauges": true,
+   "glow_circles": [
+    [
+     0.24609375,
+     0.4765625,
+     0.24
+    ],
+    [
+     0.255859375,
+     0.83203125,
+     0.085
+    ],
+    [
+     0.751953125,
+     0.8359375,
+     0.085
+    ],
+    [
+     0.419921875,
+     0.837890625,
+     0.085
+    ],
+    [
+     0.5869140625,
+     0.8359375,
+     0.085
+    ]
+   ]
   }
  },
  "needle_color": [
@@ -1578,53 +2231,53 @@
    {
     "name": "Niddle_RPM",
     "loc": [
-     28.23,
-     -47.11,
-     62.97
+     27.48,
+     -43.0,
+     61.9
     ],
     "rot": [
      0,
      -90,
-     -97.2
+     -72.5
     ]
    },
    {
     "name": "Niddle_Speed",
     "loc": [
-     28.21,
-     -35.87,
-     63.09
+     26.55,
+     -32.37,
+     62.18
     ],
     "rot": [
      0,
      -90,
-     -97.2
+     -72.5
     ]
    },
    {
     "name": "Niddle_Fuel",
     "loc": [
-     28.7,
-     -24.24,
-     59.25
+     24.75,
+     -21.4,
+     57.96
     ],
     "rot": [
      0,
      -90,
-     -97.2
+     -72.5
     ]
    },
    {
     "name": "Niddle_Temp",
     "loc": [
-     28.69,
-     -57.74,
-     59.32
+     24.91,
+     -54.16,
+     57.96
     ],
     "rot": [
      0,
      -90,
-     -97.2
+     -72.5
     ]
    }
   ],
@@ -1982,5 +2635,6 @@
     46
    ]
   }
- ]
+ ],
+ "add_shapes": []
 }

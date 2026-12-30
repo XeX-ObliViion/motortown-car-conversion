@@ -253,12 +253,9 @@
     "S550_WINDSHIELD",
     "S550_WIPERS",
     "S550_WIPERSTALK",
-    {
-     "part": "S550_STEER_GT500",
-     "slot": "Tex_BNG_S550_STEERINGWHEEL"
-    }
+    "S550_STEER_GT500"
    ],
-   "reduce": 0.4
+   "reduce": 0.8
   },
   "SideMirror_L": {
    "parts": [
@@ -1005,9 +1002,9 @@
    "center": [
     17.2,
     -36.7,
-    85.7
+    88.0
    ],
-   "radius": 20,
+   "radius": 21.5,
    "x_range": [
     5,
     32
@@ -1015,25 +1012,30 @@
    "uv_slots": [
     "Tex_BNG_S550_BADGE_STEER_GT350",
     "Tex_BNG_S550_CAPSULE",
+    "Tex_BNG_S550_CARPET",
+    "Tex_BNG_S550_LEATHER",
     "Tex_BNG_S550_LEATHER_STEER_GT500",
+    "Tex_BNG_S550_LEATHER_STITCHING",
+    "Tex_BNG_S550_PLASTIC",
     "Tex_BNG_S550_STEERINGWHEEL",
     "Tex_BNG_S550_SYMBOLS_EMBOSSED",
     "Tex_BNG_S550_SYMBOLS_GT350"
    ],
    "uv_box": [
-    -99,
-    -99,
-    99,
-    99
+    -1000000.0,
+    -1000000.0,
+    1000000.0,
+    1000000.0
    ],
    "socket": "SteeringWheel",
    "align_x": true,
    "pivot": [
-    17.116565,
+    17.205815,
     -36.69215,
-    88.00479999999999
+    88.2663
    ],
-   "tilt_deg": 16.54
+   "tilt_deg": 16.95,
+   "static_behind": 7
   }
  },
  "mirror_sockets": {
@@ -1138,7 +1140,7 @@
  "needle_width": 0.4,
  "emissive_slots": {
   "NeedleGlow": {
-   "texture_slot": "Tex_GT350R_NEEDLE",
+   "texture_slot": "Tex_GT500D_NEEDLE",
    "glow": 2.0
   }
  },
@@ -1306,6 +1308,119 @@
      "6": 0.734
     },
     "note": "mod s550_transmission_6M_gt; real final 3.73 folded in (game row FD_3.31)"
+   },
+   {
+    "row": "BNG_S550_6MT_RACE",
+    "base_row": "6SpeedSportsLP670",
+    "asset": "BNG_S550_6MT_RACE",
+    "base_asset": "Cars/Parts/Transmission/Manual6SpeedSports_LP670",
+    "display_name": "Race 6-Speed Manual (S550, GT350 ratios)",
+    "cost": 8000,
+    "mass": 85,
+    "ratios": {
+     "R": -4.203,
+     "1": 3.666,
+     "2": 2.516,
+     "3": 1.815,
+     "4": 1.401,
+     "5": 1.127,
+     "6": 0.709
+    },
+    "note": "mod s550_transmission_6M_race at its default ratios; real final 3.73 folded in (game row FD_3.31)"
+   },
+   {
+    "row": "BNG_S550_TKX_DRAG",
+    "base_row": "6SpeedSportsLP670",
+    "asset": "BNG_S550_TKX_DRAG",
+    "base_asset": "Cars/Parts/Transmission/Manual6SpeedSports_LP670",
+    "display_name": "Drag: Tremec TKX 5-Speed",
+    "cost": 7000,
+    "mass": 85,
+    "ratios": {
+     "R": -3.381,
+     "1": 3.685,
+     "2": 2.231,
+     "3": 1.51,
+     "4": 1.127,
+     "5": 0.811
+    },
+    "note": "real Tremec ratios, tremec-blog.com aftermarket ratio table (TKX Ford 26-spline); real final 3.73 folded in (game row FD_3.31)"
+   },
+   {
+    "row": "BNG_S550_MAGNUM_CR",
+    "base_row": "6SpeedSportsLP670",
+    "asset": "BNG_S550_MAGNUM_CR",
+    "base_asset": "Cars/Parts/Transmission/Manual6SpeedSports_LP670",
+    "display_name": "Circuit: Tremec Magnum XL Close-Ratio 6-Speed",
+    "cost": 8000,
+    "mass": 85,
+    "ratios": {
+     "R": -3.268,
+     "1": 2.998,
+     "2": 2.006,
+     "3": 1.465,
+     "4": 1.127,
+     "5": 0.902,
+     "6": 0.71
+    },
+    "note": "real Tremec ratios, tremec-blog.com aftermarket ratio table (Magnum XL 05-up Mustang); real final 3.73 folded in (game row FD_3.31)"
+   },
+   {
+    "row": "BNG_S550_MAGNUM_WR",
+    "base_row": "6SpeedSportsLP670",
+    "asset": "BNG_S550_MAGNUM_WR",
+    "base_asset": "Cars/Parts/Transmission/Manual6SpeedSports_LP670",
+    "display_name": "Tremec Magnum XL Wide-Ratio 6-Speed",
+    "cost": 8000,
+    "mass": 85,
+    "ratios": {
+     "R": -3.268,
+     "1": 3.347,
+     "2": 2.366,
+     "3": 1.645,
+     "4": 1.127,
+     "5": 0.902,
+     "6": 0.71
+    },
+    "note": "real Tremec ratios, tremec-blog.com aftermarket ratio table (Magnum XL 05-up Mustang); real final 3.73 folded in (game row FD_3.31)"
+   },
+   {
+    "row": "BNG_S550_MAGNUM_TS",
+    "base_row": "6SpeedSportsLP670",
+    "asset": "BNG_S550_MAGNUM_TS",
+    "base_asset": "Cars/Parts/Transmission/Manual6SpeedSports_LP670",
+    "display_name": "Top Speed: Tremec Magnum Wide-Ratio 6-Speed (0.50 overdrive)",
+    "cost": 8500,
+    "mass": 85,
+    "ratios": {
+     "R": -3.268,
+     "1": 3.347,
+     "2": 2.366,
+     "3": 1.645,
+     "4": 1.127,
+     "5": 0.834,
+     "6": 0.563
+    },
+    "note": "real Tremec ratios, tremec-blog.com aftermarket ratio table (Magnum Ford 0.74/0.50 overdrives); real final 3.73 folded in (game row FD_3.31)"
+   },
+   {
+    "row": "BNG_S550_TR6060",
+    "base_row": "6SpeedSportsLP670",
+    "asset": "BNG_S550_TR6060",
+    "base_asset": "Cars/Parts/Transmission/Manual6SpeedSports_LP670",
+    "display_name": "Tremec TR-6060 6-Speed (2013-14 Shelby GT500)",
+    "cost": 9000,
+    "mass": 85,
+    "ratios": {
+     "R": -3.268,
+     "1": 2.998,
+     "2": 2.051,
+     "3": 1.465,
+     "4": 1.127,
+     "5": 0.868,
+     "6": 0.563
+    },
+    "note": "real Tremec ratios, 2014 Ford Mustang Shelby GT500 owner's supplement; real final 3.73 folded in (game row FD_3.31)"
    },
    {
     "row": "BNG_S550_6AT",
@@ -2107,6 +2222,19 @@
  "sockets": {
   "Body": [
    {
+    "name": "SteeringWheel",
+    "loc": [
+     17.21,
+     -36.69,
+     88.27
+    ],
+    "rot": [
+     -16.95,
+     0,
+     0
+    ]
+   },
+   {
     "name": "RearWing",
     "loc": [
      -215.0,
@@ -2119,6 +2247,77 @@
      0
     ],
     "note": "trunk-lid top: game universal wings sit here; our wing meshes are offset by -loc"
+   }
+  ],
+  "Dashboard": [
+   {
+    "name": "Niddle_RPM",
+    "loc": [
+     43.449999999999996,
+     -35.75,
+     90.25
+    ],
+    "rot": [
+     0,
+     -90,
+     -90
+    ]
+   },
+   {
+    "name": "Niddle_Fuel",
+    "loc": [
+     43.449999999999996,
+     -28.7,
+     90.25
+    ],
+    "rot": [
+     0,
+     -90,
+     -90
+    ]
+   },
+   {
+    "name": "Niddle_Temp",
+    "loc": [
+     43.449999999999996,
+     -23.6,
+     90.25
+    ],
+    "rot": [
+     0,
+     -90,
+     -90
+    ]
+   }
+  ],
+  "SideMirror_L": [
+   {
+    "name": "SideMirror_L",
+    "loc": [
+     23.67,
+     -94.74,
+     102.13
+    ],
+    "rot": [
+     -2.44,
+     -18.73,
+     0
+    ]
+   }
+  ],
+  "SideMirror_R": [
+   {
+    "name": "SideMirror_R",
+    "loc": [
+     23.67,
+     94.74,
+     102.13
+    ],
+    "rot": [
+     -1.49,
+     29.78,
+     0
+    ]
    }
   ]
  },
@@ -2472,5 +2671,11 @@
   "RPM": 0.8,
   "Fuel": 0.8,
   "Temp": 0.8
- }
+ },
+ "masked_texture_slots": [
+  "Tex_BNG_S550_SYMBOLS_GT350",
+  "Tex_BNG_S550_BADGE_STEER_GT350",
+  "Tex_BNG_S550_SYMBOLS_EMBOSSED",
+  "Tex_BNG_S550_CAPSULE"
+ ]
 }

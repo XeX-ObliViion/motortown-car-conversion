@@ -169,6 +169,21 @@ GEARBOXES = [
             "Cars/Parts/Transmission/Manual6SpeedSports_LP670", 5000, 90, "mod s550_transmission_6M"),
     gearbox("BNG_S550_6MT_GT", "Getrag MT82 6-Speed GT (S550)", [-3.73, 3.657, 2.43, 1.686, 1.315, 1.0, 0.651],
             "Cars/Parts/Transmission/Manual6SpeedSports_LP670", 5500, 90, "mod s550_transmission_6M_gt"),
+    # Race gear sets as garage parts (user 2026-12-14: gear changes in the garage, not F8): the mod's race box at its
+    # default (GT350) ratios + real Tremec boxes. Drafted by the local Qwen from these facts, checked line by line;
+    # the TKX base corrected to the LP670 asset (make_transmission rebuilds the gear count, as for the AC F40).
+    gearbox("BNG_S550_6MT_RACE", "Race 6-Speed Manual (S550, GT350 ratios)", [-3.73, 3.253, 2.233, 1.611, 1.243, 1.0, 0.629],
+            "Cars/Parts/Transmission/Manual6SpeedSports_LP670", 8000, 85, "mod s550_transmission_6M_race at its default ratios"),
+    gearbox("BNG_S550_TKX_DRAG", "Drag: Tremec TKX 5-Speed", [-3.00, 3.27, 1.98, 1.34, 1.00, 0.72],
+            "Cars/Parts/Transmission/Manual6SpeedSports_LP670", 7000, 85, "real Tremec ratios, tremec-blog.com aftermarket ratio table (TKX Ford 26-spline)"),
+    gearbox("BNG_S550_MAGNUM_CR", "Circuit: Tremec Magnum XL Close-Ratio 6-Speed", [-2.90, 2.66, 1.78, 1.30, 1.00, 0.80, 0.63],
+            "Cars/Parts/Transmission/Manual6SpeedSports_LP670", 8000, 85, "real Tremec ratios, tremec-blog.com aftermarket ratio table (Magnum XL 05-up Mustang)"),
+    gearbox("BNG_S550_MAGNUM_WR", "Tremec Magnum XL Wide-Ratio 6-Speed", [-2.90, 2.97, 2.10, 1.46, 1.00, 0.80, 0.63],
+            "Cars/Parts/Transmission/Manual6SpeedSports_LP670", 8000, 85, "real Tremec ratios, tremec-blog.com aftermarket ratio table (Magnum XL 05-up Mustang)"),
+    gearbox("BNG_S550_MAGNUM_TS", "Top Speed: Tremec Magnum Wide-Ratio 6-Speed (0.50 overdrive)", [-2.90, 2.97, 2.10, 1.46, 1.00, 0.74, 0.50],
+            "Cars/Parts/Transmission/Manual6SpeedSports_LP670", 8500, 85, "real Tremec ratios, tremec-blog.com aftermarket ratio table (Magnum Ford 0.74/0.50 overdrives)"),
+    gearbox("BNG_S550_TR6060", "Tremec TR-6060 6-Speed (2013-14 Shelby GT500)", [-2.90, 2.66, 1.82, 1.30, 1.00, 0.77, 0.50],
+            "Cars/Parts/Transmission/Manual6SpeedSports_LP670", 9000, 85, "real Tremec ratios, 2014 Ford Mustang Shelby GT500 owner's supplement"),
     gearbox("BNG_S550_6AT", "6R80 6-Speed Automatic (S550)", [-3.4, 4.17, 2.34, 1.52, 1.14, 0.86, 0.69],
             "Cars/Parts/Transmission/TQ4SpeedMuscle", 6000, 100, "mod s550_transmission_6A on the game torque-converter automatic (7.20: More Tuning bases no longer parse)"),
     gearbox("BNG_S550_10AT", "10R80 10-Speed Automatic (S550)", [-4.86, 4.7, 2.99, 2.15, 1.77, 1.52, 1.28, 1.0, 0.85, 0.69, 0.64],

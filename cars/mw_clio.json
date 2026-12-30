@@ -16,36 +16,36 @@
  "blueprint": {
   "seats": {
    "DriverSeat_GEN_VARIABLE": [
-    -35,
-    31.6,
-    37
+    -23.4,
+    -34.0,
+    17.0
    ],
    "PassengerSeat1_GEN_VARIABLE": [
-    -35,
-    -31.6,
-    37
+    -23.4,
+    34.0,
+    17.0
    ],
    "PassengerSeat2_GEN_VARIABLE": [
-    -35,
-    -31.6,
-    37
+    -23.4,
+    34.0,
+    17.0
    ],
    "PassengerSeat3_GEN_VARIABLE": [
-    -35,
-    31.6,
-    37
+    -23.4,
+    34.0,
+    17.0
    ]
   },
   "cockpit_camera": [
-   -35,
-   31.6,
-   100
+   -26.4,
+   -34.0,
+   96.0
   ],
   "components": {
    "RoomMirror_GEN_VARIABLE": [
-    24,
-    0,
-    103
+    29.03,
+    -0.09,
+    107.54
    ],
    "CabinDomeLightSlot_GEN_VARIABLE": [
     -40,
@@ -101,8 +101,8 @@
   "hide_meshes": [],
   "component_rotations": {
    "RoomMirror_GEN_VARIABLE": [
-    3.0,
-    -14.0,
+    4.6,
+    15.6,
     0
    ]
   },
@@ -231,7 +231,70 @@
   "0x69C032BA": "Tex_MWG_GRILL02",
   "0x427B4565": "Tex_MWG_INTERCOOLER",
   "0x8C283C65": "Bottom",
-  "0x68100815": "Tex_MWG_RADIATOR"
+  "0x68100815": "Tex_MWG_RADIATOR",
+  "INT_leather_seat": "Tex_ACCLIO_LEATHER",
+  "INT_leather_doors": "Tex_ACCLIO_LEATHER",
+  "INT_leather_dash": "Tex_ACCLIO_LEATHER",
+  "INT_leather_console": "Tex_ACCLIO_LEATHER",
+  "INT_leather_handbrake": "Tex_ACCLIO_LEATHER",
+  "INT_suedeperforated_seat": "Tex_ACCLIO_SUEDE",
+  "INT_alcantara": "Tex_ACCLIO_SUEDE",
+  "INT_velvet": "Tex_ACCLIO_SUEDE",
+  "INT_chrome_smooth": "Tex_ACCLIO_SUEDE",
+  "INT_fabric_hoodliner": "Tex_ACCLIO_HEAD",
+  "INT_leather_visors": "Tex_ACCLIO_HEAD",
+  "INT_plastic_grey": "Tex_ACCLIO_HEAD",
+  "INT_plastic_white": "Tex_ACCLIO_TRIM",
+  "INT_fabric": "Tex_ACCLIO_CARPET",
+  "INT_plastic_red": "Tex_ACCLIO_RED",
+  "INT_plastic_yellow": "Tex_ACCLIO_YELLOW",
+  "INT_glass_projector": "Tex_ACCLIO_LIGHT",
+  "INT_lights_lamp": "Tex_ACCLIO_LIGHT",
+  "INT_decals_white": "Tex_ACCLIO_WHITE",
+  "INT_decals_steer": "Tex_ACCLIO_PLAST",
+  "INT_rubber": "Tex_ACCLIO_BLACK",
+  "INT_metal_sled": "Tex_ACCLIO_BLACK",
+  "INT_metal_nodet": "Tex_ACCLIO_BLACK",
+  "INT_display": "Tex_ACCLIO_BLACK",
+  "INT_plastic_gauge": "Tex_ACCLIO_BLACK",
+  "INT_plastic_pillar": "Tex_ACCLIO_PLAST",
+  "INT_plastic_rough": "Tex_ACCLIO_PLAST",
+  "INT_plastic_button": "Tex_ACCLIO_PLAST",
+  "INT_plastic_smooth": "Tex_ACCLIO_PLAST",
+  "INT_plastic_console": "Tex_ACCLIO_PLAST",
+  "INT_plastic_dash": "Tex_ACCLIO_PLAST",
+  "INT_plastic_doors": "Tex_ACCLIO_PLAST",
+  "INT_plastic_speaker": "Tex_ACCLIO_PLAST",
+  "INT_woofer": "Tex_ACCLIO_PLAST",
+  "INT_plastic_hazard": "Tex_ACCLIO_PLAST",
+  "INT_plastic_shelf": "Tex_ACCLIO_PLAST",
+  "INT_plastic_shelf_cap": "Tex_ACCLIO_PLAST",
+  "EXT_plastic": "Tex_ACCLIO_PLAST",
+  "INT_plastic_embossed": "Tex_ACCLIO_PLAST",
+  "INT_plastic_shiny": "Tex_ACCLIO_PLAST",
+  "INT_plastic_vents": "Tex_ACCLIO_PLAST",
+  "EXT_frame": "Tex_ACCLIO_PLAST",
+  "INT_chrome_satin": "Tex_ACCLIO_METAL",
+  "INT_aluminium_brushed": "Tex_ACCLIO_METAL",
+  "INT_PEDALS": "Tex_ACCLIO_METAL",
+  "INT_chrome_polished_seat": "Tex_ACCLIO_METAL",
+  "INT_metal": "Tex_ACCLIO_METAL",
+  "INT_chrome_polished": "Tex_ACCLIO_METAL",
+  "INT_aluminum_satin": "Tex_ACCLIO_METAL",
+  "INT_carpaint": "Tex_ACCLIO_PLAST",
+  "INT_decals": "Tex_ACCLIO_DECALS",
+  "INT_fuel": "Tex_ACCLIO_DECALS",
+  "INT_decals_embossed": "Tex_ACCLIO_EMBOSS",
+  "INT_fabric_renault": "Tex_ACCLIO_EMBLEM",
+  "INT_plate": "Tex_ACCLIO_TAGS",
+  "INT_decals_renault": "Tex_ACCLIO_TAGS",
+  "INT_seams": "Tex_ACCLIO_STITCH",
+  "INT_screw": "Tex_ACCLIO_SCREW",
+  "INT_screw_small": "Tex_ACCLIO_SCREWS",
+  "INT_shifter_gear": "Tex_ACCLIO_SHIFT",
+  "INT_speaker": "Tex_ACCLIO_GRILLE",
+  "INT_BELT": "Tex_ACCLIO_BELT",
+  "INT_gauge": "Tex_ACCLIO_DIALS"
  },
  "texture_sources": {
   "Tex_CLIO_INTERIOR": "0x2FC3C2B1",
@@ -244,7 +307,36 @@
   "Tex_MWG_GRILL02": "0x69C032BA",
   "Tex_MWG_GRILL01": "0x69C032B9",
   "Tex_MWG_INTERCOOLER": "0x427B4565",
-  "Tex_MWG_RADIATOR": "0x68100815"
+  "Tex_MWG_RADIATOR": "0x68100815",
+  "Tex_ACCLIO_LEATHER": "baked/CLIO_LEATHER.png",
+  "Tex_ACCLIO_SUEDE": "baked/CLIO_SUEDE.png",
+  "Tex_ACCLIO_HEAD": "baked/CLIO_HEAD.png",
+  "Tex_ACCLIO_TRIM": "baked/CLIO_TRIM.png",
+  "Tex_ACCLIO_CARPET": "baked/CLIO_CARPET.png",
+  "Tex_ACCLIO_RED": "baked/CLIO_RED.png",
+  "Tex_ACCLIO_YELLOW": "baked/CLIO_YELLOW.png",
+  "Tex_ACCLIO_LIGHT": "baked/CLIO_LIGHT.png",
+  "Tex_ACCLIO_WHITE": "baked/CLIO_WHITE.png",
+  "Tex_ACCLIO_PLAST": "baked/CLIO_PLAST.png",
+  "Tex_ACCLIO_BLACK": "baked/CLIO_BLACK.png",
+  "Tex_ACCLIO_METAL": "baked/CLIO_METAL.png",
+  "Tex_ACCLIO_DECALS": "ren_clio_03_symbols_diff.dds",
+  "Tex_ACCLIO_EMBOSS": "ren_clio_03_symbols_embossed_opac.dds",
+  "Tex_ACCLIO_EMBLEM": "ren_emblem_004_opac.dds",
+  "Tex_ACCLIO_TAGS": "ren_clio_03_doortags_diff.dds",
+  "Tex_ACCLIO_STITCH": "stitch.png",
+  "Tex_ACCLIO_SCREW": "screw.png",
+  "Tex_ACCLIO_SCREWS": "screwSMALL.png",
+  "Tex_ACCLIO_SHIFT": "ruf_shifter_001_diff.dds",
+  "Tex_ACCLIO_GRILLE": "grid_square.dds",
+  "Tex_ACCLIO_BELT": "cinture.dds",
+  "Tex_ACCLIO_DIALS": "baked/CLIO_DIALS.png",
+  "Tex_ACCLIO_SW_METAL": "baked/CLIO_METAL.png",
+  "Tex_ACCLIO_SW_LEATHER": "baked/CLIO_LEATHER.png",
+  "Tex_ACCLIO_SW_PLAST": "baked/CLIO_PLAST.png",
+  "Tex_ACCLIO_SW_STITCH": "stitch.png",
+  "Tex_ACCLIO_SW_TAGS": "ren_clio_03_doortags_diff.dds",
+  "Tex_ACCLIO_SW_DECALS": "ren_clio_03_symbols_diff.dds"
  },
  "meshes": {
   "Body": {
@@ -280,7 +372,6 @@
     {
      "part": "KIT00_FRONT_WINDOW"
     },
-    "KIT00_INTERIOR",
     "KIT00_LEFT_HEADLIGHT",
     "KIT00_LEFT_HEADLIGHT_GLASS",
     {
@@ -307,60 +398,292 @@
      ]
     },
     "KIT00_LEFT_BRAKELIGHT",
-    "KIT00_RIGHT_BRAKELIGHT"
+    "KIT00_RIGHT_BRAKELIGHT",
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/clio/geo",
+     "prefix": "AC_CLIO",
+     "xform": {
+      "s": [
+       0.966,
+       1.0,
+       1.0
+      ],
+      "t": [
+       1.75,
+       0.0,
+       -17.8
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "COCKPIT_HR",
+     "skip_groups": [
+      106,
+      107,
+      109,
+      112,
+      105,
+      108,
+      110,
+      111,
+      3,
+      4,
+      82
+     ],
+     "note": "out: AC needles + caps (game needles), room-mirror housing + glass (game mirror), dial glass"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/clio/geo",
+     "prefix": "AC_CLIO",
+     "xform": {
+      "s": [
+       0.966,
+       1.0,
+       1.0
+      ],
+      "t": [
+       1.75,
+       0.0,
+       -17.8
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      0
+     ],
+     "slot": "Tex_ACCLIO_SW_METAL"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/clio/geo",
+     "prefix": "AC_CLIO",
+     "xform": {
+      "s": [
+       0.966,
+       1.0,
+       1.0
+      ],
+      "t": [
+       1.75,
+       0.0,
+       -17.8
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      1
+     ],
+     "slot": "Tex_ACCLIO_SW_LEATHER"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/clio/geo",
+     "prefix": "AC_CLIO",
+     "xform": {
+      "s": [
+       0.966,
+       1.0,
+       1.0
+      ],
+      "t": [
+       1.75,
+       0.0,
+       -17.8
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      2
+     ],
+     "slot": "Tex_ACCLIO_SW_PLAST"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/clio/geo",
+     "prefix": "AC_CLIO",
+     "xform": {
+      "s": [
+       0.966,
+       1.0,
+       1.0
+      ],
+      "t": [
+       1.75,
+       0.0,
+       -17.8
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      3
+     ],
+     "slot": "Tex_ACCLIO_SW_STITCH"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/clio/geo",
+     "prefix": "AC_CLIO",
+     "xform": {
+      "s": [
+       0.966,
+       1.0,
+       1.0
+      ],
+      "t": [
+       1.75,
+       0.0,
+       -17.8
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      4
+     ],
+     "slot": "Tex_ACCLIO_SW_TAGS"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/clio/geo",
+     "prefix": "AC_CLIO",
+     "xform": {
+      "s": [
+       0.966,
+       1.0,
+       1.0
+      ],
+      "t": [
+       1.75,
+       0.0,
+       -17.8
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      5
+     ],
+     "slot": "Tex_ACCLIO_SW_PLAST"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/clio/geo",
+     "prefix": "AC_CLIO",
+     "xform": {
+      "s": [
+       0.966,
+       1.0,
+       1.0
+      ],
+      "t": [
+       1.75,
+       0.0,
+       -17.8
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      6
+     ],
+     "slot": "Tex_ACCLIO_SW_DECALS"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/clio/geo",
+     "prefix": "AC_CLIO",
+     "xform": {
+      "s": [
+       0.966,
+       1.0,
+       1.0
+      ],
+      "t": [
+       1.75,
+       0.0,
+       -17.8
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      7
+     ],
+     "slot": "Tex_ACCLIO_SW_PLAST"
+    }
    ],
    "drop_slots": [
     "LampGlass"
    ],
    "uv_split": [
     {
-     "from": "Tex_CLIO_INTERIOR",
+     "from": "Tex_ACCLIO_DIALS",
      "to": "Gauges",
      "box": [
-      0.49,
-      0.43,
-      0.82,
-      0.58
+      -2,
+      -2,
+      3,
+      3
+     ],
+     "box3d": [
+      43.29,
+      -52.0,
+      62.2,
+      55.85,
+      -16.0,
+      78.2
      ]
     }
    ],
-   "drop_boxes": [
-    [
-     20,
-     -11.5,
-     97.5,
-     28,
-     11.5,
-     113
-    ]
-   ],
-   "inner_skin": {
-    "boxes": [
-     [
-      -80,
-      45,
-      85,
-      -40,
-      70,
-      115
+   "inner_skin": [
+    {
+     "boxes": [
+      [
+       -80,
+       45,
+       85,
+       -40,
+       70,
+       115
+      ],
+      [
+       -62,
+       40,
+       72,
+       -33,
+       75,
+       100
+      ]
      ],
-     [
-      -62,
-      40,
-      72,
-      -33,
-      75,
-      100
-     ]
-    ],
-    "slot": "Tex_CLIO_INTERIOR",
-    "uv": [
-     0.188,
-     0.719
-    ],
-    "inset": 0.0,
-    "note": "B-pillar: the MW model lacks an outer face there (see-through, user 2026-11-06 x2); reversed black copies close it"
-   },
+     "slot": "Tex_CLIO_INTERIOR",
+     "uv": [
+      0.188,
+      0.719
+     ],
+     "inset": 0.0,
+     "note": "B-pillar: the MW model lacks an outer face there (see-through, user 2026-11-06 x2); reversed black copies close it"
+    },
+    {
+     "boxes": [
+      [
+       -5,
+       52,
+       72,
+       85,
+       80,
+       118
+      ]
+     ],
+     "slot": "Tex_ACCLIO_BLACK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "only_slots": [
+      "Paint",
+      "Bottom",
+      "Tex_CLIO_MISC"
+     ],
+     "inset": 0.3,
+     "note": "A-pillars: light slits/outline between the AC pillar trim and the MW glass seen from the seat (user 2026-12-11)"
+    }
+   ],
    "recolor_boxes": [
     {
      "from": "Tex_CLIO_INTERIOR",
@@ -383,6 +706,206 @@
      ],
      "outward_only": true,
      "note": "pillar fill: outside faces body colour (user 2026-11-06: black patch)"
+    },
+    {
+     "from": "Tex_ACCLIO_LEATHER",
+     "to": "Tex_ACCLIO_TRIM",
+     "uv": [
+      0.1981,
+      1.497
+     ],
+     "box": [
+      36,
+      62,
+      84,
+      55,
+      70,
+      93
+     ],
+     "note": "door-card front upright at the A-pillar base: light leather read as a block clipping the pillar; real Clio has a dark sail panel there (user 2026-12-12)"
+    }
+   ],
+   "extra_tris": [
+    {
+     "file": "cars/fill/mw_clio_bpillar_inner.json",
+     "slot": "Tex_ACCLIO_PLAST",
+     "uv": [
+      0.927,
+      1.945
+     ],
+     "note": "B-pillar inner faces (>1 cm inboard of the side glass) were body colour -> jagged paint steps seen through the window edges; cabin plastic like the real car (user 2026-11-28; exterior pillar stays body colour)"
+    },
+    {
+     "file": "cars/fill/mw_clio_rearback.json",
+     "slot": "Tex_ACCLIO_PLAST",
+     "uv": [
+      0.927,
+      1.945
+     ],
+     "note": "dark back sides for faces see-through via the rear hatch glass (ray test from 6 eyes behind the car; sky showed at the glass lower corners, 2026-11-28)"
+    },
+    {
+     "file": "cars/fill/mw_clio_railback.json",
+     "slot": "Tex_ACCLIO_PLAST",
+     "uv": [
+      0.927,
+      1.945
+     ],
+     "note": "roof rails / pillar tops see-through from the seat (ray scan, 7 head positions incl. passenger side): dark back sides so the rear-glass fill does not float as patches (2026-11-28)"
+    },
+    {
+     "file": "cars/fill/mw_clio_apillarback.json",
+     "slot": "Tex_ACCLIO_PLAST",
+     "uv": [
+      0.927,
+      1.945
+     ],
+     "note": "A-pillar / window-front faces see-through from the seat (triangles, user 2026-11-28): dark back sides, ray scan 7 head positions"
+    },
+    {
+     "file": "cars/fill/mw_clio_rearglass_sides.json",
+     "slot": "Tex_ACCLIO_PLAST",
+     "uv": [
+      0.927,
+      1.945
+     ],
+     "note": "dark backing behind the outer 10 cm of each side of the rear glass, 1.5 cm in, facing out (see-through strips at the glass side edges: nothing behind them, rays left through the sills; user 2026-11-28)"
+    },
+    {
+     "file": "cars/fill/mw_clio_wintop.json",
+     "slot": "Tex_ACCLIO_PLAST",
+     "uv": [
+      0.927,
+      1.945
+     ],
+     "note": "dark seal backing along the top edge of the door and rear-quarter windows (0.6 cm inboard, glass top -1.5..+1.5, facing out, flat top only): light strips / see-through at the window tops (user 2026-11-28)"
+    },
+    {
+     "file": "cars/fill/mw_clio_framecorner.json",
+     "slot": "Bottom",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": "door-window frame corner pieces (z<77) CLIPPED straight at x -54.3 and kept black: the seal ends cleanly at the B-pillar (recolouring them cut the seal corner, user 2026-11-28)"
+    },
+    {
+     "file": "cars/fill/mw_clio_apillar_trimfill.json",
+     "slot": "Tex_ACCLIO_TRIM",
+     "uv": [
+      0.155,
+      1.044
+     ],
+     "note": "faces seen through the triangular hole in the A-pillar trim cover -> trim colour (black triangle splotch, user 2026-11-28)"
+    },
+    {
+     "file": "cars/fill/mw_clio_apillar_trimback.json",
+     "slot": "Tex_ACCLIO_TRIM",
+     "uv": [
+      0.155,
+      1.044
+     ],
+     "note": "remaining see-through slivers at the A-pillar trim (dense seat ray scan, 8 head positions) -> trim-coloured back sides"
+    },
+    {
+     "file": "cars/fill/mw_clio_bpillar_skin.json",
+     "slot": "Paint",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": "body-colour B-pillar skin x -54.3..-44.8 (stops in front of the rear-window seal corner, user 2026-11-28), z 74..106, 0.1 cm outboard of the panes, smooth vertex normals"
+    },
+    {
+     "file": "cars/fill/mw_clio_rearglass_top.json",
+     "slot": "Tex_ACCLIO_PLAST",
+     "uv": [
+      0.927,
+      1.945
+     ],
+     "note": "dark backing along the rear-glass top edge under the spoiler (-3..+2.5 cm, 1.5 cm in, facing out): light gap between rear glass and roof/wing (user 2026-11-28)"
+    },
+    {
+     "file": "cars/fill/mw_clio_pillartri.json",
+     "slot": "Tex_ACCLIO_TRIM",
+     "uv": [
+      0.1981,
+      1.497
+     ],
+     "note": "missing triangle in the driver A-pillar trim (user 2026-12-12)"
+    },
+    {
+     "file": "cars/fill/mw_clio_screenbase.json",
+     "slot": "Tex_ACCLIO_PLAST",
+     "uv": [
+      0.927,
+      1.945
+     ],
+     "note": "dash-colour strip 1 cm under the windscreen base: hides the jagged gaps between the AC dash edge and the glass (user 2026-12-12)"
+    },
+    {
+     "file": "cars/fill/mw_clio_apillar_strip.json",
+     "slot": "Tex_ACCLIO_PLAST",
+     "uv": [
+      0.927,
+      1.945
+     ],
+     "note": "dark strip just inside the door glass along each A-pillar: the AC pillar trim is narrower than the MW pillar, the window strip between showed as holes (user 2026-12-12)"
+    }
+   ],
+   "drop_outside_shell": {
+    "prefix": [
+     "Tex_ACCLIO_"
+    ],
+    "z_min": 84,
+    "note": "AC faces poking out of the MW roof/window tops (as on the other AC cabins)"
+   },
+   "drop_face_list": "cars/fill/mw_clio_drop.json",
+   "drop_centroid_boxes": [
+    {
+     "boxes": [
+      [
+       34,
+       -67,
+       84,
+       40,
+       -63,
+       93
+      ],
+      [
+       34,
+       63,
+       84,
+       40,
+       67,
+       93
+      ]
+     ],
+     "prefix": [
+      "Tex_ACCLIO_LEATHER"
+     ],
+     "note": "door-card upright's outboard flat face beside the glass stuck out past the MW A-pillar (user 2026-12-12)"
+    }
+   ],
+   "smooth_boxes": [
+    {
+     "boxes": [
+      [
+       28,
+       52,
+       78,
+       58,
+       72,
+       102
+      ]
+     ],
+     "prefix": [
+      "Tex_ACCLIO_TRIM",
+      "Tex_ACCLIO_PLAST",
+      "Tex_ACCLIO_LEATHER"
+     ],
+     "deg": 88,
+     "note": "A-pillar bases: fill triangles + recoloured door-card uprights showed as flat facets (user 2026-12-12)"
     }
    ]
   },
@@ -1118,6 +1641,18 @@
   "dealer bay (user F6)"
  ],
  "masked_texture_slots": [
+  "Tex_ACCLIO_DECALS",
+  "Tex_ACCLIO_EMBLEM",
+  "Tex_ACCLIO_EMBOSS",
+  "Tex_ACCLIO_GRILLE",
+  "Tex_ACCLIO_SCREW",
+  "Tex_ACCLIO_SCREWS",
+  "Tex_ACCLIO_SHIFT",
+  "Tex_ACCLIO_STITCH",
+  "Tex_ACCLIO_SW_DECALS",
+  "Tex_ACCLIO_SW_STITCH",
+  "Tex_ACCLIO_SW_TAGS",
+  "Tex_ACCLIO_TAGS",
   "Tex_CLIO_BADGING",
   "Tex_MWG_GRILL01",
   "Tex_MWG_GRILL02"
@@ -1150,159 +1685,81 @@
   "Tex_CLIO_TIRE"
  ],
  "gauge_faces": {
-  "Tex_CLIO_INTERIOR": [
+  "Tex_ACCLIO_DIALS": [
    {
     "center": [
-     0.5615,
-     0.5127
+     0.620703125,
+     0.4802734375
     ],
-    "face": [
-     0.5615,
-     0.5127,
-     0.055
-    ],
-    "radius": 0.0477,
-    "rotate": 0,
-    "min": 0,
-    "max": 8,
-    "text_step": 1,
-    "line_step": 0.5,
-    "start": 140,
-    "end": 400,
-    "red_from": 7,
-    "font": 0.2,
-    "captions": [
-     [
-      "x1000",
-      0.22,
-      270
-     ]
-    ],
-    "caption_font": 0.11
-   },
-   {
-    "center": [
-     0.748,
-     0.5127
-    ],
-    "face": [
-     0.748,
-     0.5127,
-     0.055
-    ],
-    "radius": 0.0477,
-    "rotate": 0,
+    "radius": 0.2,
     "min": 0,
     "max": 160,
     "text_step": 20,
     "line_step": 10,
-    "start": 140,
-    "end": 400,
-    "font": 0.17,
+    "start": 145.6,
+    "end": 394.7,
+    "font": 0.15,
+    "number_radius": 0.72,
+    "tick_major": 0.84,
+    "tick_minor": 0.91,
+    "red_from": 999,
     "captions": [
      [
       "MPH",
-      0.3,
-      90
+      0.36,
+      270
      ]
     ],
-    "caption_font": 0.12
-   },
-   {
-    "center": [
-     0.6836,
-     0.467
+    "caption_font": 0.1,
+    "face_color": [
+     49,
+     49,
+     49
     ],
-    "face": [
-     0.6836,
-     0.467,
-     0.027
+    "ink": [
+     238,
+     238,
+     234
     ],
-    "radius": 0.0225,
-    "rotate": 0,
-    "min": 0,
-    "max": 1,
-    "text_step": 1,
-    "line_step": 0.25,
-    "start": 210,
-    "end": 330,
-    "font": 0.34,
-    "labels": {
-     "0": "E",
-     "1": "F"
-    }
-   },
-   {
-    "center": [
-     0.63,
-     0.467
+    "minor_ink": [
+     205,
+     205,
+     200
     ],
-    "face": [
-     0.63,
-     0.467,
-     0.027
+    "red_color": [
+     200,
+     30,
+     20
     ],
-    "radius": 0.0225,
-    "rotate": 0,
-    "min": 40,
-    "max": 120,
-    "text_step": 80,
-    "line_step": 20,
-    "start": 210,
-    "end": 330,
-    "font": 0.34,
-    "labels": {
-     "40": "C",
-     "120": "H"
-    },
-    "red_from": 110
+    "font_file": "arialbd.ttf"
    }
-  ]
- },
- "gauge_style": {
-  "face_color": [
-   26,
-   30,
-   42
-  ],
-  "ink": [
-   238,
-   238,
-   234
-  ],
-  "minor_ink": [
-   170,
-   170,
-   175
-  ],
-  "red_color": [
-   225,
-   35,
-   25
-  ],
-  "font_file": "arialbd.ttf",
-  "glow_face": [
-   90,
-   95,
-   115
-  ],
-  "glow_red": [
-   255,
-   40,
-   20
   ]
  },
  "gauge_ranges": {
   "RPM": {
-   "max": 8
+   "max": 8,
+   "start": 134.4,
+   "end": 388
   },
   "Speed": {
    "max": 160,
-   "value_scale": 1.609344
+   "value_scale": 1.609344,
+   "start": 145.6,
+   "end": 394.7
+  },
+  "Fuel": {
+   "start": 40,
+   "end": -40
+  },
+  "Temp": {
+   "min": 50,
+   "max": 130,
+   "start": 130,
+   "end": 235
   }
  },
  "texture_upscale": {
-  "Tex_CLIO_INTERIOR": 4
+  "Tex_ACCLIO_DIALS": 2
  },
  "needle_color": [
   235,
@@ -1310,45 +1767,73 @@
   25
  ],
  "emissive_slots": {
-  "Gauges": {
-   "texture_slot": "Tex_CLIO_INTERIOR",
-   "glow": 1.5,
-   "mask_from_gauges": true
-  },
   "NeedleGlow": {
    "texture_slot": "Tex_CLIO_NEEDLE",
    "glow": 2.0
+  },
+  "Gauges": {
+   "texture_slot": "Tex_ACCLIO_DIALS",
+   "glow": 1.5,
+   "mask_from_gauges": true,
+   "glow_circles": [
+    [
+     0.20595703125,
+     0.4830078125,
+     0.21
+    ],
+    [
+     0.620703125,
+     0.4802734375,
+     0.21
+    ],
+    [
+     0.83408203125,
+     0.1923828125,
+     0.115
+    ],
+    [
+     0.9828125,
+     0.753515625,
+     0.115
+    ]
+   ],
+   "glow_gain": 1.4
   }
  },
  "extract": {
   "SteeringWheel": {
    "from": "Body",
    "center": [
-    31,
-    31.6,
-    72
+    23.55,
+    -34.05,
+    71.01
    ],
-   "radius": 21,
+   "radius": 18.8,
    "x_range": [
-    14,
-    46
+    11.55,
+    35.55
    ],
    "socket": "SteeringWheel",
    "align_x": true,
-   "pivot": [
-    26.2383,
-    32.21055,
-    69.0091
-   ],
-   "tilt_deg": 30.41,
-   "uv_box": [
-    0.44,
-    0.69,
-    0.73,
-    1.0
-   ],
+   "static_behind": 7,
    "uv_slots": [
-    "Tex_CLIO_INTERIOR"
+    "Tex_ACCLIO_SW_DECALS",
+    "Tex_ACCLIO_SW_LEATHER",
+    "Tex_ACCLIO_SW_METAL",
+    "Tex_ACCLIO_SW_PLAST",
+    "Tex_ACCLIO_SW_STITCH",
+    "Tex_ACCLIO_SW_TAGS"
+   ],
+   "pivot": [
+    22.886997700000002,
+    -34.47225,
+    71.0101
+   ],
+   "tilt_deg": 22.19,
+   "socket_offset": [
+    1.2,
+    0,
+    -3.5
    ]
   }
  },
@@ -1358,12 +1843,12 @@
    {
     "name": "SteeringWheel",
     "loc": [
-     26.24,
-     32.21,
-     69.01
+     24.09,
+     -34.47,
+     67.51
     ],
     "rot": [
-     -30.41,
+     -22.19,
      0,
      0
     ]
@@ -1438,53 +1923,53 @@
    {
     "name": "Niddle_RPM",
     "loc": [
-     47.02,
-     20.81,
-     70.86
+     50.05,
+     -41.88,
+     70.13
     ],
     "rot": [
      0,
      -90,
-     -63.8
+     -55.8
     ]
    },
    {
     "name": "Niddle_Speed",
     "loc": [
-     47.02,
-     39.17,
-     70.86
+     49.94,
+     -26.17,
+     69.96
     ],
     "rot": [
      0,
      -90,
-     -63.8
+     -55.8
     ]
    },
    {
     "name": "Niddle_Fuel",
     "loc": [
-     49.03,
-     27.55,
-     74.94
+     52.52,
+     -37.28,
+     73.39
     ],
     "rot": [
      0,
      -90,
-     -63.8
+     -55.8
     ]
    },
    {
     "name": "Niddle_Temp",
     "loc": [
-     49.03,
-     32.81,
-     74.94
+     52.56,
+     -30.85,
+     73.28
     ],
     "rot": [
      0,
      -90,
-     -63.8
+     -55.8
     ]
    }
   ],
@@ -1497,8 +1982,8 @@
      77.02
     ],
     "rot": [
-     -5.27,
-     -22.76,
+     -6.25,
+     -12.88,
      0
     ]
    }
@@ -1512,8 +1997,8 @@
      77.02
     ],
     "rot": [
-     -6.87,
-     12.01,
+     -4.53,
+     24.5,
      0
     ]
    }
@@ -1524,53 +2009,53 @@
    {
     "name": "Niddle_RPM",
     "loc": [
-     47.02,
-     20.81,
-     70.86
+     50.05,
+     -41.88,
+     70.13
     ],
     "rot": [
      0,
      -90,
-     -63.8
+     -55.8
     ]
    },
    {
     "name": "Niddle_Speed",
     "loc": [
-     47.02,
-     39.17,
-     70.86
+     49.94,
+     -26.17,
+     69.96
     ],
     "rot": [
      0,
      -90,
-     -63.8
+     -55.8
     ]
    },
    {
     "name": "Niddle_Fuel",
     "loc": [
-     49.03,
-     27.55,
-     74.94
+     52.52,
+     -37.28,
+     73.39
     ],
     "rot": [
      0,
      -90,
-     -63.8
+     -55.8
     ]
    },
    {
     "name": "Niddle_Temp",
     "loc": [
-     49.03,
-     32.81,
-     74.94
+     52.56,
+     -30.85,
+     73.28
     ],
     "rot": [
      0,
      -90,
-     -63.8
+     -55.8
     ]
    }
   ],
@@ -1578,7 +2063,7 @@
    "anchor": [
     "Niddle_Speed"
    ],
-   "up": -3.6,
+   "up": -2.4,
    "width": 3.0,
    "height": 0.8,
    "out": 0.25
@@ -1912,7 +2397,36 @@
   "Tex_MWG_INTERCOOLER": "C:\\Users\\noust/nfs-work/mwglobal_tex/textures",
   "Tex_MWG_RADIATOR": "C:/Users/noust/nfs-work/mwglobal_tex/textures",
   "Tex_CLIO_BRAKELIGHT": "C:/Users/noust/nfs-work/db/mw/CLIO/custom_tex",
-  "Tex_CLIO_HEADLIGHT": "C:/Users/noust/nfs-work/db/mw/CLIO/custom_tex"
+  "Tex_CLIO_HEADLIGHT": "C:/Users/noust/nfs-work/db/mw/CLIO/custom_tex",
+  "Tex_ACCLIO_GRILLE": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_YELLOW": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_SHIFT": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_RED": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_HEAD": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_PLAST": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_BELT": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_EMBOSS": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_DIALS": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_DECALS": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_TRIM": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_SUEDE": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_LIGHT": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_STITCH": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_LEATHER": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_SCREW": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_CARPET": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_EMBLEM": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_TAGS": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_WHITE": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_METAL": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_SCREWS": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_BLACK": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_SW_METAL": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_SW_LEATHER": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_SW_PLAST": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_SW_STITCH": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_SW_TAGS": "C:\\Users\\noust/nfs-work/ac/clio/textures",
+  "Tex_ACCLIO_SW_DECALS": "C:\\Users\\noust/nfs-work/ac/clio/textures"
  },
  "base_wheel": "Vista",
  "signal_lamps": [
@@ -1972,5 +2486,11 @@
     72
    ]
   }
- ]
+ ],
+ "mirror_check": {
+  "hidden_max": 0.2,
+  "room_max": 260,
+  "note": "LHD: right mirror partly behind the right A-pillar from the driver's seat (real car); room: the AC windscreen cover + header sit right above the mirror and face the driver, line of sight clear (render 2026-11-27)"
+ },
+ "drivetrain": "rwd"
 }

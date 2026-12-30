@@ -51,6 +51,8 @@ for fn in os.listdir(os.path.join(B, "meshes")):
             else:
                 c = col if col != "tex" else (255, 0, 255)
             n = np.cross(p[1] - p[0], p[2] - p[0]); nl = np.linalg.norm(n) or 1
+            if n @ (eye - p.mean(0)) < 0:   # back face: the game culls it (mesh JSON normal = cross(p1-p0, p2-p0))
+                continue
             shade = 0.55 + 0.45 * abs(n @ np.array([-0.6, 0.2, 0.75]) / nl)
             c = tuple(int(min(255, v * shade)) for v in c)
             scr = [(W / 2 + f * r[1] / r[0], H / 2 - f * r[2] / r[0]) for r in rel]

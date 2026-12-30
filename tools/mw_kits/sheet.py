@@ -1,0 +1,5 @@
+import sys,os;from PIL import Image
+tag=sys.argv[1];v=sys.argv[2].split(',');d='out/';V={'0':'0_sltop','Z':'Z_rusill','Y':'Y_lsill','X':'X_usill','U':'U_lq','V':'V_lsill','W':'W_lrep','Q':'Q_crown','R':'R_tab','S':'S_flare','T':'T_belt','P':'P_lamp','O':'O_rledge','M':'M_rsill','N':'N_scoop','K':'K_slatr','L':'L_slatn','G':'G_sillend','H':'H_slat','I':'I_archl','J':'J_beltr','E':'E_shard','F':'F_shard2','A':'A_sil','B':'B_rail','C':'C_rail2','D':'D_wedge','t':'t_tip','v':'v_join','u':'u_side','w':'w_front','x':'x_wingr','y':'y_wingl','z':'z_rail','q':'q_arch','r':'r_hollow','p':'p_speck','n':'n_corner','o':'o_sillf','l':'l_lock','m':'m_belt','g':'g_cap','h':'h_sill','i':'i_shut','j':'j_rq','k':'k_top','a':'a_rail','b':'b_intake','c':'c_vent','d':'d_belt','e':'e_arch','f':'f_low','1':'1_front','2':'2_left','3':'3_right','4':'4_fendl','5':'5_fendr','6':'6_quartl','7':'7_quartr','8':'8_silll','9':'9_rear'}
+T=tag.split('+');I=[Image.open(d+f'{V[n]}_{t}.png').convert('RGB') for n in v for t in T];W,H=I[0].size;c=2;S=Image.new('RGB',(c*W,-(-len(I)//c)*H))
+for k,x in enumerate(I):S.paste(x,(k%c*W,k//c*H))
+S.save(d+'sheet_'+tag+'.png')

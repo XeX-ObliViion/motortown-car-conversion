@@ -17,20 +17,20 @@
  "blueprint": {
   "seats": {
    "DriverSeat_GEN_VARIABLE": [
-    -26,
-    -25,
-    0
+    -17.7,
+    -25.2,
+    10.6
    ],
    "PassengerSeat1_GEN_VARIABLE": [
-    -26,
-    25,
+    -20.7,
+    25.25,
     0
    ]
   },
   "cockpit_camera": [
-   -29,
-   -25,
-   79
+   -17.7,
+   -25.2,
+   74.6
   ],
   "components": {
    "RoomMirror_GEN_VARIABLE": [
@@ -86,8 +86,8 @@
   },
   "component_rotations": {
    "RoomMirror_GEN_VARIABLE": [
-    4.4,
-    12.5,
+    7.5,
+    13.8,
     0
    ],
    "LeftSideMirror_GEN_VARIABLE": [
@@ -161,7 +161,38 @@
   "0x427B4565": "Tex_MWG_INTERCOOLER",
   "0x8C283C65": "Bottom",
   "0x7CE9E521": "Bottom",
-  "0x02B52399": "Tex_ELISE_BRAKELIGHT"
+  "0x02B52399": "Tex_ELISE_BRAKELIGHT",
+  "INT_aluminium": "Tex_ACELI_ALU",
+  "INT_grey_plastic": "Tex_ACELI_GREY",
+  "INT_black_plastic": "Tex_ACELI_PLASTIC",
+  "INT_blac_leather": "Tex_ACELI_LEATHER",
+  "INT_leather_dotted": "Tex_ACELI_DOTTED",
+  "INT_spotted_plastic": "Tex_ACELI_SPOTTED",
+  "INT_velvet_seat": "Tex_ACELI_CLOTH",
+  "INT_velvet": "Tex_ACELI_CARPET",
+  "INT_plastic_door": "Tex_ACELI_DOOR",
+  "INT_chrome": "Tex_ACELI_CHROME",
+  "INT_carbon": "Tex_ACELI_CARBON",
+  "INT_leather_dotted_wheel": "Tex_ACELI_WDOT",
+  "INT_blac_leather_wheel": "Tex_ACELI_WLEATHER",
+  "INT_black_matte": "Tex_ACELI_BLACK",
+  "CAR_black_plastic": "Tex_ACELI_BLACK",
+  "CAR_dark": "Tex_ACELI_BLACK",
+  "INT_red_plastic": "Tex_ACELI_RED",
+  "CAR_chassis": "Paint",
+  "CAR_LOGO_elise": "Tex_ACELI_LOGO",
+  "INT_seams": "Tex_ACELI_STITCH",
+  "int_decals": "Tex_ACELI_DECALS",
+  "INT_controlpanel_D": "Tex_ACELI_PANEL",
+  "INT_belt": "Tex_ACELI_BELT",
+  "elise radio": "Tex_ACELI_RADIO",
+  "lotus_gauges_05": "Tex_ACELI_GAUGE",
+  "INT_white_plastic": "Tex_ACELI_WHITE",
+  "INT_side_light": "Tex_ACELI_SIDELIGHT",
+  "INT_speakers_cover": "Tex_ACELI_SPEAKER",
+  "INT_glass": "Glass",
+  "INT_glass_dark": "Glass",
+  "INT_Vetro": "Glass"
  },
  "texture_sources": {
   "Tex_ELISE_INTERIOR": "0x04BEBD9C",
@@ -174,7 +205,37 @@
   "Tex_MWG_GRILL02": "0x69C032BA",
   "Tex_MWG_GRILL01": "0x69C032B9",
   "Tex_MWG_INTERCOOLER": "0x427B4565",
-  "Tex_MWG_RADIATOR": "0x68100815"
+  "Tex_MWG_RADIATOR": "0x68100815",
+  "Tex_ACELI_ALU": "baked/ACELI_ALU.png",
+  "Tex_ACELI_GREY": "baked/ACELI_GREY.png",
+  "Tex_ACELI_PLASTIC": "baked/ACELI_PLASTIC.png",
+  "Tex_ACELI_LEATHER": "baked/ACELI_LEATHER.png",
+  "Tex_ACELI_DOTTED": "baked/ACELI_DOTTED.png",
+  "Tex_ACELI_SPOTTED": "baked/ACELI_SPOTTED.png",
+  "Tex_ACELI_CLOTH": "baked/ACELI_CLOTH.png",
+  "Tex_ACELI_CARPET": "baked/ACELI_CARPET.png",
+  "Tex_ACELI_DOOR": "baked/ACELI_DOOR.png",
+  "Tex_ACELI_CHROME": "baked/ACELI_CHROME.png",
+  "Tex_ACELI_CARBON": "baked/ACELI_CARBON.png",
+  "Tex_ACELI_WDOT": "baked/ACELI_WDOT.png",
+  "Tex_ACELI_WLEATHER": "baked/ACELI_WLEATHER.png",
+  "Tex_ACELI_BLACK": "baked/ACELI_BLACK.png",
+  "Tex_ACELI_RED": "baked/ACELI_RED.png",
+  "Tex_ACELI_STITCH": "cuciture.dds",
+  "Tex_ACELI_DECALS": "lotus_decals.dds",
+  "Tex_ACELI_PANEL": "INT_control_panel.dds",
+  "Tex_ACELI_BELT": "Cockpit_Belt.dds",
+  "Tex_ACELI_RADIO": "radio.dds",
+  "Tex_ACELI_GAUGE": "dash_05.dds",
+  "Tex_ACELI_WHITE": "Col_White_D.dds",
+  "Tex_ACELI_SIDELIGHT": "car_refractor_d.dds",
+  "Tex_ACELI_SPEAKER": "INT_LeatherBlack_D.dds",
+  "Tex_ACELI_LOGO": "CAR_logo_D.dds",
+  "Tex_ACELI_SW_LOGO": "CAR_logo_D.dds",
+  "Tex_ACELI_SW_ALU": "baked/ACELI_ALU.png",
+  "Tex_ACELI_SW_WDOT": "baked/ACELI_WDOT.png",
+  "Tex_ACELI_SW_WLEATHER": "baked/ACELI_WLEATHER.png",
+  "Tex_ACELI_SW_PLASTIC": "baked/ACELI_PLASTIC.png"
  },
  "meshes": {
   "Body": {
@@ -203,7 +264,6 @@
      ],
      "slot": "Paint"
     },
-    "KIT00_INTERIOR",
     "KIT00_FRONT_WINDOW",
     "KIT00_FRONT_LEFT_WINDOW",
     "KIT00_FRONT_RIGHT_WINDOW",
@@ -211,7 +271,146 @@
     "KIT00_RIGHT_HEADLIGHT",
     "KIT00_RIGHT_BRAKELIGHT",
     "KIT00_LEFT_HEADLIGHT_GLASS",
-    "KIT00_RIGHT_HEADLIGHT_GLASS"
+    "KIT00_RIGHT_HEADLIGHT_GLASS",
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/geo",
+     "prefix": "AC_ELI",
+     "xform": {
+      "t": [
+       4.0,
+       0.0,
+       -13.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "COCKPIT_HR",
+     "skip_groups": [
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      4,
+      13,
+      48
+     ]
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/geo",
+     "prefix": "AC_ELI",
+     "xform": {
+      "t": [
+       4.0,
+       0.0,
+       -13.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "GEO_GUAINA_CAMBIO_SUB0"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/geo",
+     "prefix": "AC_ELI",
+     "xform": {
+      "t": [
+       4.0,
+       0.0,
+       -13.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "GEO_GUAINA_CAMBIO_SUB1"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/geo",
+     "prefix": "AC_ELI",
+     "xform": {
+      "t": [
+       4.0,
+       0.0,
+       -13.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      0
+     ],
+     "slot": "Tex_ACELI_SW_LOGO"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/geo",
+     "prefix": "AC_ELI",
+     "xform": {
+      "t": [
+       4.0,
+       0.0,
+       -13.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      1
+     ],
+     "slot": "Tex_ACELI_SW_ALU"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/geo",
+     "prefix": "AC_ELI",
+     "xform": {
+      "t": [
+       4.0,
+       0.0,
+       -13.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      2
+     ],
+     "slot": "Tex_ACELI_SW_WDOT"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/geo",
+     "prefix": "AC_ELI",
+     "xform": {
+      "t": [
+       4.0,
+       0.0,
+       -13.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      3
+     ],
+     "slot": "Tex_ACELI_SW_WLEATHER"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/geo",
+     "prefix": "AC_ELI",
+     "xform": {
+      "t": [
+       4.0,
+       0.0,
+       -13.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      4
+     ],
+     "slot": "Tex_ACELI_SW_PLASTIC"
+    }
    ],
    "drop_slots": [
     "LampGlass"
@@ -225,6 +424,226 @@
      9.5,
      90.4
     ]
+   ],
+   "drop_outside_shell": {
+    "prefix": [
+     "Tex_ACELI_"
+    ],
+    "z_min": 70
+   },
+   "uv_split": [
+    {
+     "from": "Tex_ACELI_GAUGE",
+     "to": "Gauges",
+     "box": [
+      -0.1,
+      -1.1,
+      1.1,
+      0.1
+     ]
+    }
+   ],
+   "inner_skin": [
+    {
+     "boxes": [
+      [
+       -92,
+       0,
+       82,
+       28,
+       84,
+       106
+      ]
+     ],
+     "slot": "Tex_ACELI_BLACK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "only_slots": [
+      "Paint",
+      "Bottom",
+      "Tex_ELISE_MISC",
+      "Tex_ELISE_BRAKELIGHT"
+     ],
+     "inset": 0.0,
+     "smooth": true,
+     "note": "inset 0: an inset copy cracked open along the roof centre crease"
+    },
+    {
+     "boxes": [
+      [
+       -100,
+       36,
+       62,
+       -20,
+       84,
+       82
+      ],
+      [
+       -100,
+       36,
+       82,
+       -92,
+       84,
+       98
+      ]
+     ],
+     "slot": "Tex_ACELI_BLACK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "only_slots": [
+      "Paint",
+      "Bottom",
+      "Tex_ELISE_MISC"
+     ],
+     "inset": 0.0,
+     "note": "rear side panels / B-pillar behind the door glass: single-sided, see-through from the seat (user 2026-12-12)"
+    },
+    {
+     "boxes": [
+      [
+       -126,
+       56,
+       40,
+       14,
+       87,
+       62
+      ],
+      [
+       14,
+       56,
+       40,
+       58,
+       87,
+       62
+      ]
+     ],
+     "slot": "Paint",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "only_slots": [
+      "Paint",
+      "Bottom",
+      "Tex_ELISE_MISC"
+     ],
+     "inset": 0.0,
+     "smooth": true,
+     "note": "door / rear-quarter top under the window: single-sided paint, a see-through slit and a black strip from the seat; real Elise sill is body colour (user 2026-12-12); front door corner up to the A-pillar (user 2026-12-13)"
+    },
+    {
+     "boxes": [
+      [
+       28,
+       36,
+       62,
+       52,
+       84,
+       106
+      ],
+      [
+       14,
+       36,
+       62,
+       28,
+       70,
+       82
+      ]
+     ],
+     "slot": "Tex_ACELI_BLACK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "only_slots": [
+      "Paint",
+      "Bottom",
+      "Tex_ELISE_MISC"
+     ],
+     "inset": 0.0,
+     "smooth": true,
+     "note": "AC cabin is the roadster (no roof): MW hardtop roof + A-pillars single-sided, invisible from inside (user 2026-12-11)"
+    }
+   ],
+   "extra_tris": [
+    {
+     "file": "cars/fill/mw_elise_header.json",
+     "slot": "Tex_ACELI_BLACK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": "windscreen header plate: hole left by the dropped MW mirror base, seen from inside (2026-12-11)"
+    },
+    {
+     "file": "cars/fill/mw_elise_rear_slits.json",
+     "slot": "Tex_ACELI_BLACK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": "slits behind the seats (door-opening rear edge, rear bulkhead side) seen from the raised eye, check_seethru yaw 240/132 (2026-12-13)"
+    },
+    {
+     "file": "cars/fill/mw_elise_aseal.json",
+     "slot": "Tex_ACELI_BLACK",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "note": "gap between door front end and dash end / A-pillar base (user 37.webp, 2026-12-13)"
+    }
+   ],
+   "recolor_boxes": [
+    {
+     "from": "Glass",
+     "to": "Glass",
+     "uv": [
+      0,
+      0
+     ],
+     "box": [
+      42,
+      54,
+      62,
+      60,
+      60,
+      73
+     ],
+     "note": "windscreen bottom corners: thin glass faces on the black border = black spikes at the A-pillar bases from the seat (user 2026-12-13); from==to drops them"
+    }
+   ],
+   "drop_centroid_boxes": [
+    {
+     "boxes": [
+      [
+       42,
+       59,
+       59.5,
+       58,
+       64,
+       70.5
+      ],
+      [
+       42,
+       -64,
+       59.5,
+       58,
+       -59,
+       70.5
+      ]
+     ],
+     "prefix": [
+      "Tex_ACELI_PLASTIC",
+      "Tex_ACELI_BLACK",
+      "Bottom"
+     ],
+     "note": "cut-off ends of the AC roadster A-pillar trim = black spikes at the windscreen pillar bases (user 2026-12-13)"
+    }
    ]
   },
   "Wheel_L": {
@@ -852,12 +1271,12 @@
    {
     "name": "SteeringWheel",
     "loc": [
-     24.93,
-     -25.06,
-     54.15
+     28.01,
+     -25.25,
+     51.87
     ],
     "rot": [
-     -14.23,
+     -14.97,
      0,
      0
     ]
@@ -930,106 +1349,43 @@
   ],
   "Dashboard": [
    {
-    "name": "Niddle_Speed",
-    "loc": [
-     14.069,
-     -4.88,
-     8.716
-    ],
-    "rot": [
-     0.0,
-     -90.0,
-     -109.63
-    ]
-   },
-   {
     "name": "Niddle_RPM",
     "loc": [
-     14.182,
-     4.87,
-     8.435
+     16.653,
+     -4.91,
+     7.827
     ],
     "rot": [
      0.0,
      -90.0,
-     -109.63
+     -105.37
     ]
    },
    {
-    "name": "Niddle_Fuel",
+    "name": "Niddle_Speed",
     "loc": [
-     15.499,
-     -4.9,
-     4.746
+     16.75,
+     5.05,
+     7.853
     ],
     "rot": [
      0.0,
      -90.0,
-     -109.63
-    ]
-   },
-   {
-    "name": "Niddle_Temp",
-    "loc": [
-     15.499,
-     5.25,
-     4.746
-    ],
-    "rot": [
-     0.0,
-     -90.0,
-     -109.63
+     -105.37
     ]
    }
   ]
  },
- "gauge_style": {
-  "face_color": [
-   236,
-   236,
-   230
-  ],
-  "ink": [
-   18,
-   18,
-   20
-  ],
-  "minor_ink": [
-   60,
-   60,
-   64
-  ],
-  "red_color": [
-   210,
-   30,
-   25
-  ],
-  "font_file": "seguisb.ttf",
-  "ring": [
-   [
-    150,
-    150,
-    155
-   ],
-   0.05
-  ],
-  "glow_face": [
-   150,
-   165,
-   190
-  ],
-  "glow_red": [
-   255,
-   40,
-   20
-  ]
- },
  "gauge_ranges": {
   "RPM": {
-   "max": 9
+   "max": 10,
+   "start": 135,
+   "end": 405
   },
   "Speed": {
    "max": 160,
+   "start": 154,
+   "end": 385,
    "value_scale": 1.609344
   }
  },
@@ -1047,174 +1403,38 @@
  "dashboard": {
   "sockets": [
    {
-    "name": "Niddle_Speed",
-    "loc": [
-     40.71,
-     -29.94,
-     59.14
-    ],
-    "rot": [
-     0,
-     -90,
-     -95.4
-    ]
-   },
-   {
     "name": "Niddle_RPM",
     "loc": [
-     40.75,
-     -20.19,
-     58.84
+     46.12,
+     -30.16,
+     55.13
     ],
     "rot": [
      0,
      -90,
-     -95.4
+     -90.4
     ]
    },
    {
-    "name": "Niddle_Fuel",
+    "name": "Niddle_Speed",
     "loc": [
-     41.12,
-     -29.96,
-     54.94
+     46.22,
+     -20.2,
+     55.13
     ],
     "rot": [
      0,
      -90,
-     -95.4
-    ]
-   },
-   {
-    "name": "Niddle_Temp",
-    "loc": [
-     41.12,
-     -19.81,
-     54.94
-    ],
-    "rot": [
-     0,
-     -90,
-     -95.4
+     -90.4
     ]
    }
   ],
-  "parent_socket": "SteeringWheel",
-  "mfd": {
-   "anchor": [
-    "Niddle_Speed",
-    "Niddle_RPM"
-   ],
-   "up": 5.4,
-   "width": 8,
-   "height": 1.6
-  }
- },
- "gauge_faces": {
-  "Tex_ELISE_INTERIOR": [
-   {
-    "center": [
-     0.269,
-     0.48
-    ],
-    "face": [
-     0.269,
-     0.48,
-     0.0335
-    ],
-    "radius": 0.0315,
-    "min": 0,
-    "max": 160,
-    "text_step": 20,
-    "line_step": 10,
-    "start": 140,
-    "end": 400,
-    "font": 0.17,
-    "captions": [
-     [
-      "MPH",
-      0.3,
-      90
-     ]
-    ],
-    "aspect": 0.614,
-    "caption_font": 0.12,
-    "clip_below": 0.4945
-   },
-   {
-    "center": [
-     0.353,
-     0.481
-    ],
-    "face": [
-     0.353,
-     0.481,
-     0.0335
-    ],
-    "radius": 0.0315,
-    "min": 0,
-    "max": 9,
-    "text_step": 1,
-    "line_step": 0.5,
-    "start": 140,
-    "end": 400,
-    "red_from": 8,
-    "font": 0.2,
-    "captions": [
-     [
-      "x1000 RPM",
-      0.2,
-      270
-     ]
-    ],
-    "aspect": 0.614,
-    "clip_below": 0.4945
-   },
-   {
-    "center": [
-     0.269,
-     0.505
-    ],
-    "radius": 0.011,
-    "min": 0,
-    "max": 1,
-    "text_step": 1,
-    "line_step": 0.25,
-    "start": 210,
-    "end": 330,
-    "font": 0.55,
-    "labels": {
-     "0": "E",
-     "1": "F"
-    },
-    "aspect": 0.614
-   },
-   {
-    "center": [
-     0.353,
-     0.505
-    ],
-    "radius": 0.011,
-    "min": 40,
-    "max": 120,
-    "text_step": 80,
-    "line_step": 20,
-    "start": 210,
-    "end": 330,
-    "font": 0.55,
-    "labels": {
-     "40": "C",
-     "120": "H"
-    },
-    "red_from": 110,
-    "aspect": 0.614
-   }
-  ]
+  "parent_socket": "SteeringWheel"
  },
  "emissive_slots": {
   "Gauges": {
-   "texture_slot": "Tex_ELISE_INTERIOR",
-   "glow": 1.5,
+   "texture_slot": "Tex_ACELI_GAUGE",
+   "glow": 1.2,
    "mask_from_gauges": true
   },
   "NeedleGlow": {
@@ -1230,7 +1450,37 @@
   "Tex_MWG_GRILL02": "C:\\Users\\noust/nfs-work/mwglobal_tex/textures",
   "Tex_MWG_GRILL01": "C:\\Users\\noust/nfs-work/mwglobal_tex/textures",
   "Tex_MWG_INTERCOOLER": "C:\\Users\\noust/nfs-work/mwglobal_tex/textures",
-  "Tex_MWG_RADIATOR": "C:\\Users\\noust/nfs-work/mwglobal_tex/textures"
+  "Tex_MWG_RADIATOR": "C:\\Users\\noust/nfs-work/mwglobal_tex/textures",
+  "Tex_ACELI_ALU": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_GREY": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_PLASTIC": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_LEATHER": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_DOTTED": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_SPOTTED": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_CLOTH": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_CARPET": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_DOOR": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_CHROME": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_CARBON": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_WDOT": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_WLEATHER": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_BLACK": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_RED": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_STITCH": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_DECALS": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_PANEL": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_BELT": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_RADIO": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_GAUGE": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_WHITE": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_SIDELIGHT": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_SPEAKER": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_LOGO": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_SW_LOGO": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_SW_ALU": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_SW_WDOT": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_SW_WLEATHER": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures",
+  "Tex_ACELI_SW_PLASTIC": "C:\\Users\\noust/nfs-work/ac/elise111r/geo/textures"
  },
  "ai_upscale": [
   "Tex_ELISE_INTERIOR",
@@ -1242,23 +1492,36 @@
   "SteeringWheel": {
    "from": "Body",
    "center": [
-    23,
-    -25,
-    54
+    26.3,
+    -25.25,
+    51.9
    ],
-   "radius": 18,
+   "radius": 17,
    "x_range": [
-    12,
-    32
+    18.0,
+    37.0
    ],
    "socket": "SteeringWheel",
-   "align_x": true,
-   "pivot": [
-    24.93,
-    -25.06485,
-    54.15105
+   "socket_offset": [
+    0,
+    0,
+    0
    ],
-   "tilt_deg": 14.23
+   "align_x": true,
+   "static_behind": 7,
+   "uv_slots": [
+    "Tex_ACELI_SW_ALU",
+    "Tex_ACELI_SW_LOGO",
+    "Tex_ACELI_SW_PLASTIC",
+    "Tex_ACELI_SW_WDOT",
+    "Tex_ACELI_SW_WLEATHER"
+   ],
+   "pivot": [
+    28.0122,
+    -25.246440000000003,
+    51.87165
+   ],
+   "tilt_deg": 14.97
   }
  },
  "mw_kits": {
@@ -1604,6 +1867,8 @@
   "Bonnet"
  ],
  "masked_texture_slots": [
+  "Tex_ACELI_DECALS",
+  "Tex_ACELI_STITCH",
   "Tex_ELISE_BADGING",
   "Tex_MWG_GRILL01",
   "Tex_MWG_GRILL02"
@@ -1781,7 +2046,32 @@
     },
     "physics_from": "Cars/Parts/Engine/I4Sport_150HP"
    }
+  ],
+  "transmissions": [
+   {
+    "row": "PS_ELISE_6MT",
+    "base_row": "6SpeedSportsLP670",
+    "asset": "PS_ELISE_6MT",
+    "base_asset": "Cars/Parts/Transmission/Manual6SpeedSports_LP670",
+    "display_name": "6-Speed Manual (ProStreet Elise)",
+    "cost": 6000,
+    "mass": 100,
+    "ratios": {
+     "R": -4.2,
+     "1": 3.17,
+     "2": 2.05,
+     "3": 1.48,
+     "4": 1.17,
+     "5": 0.92,
+     "6": 0.81
+    }
+   }
   ]
  },
- "remaster_note": "2026-11-06: re-sourced from the MW Remaster (user rule); Rework-only KIT00_ATTACHMENT0 and kits 6-10 dropped; Remaster splits interior/windows/right lamps into their own parts"
+ "remaster_note": "2026-11-06: re-sourced from the MW Remaster (user rule); Rework-only KIT00_ATTACHMENT0 and kits 6-10 dropped; Remaster splits interior/windows/right lamps into their own parts",
+ "mirror_check": {
+  "room_max": 150,
+  "note": "black windscreen header plate above the room mirror faces the real (AC DRIVEREYES) eye; not a source mirror (2026-12-13)"
+ },
+ "notes_parts": "moved from cars/elise.json 2026-12-13 (ProStreet elise removed from the pack; heat_skyline also uses the Skyline parts)"
 }

@@ -16,15 +16,9 @@
  "tex_root": "~/nfs-work/tex/ps_group{g:02d}/textures",
  "out_dir": "~/mt-work/build/PS_Rims/meshes",
  "vehicle_keys": [
-  "PS_350Z",
-  "PS_SUPRA",
-  "PS_ELISE",
-  "PS_997TT",
-  "PS_SKYLINE",
   "PS_SHELBY67",
   "PS_CHALLENGER71",
   "PS_CHEVELLE",
-  "PS_VIPER",
   "MW_M3GTR",
   "MW_993RWB",
   "MW_SUPRA",
@@ -38,7 +32,8 @@
   "MW_CLIO",
   "MW_CORVETTE",
   "AC_SUPRA",
-  "AC_GALLARDO"
+  "AC_GALLARDO",
+  "MW_RX7FC"
  ],
  "cost": 1500,
  "base_wheel": "Zino",

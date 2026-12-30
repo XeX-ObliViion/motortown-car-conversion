@@ -5,7 +5,7 @@ description: "Add custom/converted cars to Motor Town: Behind The Wheel (UE 5.5.
 
 # Custom cars in Motor Town
 
-The project journal is `~/OneDrive/Documents/claude/ps2motortown/MODLOG.md`. Read its tail first; it records the latest state and open issues. Converted car models from other games are for the user's own install only. Never publish or upload them (not to Melty, Nexus or anywhere else).
+**Start from `~/OneDrive/Documents/claude/ps2motortown/CLAUDE.md`**: the short status file (car list, what's live, next steps in the user's order, open issues, the rules). It was created 2026-12-14 so sessions don't re-read the whole journal. Keep it current: update its Status/Next whenever a car ships, the user confirms something, or the queue changes. The full journal is `~/OneDrive/Documents/claude/ps2motortown/MODLOG.md` (1500+ lines). Read only its tail, and only when CLAUDE.md doesn't answer the question. Converted car models from other games are for the user's own install only. Never publish or upload them (not to Melty, Nexus or anywhere else).
 
 ## Standing rules (from the user)
 - **Every car gets the full 350Z treatment:** its own parts, working mirrors, a working interior and real-car performance. Don't stop at "it shows up". Use `ps2motortown/cars/350z.json` as the template spec and follow the per-car checklist below.
@@ -16,7 +16,7 @@ The project journal is `~/OneDrive/Documents/claude/ps2motortown/MODLOG.md`. Rea
 2. **Source data:** list the car's parts and texture hashes (texture names → hashes in the dumped `textures` folder). Map `texture_slots`: paint → Paint, black → Bottom, chrome → Trim (never Mirror), the car's own lamp textures → Tex_*, unknown → `default_slot` Bottom.
 3. **Shape and surfaces:**
    - Body parts list (the KIT00 stock kit).
-   - Doors including the front window glass.
+   - Closed doors including the front side glass, trim and mirror housings. Keep them in Body when appropriate; Motor Town does not require animated opening doors (user, 2026-12-19). Verify closed fit, materials and no duplicate faces.
    - Lamps with their own textures; drop dark lens layers.
    - `collision_boxes` sized to the body, starting about 14 cm above the ground.
    - Wheels with tyres (`slot_rename` tyre → Bottom); swap L/R if the rim face points inboard.
@@ -71,7 +71,7 @@ The project journal is `~/OneDrive/Documents/claude/ps2motortown/MODLOG.md`. Rea
 - **Tools:**
   - `~/tools/repak/bin/repak.exe`
   - `~/tools/uassetgui/UAssetGUI.exe` (tojson/fromjson VER_UE5_5 MotorTown). Run it with cwd = its folder, from the regular Python `C:/Users/noust/AppData/Local/Programs/Python/Python313/python.exe`: the Store Python cannot see its mappings. The Store `python` has PIL.
-  - `~/tools/mappatch-bin/mappatch.exe` (our UAssetAPI tool; needs `DOTNET_ROOT=C:\Users\noust\tools\dotnet8`).
+  - `~/tools/mappatch-bin/mappatch.exe` (our UAssetAPI tool; built from ps2motortown/tools/mappatch (net10, system .NET); NOT the older motortown-car-kit copy).
 - **Cooking project:** `C:/UE/Projects/MotorTown` (engine `C:/UE/UE_5.5`).
 - **Motor Town frame:** cm, X forward, Y right, Z up, origin on the ground at the car centre. A raw OBJ (x,y,z) imports as UE (x,-y,z).
 
@@ -136,6 +136,18 @@ The project journal is `~/OneDrive/Documents/claude/ps2motortown/MODLOG.md`. Rea
 - **Dealer bay placement:** ask the user to stand where the car should go, facing the direction its nose should point, and press F6 (it logs the player position and camera yaw to `MotorTown/Binaries/Win64/ue4ss/UE4SS.log`, line `[PSCar] player at (...) camera yaw ...`). If they stand at the bay entrance line, put the car centre ~2.5 m ahead along the yaw; z = ground ≈ player z − 90. Then add the spots.txt line and run rebuild_dealers.sh.
 
 ## Interior / first person
+- **Cabin quality rule (user 2026-11-24):** never ship a rough cabin (MW 2005 cabins: low poly, 512 px atlas, flat wheel discs). Put in a detailed cabin of the same real car from an unencrypted AC mod (Modland; kn5_to_obj; leave data.acd packed; never CSP-encrypted). Templates: tools/spec_gen/mw_supra_accabin.py, mw_cayman_accabin.py, mw_m3gtr_accabin.py, p997_accabin.py.
+  - Align by the windscreen (x of cowl/top, z bottom/top) and roof; check the AC model's y centre (997 mod sat 7.45 cm off-centre).
+  - Drop the old cabin by its interior texture slot (drop_slots) plus any old wheel; check renders for leftovers.
+  - AC multimap materials: diffuse = grey AO, colour from txDetail -> bake AO x the real colour (black leather 30/30/31, plastic 34-36, headliner ~48).
+  - STEER_HR gets its own slots (part groups + slot) so extract uv_slots takes only the wheel.
+  - Gauges: project the AC needle pivots / dial centres onto the dial texture; redraw km/h dials in mph (gauge_faces); night glow from the mod's own light texture (emissive glow_base, glow_tint); blank AC faces -> generated dial discs (extra_triangles with uvs).
+  - Check the WHOLE cabin (wheel size/position, eye, seats, dash, console, doors, colours) with render_cockpit.py, not just gauges.
+  - More templates (2026-11-25): mw_350z_accabin.py (whole car in one node -> groups), mw_diablo_accabin.py (MW body smaller than the real car -> per-axis xform s+t, wheel kept real size), mw_skyline_accabin.py (door cards into the door meshes, sill covers), mw_corvette_accabin.py (non-linear speedo blanked + linear redraw), mw_viper_accabin.py (all art kept, per-dial needle sweeps).
+  - load_src AC frame: y is NEGATED vs Motor Town (a steering wheel at load_src y -0.4 = MT +40 = RHD). Vertex tuple = (pos, normal, uv); AC uv v runs 1..2 -> texture row = 2 - v. Check the mod's data/car.ini DRIVEREYES when data/ is unpacked (x lateral, y height, z fore-aft).
+  - mph faces ALWAYS need gauge_ranges Speed value_scale 1.609344 (the game feeds km/h). Dial art with its own sweep: gauge_ranges.<RPM|Speed|Fuel|Temp>.start/end/min (deg clockwise from 3 o'clock; bases 140..400, fuel/temp 210..330, temp in degC 40..120).
+  - Old MW cabins can share atlases with exterior parts (Diablo roof skin in LOGO/Bottom): remove with slot_boxes {centroid: true, keep_up_above: z} instead of drop_slots; drop old cabin fixes (inner_skin, cabin_remap, tessellate, add_shapes wheels) that copy/remap cabin faces.
+  - Gates for every swapped cabin: check_gauges, check_mirrors, check_seethru.py (holes below the beltline: missing sills/luggage walls) and check_pokethru.py <spec> <Tex_AC prefix> (cabin out through the shell); mesh option drop_outside_shell {prefix, z_min} removes the poking faces (door meshes count as shell).
 
 - **Missing/crude cabin details (MW Diablo):** `tools/shapes.py` via spec `add_shapes` (primitives: torus, tube, spokes, disc, cylinder, ellipsoid, box, `piping` = tubes along a box's sharp seat edges; `snap: [axis, sign, offset]` ray-casts onto the Body, `align: true` faces the hit surface; colour from a `uv` swatch or a `uv_box` texture rect) and `texture_paint` (fill / buttons / gate / vent / grille / swatch on an atlas, after upscale and before gauge faces). A crude source wheel: `extract.SteeringWheel.discard: true` + add_shapes on mesh SteeringWheel (hub frame, spin axis X, driver at -X). Check with a z-buffered cockpit render before building.
 - **Steering wheel:** the game spins the mesh `/Game/Cars/Parts/SteeringWheels/<name>` around its local X axis, hub at the origin. The Zino's wheel is about 19.5 cm in radius and 6 cm thick in X. It is attached at the Body socket `SteeringWheel`.
@@ -716,3 +728,262 @@ The project journal is `~/OneDrive/Documents/claude/ps2motortown/MODLOG.md`. Rea
 - `gauge_widgets {"Gauges/W_Tachometer": "Gauges/W_TachoWithDigitalSpeed"}` swaps a widget class (other widgets: W_HorizontalGauge, MFD/W_MFD_01..03, MFD/W_MFD_EV1).
 - `gauge_text {"RPM": "Speed"}` adds the digital speed readout. `gauge_drop ["Speed"]` removes the analog speedo (the Kuda trucks' setup).
 - First user: cars/bng_gt500d.json (make_s550drag_spec.py).
+
+## Cabin round 3 lessons (2026-11-26)
+- **Verify cabins with `tools/blender_view.py cars/<car>.json out.png "yaw,pitch,fov;..."`** (textured, back faces culled like the game). The old render_cockpit samples one texel per triangle and misses decal/texture faults.
+  - `BV_NORMALS=1` makes blender_view shade with the mesh files' normals (as the game does); without it the render ignores normals and cannot show a flat-shaded fill patch. Body-colour fill patches need smooth vertex normals (average the patch's own face normals per welded vertex), never flat per-face normals, or they read as a separate plate (Clio B-pillar 2026-11-28). extra_tris files may carry per-vertex `uvs`.
+- AWD (`drivetrain: awd`) on some bases (MW 997 on Fortem) made the class defaults unreadable -> game crash at launch; spec `awd_class_vars: false` skips the extra class variables and works (verified in game). Check a new AWD build by extracting the blueprint from the pak and tojson: the Default__ export must be a NormalExport, not a RawExport.
+- Side-mirror glass (SideMirror_L/R) only renders with `BV_GLASS=1` (loaded since 2026-11-27; before that renders never showed it). Mirror see-through check: `tools/mirhole.py spec <mirror box> [eye]` from the eye AND outside eyes. Cabin inner_skin boxes that reach |y|>80 also line the mirror housings: recolor that lining to Paint in the mirror box, and give single-sided cup faces turned away from the driver a flipped Paint copy (C6 fill/mw_corvette_mirrorback.json).
+- Steering wheel extract on swapped cabins: always `static_behind: 7` (column/stalks stay static), and check every SteeringWheel slot has a texture in car.json (per-part slots must be in texture_sources).
+- Never UE-`reduce` a Body holding a detailed swapped cabin unless it is > 200k tris (0.5 minimum): reduction tears thin trims, vents, dial rims and knobs.
+- Steering wheel vs driver seat: unconfirmed whether the wheel follows the seat (user saw it move once) - check SteeringWheel in the F6 probe after any driver-seat change.
+- MEASURED (F6 cabin probe + screenshots, 350Z, twice): driver view = CockpitCamera; passenger view = seat + 53.6 cm straight up (no x offset). make_mt_assets puts front passengers at the mirrored eye - 53.6. The base-car offset (cam - seat) model was WRONG (moved views 21 cm into the wheel). Driver body vs seat: unmeasured - read the F6 head/pelvis bones before moving a driver seat; never estimate. Two-seaters: put PassengerSeat2/3 on the front seats (the game seats a passenger in the nearest free seat - the Zino rear shelf seats caught them). Use the F6 probe (UE4SS.log [PSCar] cabin probe) instead of estimating. RHD swaps door roles / seat interaction spheres automatically.
+- When a cabin script replaces a list in the spec (uv_split, drop_uv_boxes), keep the entries not about the cabin (R34 lost its headlamp uv_split -> red headlights).
+- AC dial art may have black markings meant for a lit backing layer: check the atlas, redraw white if needed. AC decal textures: spec_gen/acmask.py auto_mask.
+- Needle pivots: use the AC centre caps (true dial centres), check with tools/check_dial_centres.py; size needles with needle_scales from the dial radius in cm.
+- Builds/cooks: start `powershell -NoProfile -ExecutionPolicy Bypass -File tools/low_priority.ps1` in the background first (BelowNormal priority for UE, shader workers, Python, Blender) - the cook at normal priority froze the user's Discord (2026-11-26).
+
+## Round-4 lessons (2026-11-26)
+- Seats: the DRIVER view is the CockpitCamera and does not move with the seat; the seat only places the body (body head bone = seat + ~64, hips = seat + ~10). The PASSENGER view is seat + 53.6. So: driver seat = eye - 64, passenger seats = driver eye - 53.6 (check with the F6 cabin probe, log in %LOCALAPPDATA%/MTSpawner/f6_log.txt).
+- Motor Town doors never open: keep doors in the one-piece Body when a separate door shows a step at its edges; door meshes get `placeholder: [box]` (hidden triangle + collision box over the door, so entering still works).
+- Odd colours on an AC part (rainbow wheel rim) can be painted in the source diffuse: bake a cleaned copy into <tex>/baked in the generator.
+- See-through slits at pillar/glass seams: ray-scan from both eyes with back faces culled (glass counts both sides), plug with thin black add_shapes boxes.
+- Generators write to the file they are given: run them on cars/<car>.json, never on the .before_* copy.
+- Never plug cabin slits with axis-aligned boxes (C6: black teeth along the A-pillar from outside). Use tools/blender_fill_gaps.py (Blender stitches the two edges of the slit; holes inside one surface get holes_fill) + mesh option `extra_tris`; verify with a culled ray scan from both eyes over all body/door meshes and an outside render.
+
+- **Regression check first (C6, 2026-11-26):** when the user says an area looked fixed before, generate the last approved spec backup into a scratch out_dir (copy car.json textures/abs paths), render both with `BV_LIGHT=STUDIO tools/blender_view.py` from the screenshot angle and diff triangles by slot. A cabin-swap generator that drops a slot (Tex_<CAR>_INTERIOR) silently kills fixes stored in that slot (inner_skin, recolor_boxes): re-home them to a kept black slot.
+- New ps_to_mt mesh options: `drop_near_skin` (swapped-cabin faces poking through/within margin of the source skin, side ray; `mode: over_skin` = lying on the skin below), `flatten_ridges` (pull proud seam lips in to the skin line between x +- span), `inner_skin` and `extra_tris` accept lists. Blender fills go in a black slot only; a Bottom-slot fill renders beige in game.
+
+## Exterior fitment pass (MANDATORY after any cabin swap/shift; user 2026-11-26: "check ANY AND ALL clipping and fitment")
+`python tools/fix_exterior.py <car key>` (e.g. mw_997tt). It:
+1. turns drop_outside_shell OFF (deleting poking triangles left saw-tooth black teeth + see-through gaps on every MW car)
+   and runs `tools/blender_shell_clamp.py`: every AC cabin vertex outside the MW shell (no shell above OR none
+   outboard) or within 0.6 cm of it is moved just inside the nearest shell point -> spec `vertex_moves`.
+   The clamp only touches vertices within 4 cm of a shell face (inner MW firewall panels dragged the 997 footwell 30-40 cm).
+2. `tools/glass_frit.py --seal --flat`: dark ribbon 2.5 cm wide in the glass plane out of every glass edge, then
+   `blender_shell_clamp.py --seal <file>` pulls every ribbon point that is outside the body 0.3 cm inside it (a fixed
+   inward tuck left C-pillar slits on the 997; a plain flat ribbon poked black teeth out at the Viper's glass corners);
+   `tools/glass_frit.py`: smooth 8 cm frit band behind windscreen/rear glass (clipped on an iso-distance line; the
+   Blender inset version made black spikes). `exterior_check.back_side_glass` = full dark backing for side quarter glass
+   kept in the Body (MW 350Z: real Z33 quarter glass has trim right behind it); `{x_min, x_max}` = only the glass in that
+   x range, whole curved panel (MW Diablo quarter windows: door glass shares the Body). Open pillar slots between two
+   glass panels: `tools/glass_bridge.py <Body.json> <out> <front_edge_x> <rear_edge_x>` lofts a black pillar between
+   the edges (Diablo B-pillar) -> Body extra_tris (dark slot).
+3. loops `tools/check_exterior.py --write cars/fix/<car>.json` + ps_to_mt (spec `fix_tris`, all meshes): rays from 48
+   cameras (BVH, culled, glass transparent): poke-out cabin faces -> drop; inverted body faces -> flip (dark inside,
+   paint outside); body backs seen through glass -> dark inner copy (skin); cabin backs -> two-sided; cabin parts right
+   behind a seam (<4 cm from the body) -> darken; rays into the body through a glassless opening with only back faces
+   -> skin; a dark seal/lining copy seen from outside with body skin < 1.5 cm behind it -> dropped (black streaks on
+   creases/shut lines); grazing rays leaving through the glass top edge at the roof silhouette are not holes.
+   Do NOT toggle lining orientation from checker flips: MW double-skinned panels share one key (both twins swap).
+   Our seals/copies are recognised by the dark slot + uv
+   (cars/fix/dark_slots.json, spec exterior_check.dark).
+Verify: `python tools/check_exterior.py <spec> --view ex,ey,ez:tx,ty,tz --png out.png` = per-pixel defect map (red pure
+hole, yellow poke-out, cyan cabin through a seam, blue culled back, light grey = out through two windows = legit) and
+`BV_GLASS=1 BV_LIGHT=STUDIO tools/blender_view.py` (tinted see-through glass, BV_BG=1 magenta sky) from the user's angles.
+Masked decal atlases: soft shadow decals tear under alpha clip -> spec `texture_alpha_fill` (R34 handle pocket).
+- ORDER: any spec_gen/*_accabin.py run must be followed by `tools/fix_exterior.py <car>` (it retires the generators'
+  inner_skin / manual fill entries -> *_replaced keys; un-oriented inner skins put black triangles on the paint where MW
+  faces are inverted: C6 hatch corner, Viper/Cayman windows). Door meshes with glass get their own seal ribbons.
+  QA per car: scratchpad-style qa_car.sh = 4 defect maps + tinted outside renders + cockpit views + seat holescan.
+
+## Cabin slits seen from the seats (2026-11-27)
+- `python tools/cockpit_patch.py cars/<car>.json cars/fill/<car>_lining.json --lining --step 0.3`, then again at 0.1 (append),
+  add as Body `extra_tris` with the dark slot, rebuild. It lines exactly the culled panel faces that show sky through cabin
+  slits. Never use its plate mode or hand-made plates/boxes: they read as black shards.
+- A crack in the paint itself (C6 roof corner): fill with a body-coloured (slot Paint) disc just inside the paint.
+- Rays with nothing behind at all are holes in the source mesh: needs geometry (fill/bridge) or a cabin swap.
+
+## Dial covers vs seals (2026-11-27)
+- glass_frit (seal ribbon + frit) skips cabin glass (islands < 40 cm across with |y| < 50, or < 25 cm up to |y| 60):
+  AC dial covers in the Glass slot got dark discs over every dial (Supra/997/Cayman/M3/993/FC/cops). After any
+  fix_exterior run ALWAYS render the cluster (blender_view, pitch ~-14) and run check_gauges (it now ignores culled
+  back faces, like the game). Regenerating only seals/frits = fix_exterior step 2 (glass_frit --seal --flat, shell clamp
+  --seal, glass_frit frit).
+- Room mirror of a swapped AC cabin: drop the AC mirror head with drop_centroid_boxes (or its groups); a vertex box also
+  takes the header trim / windscreen cover around it and leaves a jagged gap.
+- Clio: AC Renault Sport Clio V6 Ph II cabin (spec_gen/mw_clio_accabin.py, LHD, x scale 0.966). Mods without AO:
+  flat colours per material from AC ksDiffuse levels; INT_carpaint -> Paint.
+- Re-running a spec_gen generator from the before_* copy wipes fix_exterior/lining results: rerun fix_exterior + lining.
+
+## DO NOT USE the blanket passes (user 2026-11-27)
+tools/fix_exterior.py and cockpit_patch.py --lining broke every MW car in game (black shards on paint, flat dashes and
+door panels, blank dials, blocky window outlines). All specs were rolled back to *.before_extfix.json. The "MANDATORY
+exterior fitment pass" above is withdrawn: fix only the exact spots the user reports, per car, render that view and the
+cluster, show the user, then build that car.
+
+- Steering wheel floating behind its column on Zino/Fortem/Magis/Cora bases = base SteeringOffsetX (cm, moves the wheel toward the driver). make_mt_assets strips it whenever extract.SteeringWheel is set; never compensate with socket_offset.
+
+- Driver view check (2026-12-13, MW Elise/Fortem): the in-game first-person head is NOT at blueprint cockpit_camera; a fit to the user's screenshot put it ~9 cm lower (+4 cm back). Fix the view by moving DriverSeat_GEN_VARIABLE (z/x), and verify by blending a render against the user's shot. A screenshot with the wheel off to one side is usually the player looking sideways, not a lateral offset.
+
+## Driver position = the source car's real driver eye (HARD RULE, user 2026-12-13: Lotus "undriveable")
+- NEVER hand-tune cockpit_camera height to trade "dials over the rim" vs "looking down". Both bad results came from guessing (+27/+32/+36 over the hub on the Lotus).
+- Camera = the source mod's DRIVEREYES. AC: read car.ini from data.acd with `python -I tools/ac_acd.py <zip> <member> <car folder> car.ini` (no unpack). AC DRIVEREYES (x, y, z) m are in the 3D model frame (GRAPHICS_OFFSET does NOT apply) -> loader frame (z, x, y) x100 -> the generator's sh() (cabin OFF, y mirror). Sanity: eye ~40-50 cm behind the wheel hub, ~20-25 cm above it.
+- Steering wheel stays on its source socket: socket_offset [0,0,0]. If the dials sit behind the rim from the real eye, that is how the real car looks (Elise: dials through the top of the wheel) - do not move eye or wheel to "fix" it.
+- Driver seat = (eye x, eye y, eye z - 64): the driver view IS CockpitCamera and the body head bone = seat + ~64, so the player model's head sits at the camera (no camera floating above the head / "touching the roof"). Check hips (seat + ~10) land on the seat cushion.
+- Gates still apply; a room-mirror FAIL caused only by header trim facing a lower eye -> mirror_check.room_max with a note.
+- **MW stock tyre backing card (2026-12-13):** every MW `KIT00_FRONT_TIRE` has a flat 2-triangle square on the inner side (an alpha shadow card in MW). In MT it renders as a big black square behind the wheel. ps_to_mt drops big (>800 cm2 before wheel scaling) flat-in-y triangles from every `Wheel_*` mesh on convert. For an already-converted car do NOT reconvert: run `python tools/drop_wheel_cards.py ~/mt-work/build/<CAR>` (edits only the wheel OBJs), then build with `WHEELS_ONLY=1 CARS="..." sh ~/mt-work/keep_1128/build_one.sh` (build_car.py re-imports only the Wheel meshes, ~30 s per car instead of the whole car).
+
+## Lessons 2026-12-13 (Evo VIII)
+- **Per-part `scale` is applied about the SOURCE origin before the offset:** scaling a rear wheel part ([1,1.08,1]) pushed it ~6 cm outward (user: rear fitment off). Scale wheels only about their hub (or not at all); check each wheel mesh's y range is centred (front and rear alike).
+- **Check tyre edge vs arch lip:** half_track + tyre half-width must not exceed the body's max |y| over the arch (Evo: lip 88.5, source tyres 92.5 -> half_track 73.5).
+- **Big-turbo cars (AC RX-7, Evo):** engine = the mod's NA data/power.lut; the dealer car gets a PS_Boost_<psi*10>psi turbo with psi = (rated hp / NA peak hp - 1) / 0.08. The adjustable turbo goes to 106 psi (table + F8 menu).
+- **AC banks with rpm-named loops** (EngA_01470, ExhL_01857 ...): decode with vgmstream, downmix to mono l1..lN, sound_cue `loops` with those rpms.
+- **Don't texture_upscale RGBA dial textures whose faces are alpha 0:** PIL LANCZOS premultiplies and turns them black.
+
+## Handing work to the local Qwen (user's setup, 2026-12-14)
+The user can run Qwen locally to save Claude usage; see the `local-qwen` skill for the scripts. In this project, hand off only jobs where I supply ALL the facts and can check every line of the result:
+- **Spec file drafts:** I collect the real numbers (hp, torque, weight, ratios, final drive, drivetrain, limiter, ground clearance) and give a finished spec as the template; Qwen fills in the new car's `cars/<car>.json`. I check it field by field against the rules (exact power, real drivetrain, mph gauges).
+- **Tunable gearbox tables** (TODO item 2, S550 Race 6-Speed Manual): I extract the adjustable ratio values from the BeamNG jbeam; Qwen writes the repetitive table/part entries per option.
+- **Economy entries:** `prices.lua` rows for new cars (same pattern every time).
+- **Release notes / friends' pack README:** from a change list I write.
+Never hand off mesh, interior, lamp, mirror or kit fixes, anything judged by renders or screenshots, or summarizing MODLOG (the 9B got a long-journal summary half wrong). Default model for handoffs: the Qwen3.8 27B via `tools/qwen.ps1`; the user's PC can't run a model and a UE5 game together, so run `lms unload --all` before game tests.
+
+## Small shared-part changes without build folders (2026-12-14)
+- A full make_mt_assets run needs every car's `~/mt-work/build/<CAR>/car.json` (skins, rim_rgb, rims.json). For one new gearbox, patch the SHIPPED pak instead: unpack PS_Common_P.pak, `tools/patch_common_gearbox.py <pak root> <spec> <new row> <template row>` (clones a same-gear-count gearbox asset already in the pak, copies its row in ReservedRegistration/Slots/Slot25/DT_VehicleParts), `repak pack --version V11`, then `repak list` diff old vs new = only the new asset. Keep work files OUTSIDE the pak root.
+- UAssetGUI 1.1.0 needs the .NET 8 Desktop Runtime (exit 0x80008096 without it); mappings in %LOCALAPPDATA%/UAssetGUI/Mappings/MotorTown.usmap.
+- Gear ratios: the user wants gear sets as GARAGE Transmission parts (real published ratios), not live F8 sliders (tried 2026-12-14, removed). Each MTVehicle does hold its own gear table at TransmissionComponent.TransmissionProperty.Gears if live edits are ever needed.
+
+## Pop-up lenses showing checkerboard while rising (2026-12-19)
+- If Headlight_Skel still points to MI_Lamp_HeadPod and the atlas, check the cooked M_Lamp_Head before touching the mesh or bumper. A later mesh build can recreate the master and clear used_with_skeletal_mesh. Reapply the flag after the final material rebuild (or re-run the native pop-up material pass), and verify the cooked export contains both GPU-skin and static vertex factory shader parameters. The RX-7 FC fix replaced only M_Lamp_Head.uasset and .uexp, preserving the original HeadLight emissive parameter and all kit meshes. Then test lights off/on with the selected bumper in game.
+
+- When a painted pop-up lid shows pale on a car with a custom livery, also verify the cooked active body/livery material supports skeletal meshes. Decode the actual shipped blueprint CDO before assuming its BodyMaterialName is missing; the FC already had the right Body slot. The FC lid update enabled skeletal usage on M_VinylBody while retaining static shaders and the verified lens material. Confirm appearance in game before calling it fixed.
+
+## ProStreet Volk TE37 independent rim lip (2026-12-19)
+- The old G07K04 lip shared the fixed tire atlas even though the spokes used Wheel_01. In the known left/right source meshes, select fixed-slot faces whose vertices all fall in radial 32.42-36.08 cm and signed outboard 10.00-17.90 cm (wheel axle is Y; sign is negative on L). This catches exactly 456 triangles per side and leaves all spokes and tire faces alone. Add slot 2 as Wheel_02 on native M_Body, then a Wheel_02 ColorSlots and decal entry in the PS_Rims_G07K04 garage row. Source assets saved. If rebuilding from the original wheel source, reapply the split after import and before cooking or recreating the table; rerender the selection if mesh topology changes. Working scripts and preview: ~/mt-work/rx7fc_te37_lip_1219. User confirmed in-game that independent lip paint worked.
+
+## Slower driving dirt (0.7.20 build 1171)
+- Local user Engine.ini [SystemSettings]: mh.vehicle.dirt.globalMultiplier=0.5 for half the normal driving dirt buildup. The installed game's help lists the default as 1 and says rain, water, and car washes are unaffected. Use that exact knob rather than editing dirt materials, changing decay values, or clearing saved dirt. Engine.ini applies on launch; runtime console syntax is mh.vehicle.dirt.globalMultiplier 0.5. Dedicated server config was not changed.
+
+## R32 first-drive corrections (2026-12-19)
+- For native Neo-based dynamic side mirrors, verify the actual cooked glass meshes export the SideMirror_L and SideMirror_R sockets. Merely finding unobstructed glass in the geometry gate does not prove runtime mirror creation. Use its own RHD room-mirror aim.
+- For a black/blank carried gauge face, verify the cooked Body slot directly points to the intended shader and actual gauge atlas, not only that the package contains the image. Recheck the live needle against the HUD after redrawing in mph.
+- A source lamp cover imported as opaque can block every light ray. Test overlap against the exact emissive source section; remove only the proven blocking layer and preserve the native TailLight faces, rather than glowing the whole bucket.
+
+## Standalone car material cook check
+- A mod can be enabled and its needles/reflective mirror working while only its custom shaders fall back to checkerboard (R32). Match the working project: [/Script/UnrealEd.ProjectPackagingSettings] in DefaultGame.ini, bShareMaterialShaderCode=False, bSharedMaterialNativeLibraries=False. Do a full Windows cook after changing these settings. Do not ship global shader archives. Verify embedded bytecode in the cooked mod material masters, not just texture imports or zero-error cook; test the dial faces and both running and brake lights in-game.
+- Mirror reflection working does not prove good lens fit: compare the real glass perimeter to the painted housing lip from the driver's view; refit the glass only, preserving validated socket aim, normals, UVs and native material.
+
+## R32 front optics and rotation checks
+- When front turn signals work but main headlights are dark, cast per-face rays from the headlight optics before replacing their material. R32 front cover was already shaped correctly but rendered with an opaque imported texture. Rebinding just that cover to the native clear window glass exposed the separate HeadLight optics without deleting the lens or disturbing the indicator materials. Verify in-game.
+- An ordinary min/max tire center or the two-pass sidewall heuristic can miss a wheel tilt on deeply asymmetric rim meshes. Where the tire consists of rotationally symmetric rings, deduplicate only tire vertices, verify equal in-plane singular values, obtain the axis from the remaining singular vector, and rigidly rotate the entire wheel and normals to Y. Center X/Z without changing lateral fitment, and verify both front sides independently. Leave rears already square alone.
+
+- If the beam works but the visible lamp still does not glow through a clear cover (R32), bind the actual front lens to the native HeadLight material and unique slot; the back reflector is not the emitted surface. Test this in game. Body-baked calipers and discs cannot follow steering or suspension: remove only identified dedicated decorative groups if the user authorizes hiding them, not anything in the braking setup.
+
+## 2026-12-19: LowBoost Ford GT one-pass checks
+- A plain v6 KN5 can have an unused texture-table record with flag zero and no payload. Validate each following asset block and the parsed geometry; do not assume an unusual header is encrypted or bypass protection. Use the true orthogonal axes and fit each wheel from the actual tire bounds, not asymmetrically moved dummy pivots.
+- Before cooking, ray-check seat/headrest occlusion from the actual in-game camera as well as screen projection. A mirror in the FOV and a gauge with good UVs can both be fully blocked by the same seat. Before calling reverse lamps ready, ray-check the outer lens too: the Ford originally used an opaque turn surface in front of the reverse emitter.
+- Keep editable native paint first. Source-specific body UV paint materials can follow it as Paint #2 onward. In common body aero rows, explicitly map Body_01 to the corresponding bumper paint slot and keep identical model UVs on the body and removable bumper. Never overwrite shared rim rows merely to make a new fitment appear.
+
+- **Fortem reverse actor heading (NSX, 2026-12-19):** overrides need rearward aim as well as position. Its default reverse actors have no explicit rotation; confirm native Neo rearward yaw 180. Keep CockpitCamera independently pinned when only the avatar needs to move for roof clearance. Verify both wheel-row ColorSlots and the cooked material binding plus actual outer-barrel faces for independent rim paint.
+
+- **Gray fallback across custom parts (BMW, 2026-12-19):** a clean isolated project may compile 0 errors yet write shaders out to the isolated project shader archive. When packing only authored assets, set bShareMaterialShaderCode=False and bSharedMaterialNativeLibraries=False in DefaultGame.ini before clean cook. Verify the private mod material exports contain the shader payload. Never ship or override the common game archive for a single car.
+
+
+## 2026-12-19 conversion and release playbook
+Read [conversion, cockpit and release lessons](conversion-release-2026-12-19.md) for the R32, Ford GT, NSX and BMW M8. It supersedes earlier pending-test notes for user-confirmed behavior and distinguishes the final BMW digits preview from an in-game test.
+
+- MW Diablo (2026-12-20): inspect optional skirt meshes against the intact stock Body. A donor skirt can still contain the windshield, roof, hood and deck, even after coincident-face rules. Export the existing editor meshes, compare each complete kit in several views, filter upper duplicates against measured stock side surfaces while preserving low sills and visibly wider fender pieces, and verify kept positions, UVs and material names. Package only the changed options; prove the stock payload stayed byte-for-byte unchanged. Scratch audit: ~/mt-work/diablo_kits_1220. Check the result in-game before release.
+
+- Diablo seam verification: top-view geometry checks must cull backfaces. A two-sided render hid triangular openings where optional bumpers meet Body. Compare the accepted stock surface to the option and fill only exposed gaps with clipped donor triangles; preserve original options and stock assets. Then check the actual game from the same angle.
+
+- Diablo fairing: If filled cutouts still read as facets, compare depth and actual corner-normal shading separately. Keep the filled panel positions and blend compatible neighboring normals before trying a shape change. Inspect the door and intake edges from oblique views before swapping the local pak.
+
+- Optional-kit overlap: Render component ownership from the exact reported angles before adjusting shading. A centroid split of full donor shells can retain independent duplicate mirrors/window trim and mismatched hood/deck spans. Locate the connected mirror shells, trim their upper flare only, and use a continuous replacement surface at conflicting panel seams. Compare the stock and kit view with backfaces culled and preserve the stock and lamp assets by manifest.
+
+- Factory-fit kit repair: If a fabricated overlay crosses lamps or leaves a visible outline under specular light, retire the overlay and use the original stock mounting profile with a single visible surface. Inspect triangle ownership before deleting faces; decorative inserts can be mislabeled with a lamp material, so preserve the actual outboard lens and trim. For widebody flares, build extension from the genuine stock wheel-arch border and fade width and its slope into the body instead of deforming or capping a broken duplicate shell.
+
+- For a bumper/rocker ledge at the wheel opening, check both front-quarter angles with backface culling and component ownership enabled. Match the nearby factory mounting contour first, then fade into the optional fascia farther from the wheel. Remove the redundant lower rocker end instead of shrinking the entire flare. Keep all lamp and trim geometry outside the paint edit.
+
+- When an optional kit has a reference silhouette, measure archived original bumper and arch widths in vehicle coordinates before trying a spacer-driven bulge. Preserve original fascia and quarter panels, limit repairs to bad joins, and verify exact profile stations on both sides after the editor round-trip. The 1999 Diablo GT body reference overrode the earlier LM/GT3 interpretation for this pass.
+
+- **Oblique bumper and vent openings:** compare one-sided previews against a two-sided diagnostic, then reproduce player screenshot angles. Add inner returns or recessed backing scoped to the kit instead of making exterior paint globally two-sided; do not fill the intentional vent mouth flush. Verify reference widths and nearby lamp/glass after cook.
+
+- **Mating optional exterior panels:** use a continuous taper on the donor skirt/fender, not hard regional cuts or per-triangle height snaps that create raised lips. Compare specular previews from both sides and inspect holes separately from intentional silhouette changes. Test optional skirt and bumper paired and with stock/neighbor parts; cap any last hidden rocker return without adding visible duplicate trim.
+
+- **Original Kit 4 hood:** use the authored center scoop exterior and treat its mis-slotted recess faces as dark opaque surfaces, not lights. Preserve actual lamp meshes. Rebuild the two separate triangular panel gaps from measured mating edges instead of flattening the center scoop.
+
+- **Visible hood-scoop cavities:** verify both the shaped rim and opaque recessed liner. Compare oblique and glossy views with culling active; an overhead cap alone can leave broken-looking joins. Keep the headlight pockets and source fender profile fixed.
+
+- **Preserve the actual scoop silhouette.** Do not replace the authored Kit 4 bulge with a geometric oval even if it closes visible holes. For circled inner lamp joins, derive a small body-color return from the actual lens edge, place any underlay below the glass, and verify exact glass position/UV and aperture from the marked camera angle.
+
+- **If a repair grows visible stepped strips, restore matched source panel sections instead of adding another strip.** Define a narrow exclusive footprint, use the native lens-adjacent geometry, weld/seat its inboard edge, then inspect front, both rocker joins and rear as one assembly. Keep the original scoop silhouette and light geometry separate from the new painted interior liner.
+
+### Diablo Kit 4: Blender source-fit pass (2026-12-20)
+Before smoothing, remove overlapping repair shells and fit the original paint and lamp-recess surfaces. Weld coincident paint vertices in Blender, use localized Laplacian fairing, and pin lamp edges, scoop lip, wheel openings and outer contour rather than applying global smoothing. Restore the original rear arch instead of widening it (204 source faces at the side arch). Compare shaded front/side/rear renders and backface-culling views; distinguish residual hard lines or pinholes from verified repairs. Export with original UVs/material slots and check installed package scope. This pass changed only the three Kit 4 meshes (6/252 entries), with exact lamp/glass faces and checked source widths; local install hash e6150b346a9136a593154db5d612afa95485f05835b80ab07dd9a02f956077ad. Stock, other kits, friends pack and server were not changed in this pass. Hood still showed some hard lines in Blender; in-game appearance not verified.
+
+## Game update: check EVERY asset class, not just tables and blueprints (0.7.21, 2026-12-23)
+- Cooked paks are unversioned: any class or struct that gains a field makes old assets misread (wild writes, 2^64 allocations, stalls at boot). 0.7.21 changed MHTransmissionProperty, so the custom gearboxes crashed the game while tables and blueprints were already converted.
+- Procedure: diff the old and new usmap per struct, run `mappatch migrate` (~/mt-work/upd1223/crashcheck/builder) over all engine/gearbox/LSD/tyre/table/blueprint assets, compare bytes; "changed" = must be converted; the reverse conversion must be byte-exact.
+- Third-party paks need the same scan. For a mod that replaces a stock table, merge its edits onto the NEW stock table (gearfix/merge.py), or the new game parts vanish. Local use only.
+- Test in the isolated lab (gearfix/gtest2.ps1): boot, row probe, load all car blueprints, `open /Game/Maps/Jeju/Jeju_World`.
+
+### Server side of a game update (0.7.21, 2026-12-23)
+- Our server car paks are versioned cooks and survive added fields. The third-party paks and stock-table mods do not: scan for the unversioned flag, convert, rebase (scripts in ~/mt-work/release_1223).
+- Order: STOP at 0 players -> back up -> move saves, mod paks and ue4ss/Mods aside -> one vanilla boot so the panel updates the game -> STOP -> copy the new server pak -> build and test on a local server with copies of the real saves (srvtest.ps1, ~75 s) -> upload -> restore -> START.
+- 0.7.21 rejects ServerSpawnVehicle unless LevelRequirementsToDrive has 7 entries and ToggleFunctions 9. UE4SS drops lists in nested tables, so fill them in a RegisterHook pre-hook (client menu, MTAdminServer, any race mod).
+- Give parallel converter runs their own .usmap copy and forward-slash paths. Backslash paths overwrite the input.
+
+### Server UE4SS must match the client's (2026-12-24)
+UE4SS f58e8f84 leaves function parameters past 0x200 bytes uninitialised: ServerSpawnVehicle (0x408) from Lua then crashes the dedicated server on garbage strings. Use 1ba38db4 or newer. Before any server release, run a REAL `mta spawn` on ~/mt-server/local721: a probe mod can SpawnActor a MotorTownPlayerController, set PlayerState.bIsAdmin and call ServerCommand; no client is needed. Loading checks alone do not cover it.
+
+## Clean up when a car is finished (user, 2026-12-28: the project had ballooned past 200 GB)
+- Once the user confirms a car, delete its per-fix paks and loose cooked files (.uexp/.ubulk/.umap), PS_Dealers copies and UE Saved/Cooked. Keep source, audio, specs, scripts, UE Content, and zip large .json/.obj into model_data.zip. Keep one previous pak for rollback, not one per fix.
+- Don't leave `*.pak.pre-*` backups in the game's Paks folder. After a release is confirmed, delete its staging and install-test copies. Ask before deleting.
+
+## Small game updates (map-only, 2026-12-28)
+- Compare the new unpack with the previous one first; if only Jeju_World overlaps our paks, rebuild just PS_Dealers (client: upd1223/map/out/mappatch.exe; server: upd1223/crashcheck/builder + MAPPATCH_SKIP_MID=1 + srvdealers_build/src). Steps and scripts: MODLOG 2026-12-28, ~/mt-work/upd1228.
+- Test copy of the game without 14 GB: hard-link the paks into D:/mt-lab (mklab.py), copy everything else, run with -UserDir.
+- First step of every game update: `tools/game_update/overlap.py --old <last unpack> --new <new unpack> --mods modfiles.txt --out DIR` and `overlap_server.py --old PAK --new PAK --mods FILE --key ~/mt-work/aes.key --repak repak.exe --out DIR` (mods file = "path<TAB>pak" per line, from `repak list` of each mod pak). hits.txt lists the paks to rebuild. Keep the previous server pak until this has run.
+
+## Body-kit rebuild lessons (MW Diablo, 2026-12-29)
+- **Use the game's own stored normals, never estimated ones** (diablo_release_1229/dumpn.py -> norms/, truen.py). Estimates are ~10 deg off (40+ in places), so every kit/stock join shows as a reflection break, and renders using the same estimate hide it. Check joins with the zebra render (`ZEBRA=1 bash shotb.sh ...`).
+- **Seam pieces:** colour the parts differently (`WHO=1 bash shotu.sh`) and look from the user's low angle; a kit skin hanging past the stock join (Diablo tray: x -158.8) shows as dark triangles over the vents.
+- **Panel gap on a kit skin:** press the stock V-groove (1 cm wide, 0.25 deep, body colour) into the skin; a black strip looks wrong. Scoop mouth: clear the loose flaps, lay one smooth dark sheet just over the stock hood (post_front.py, post_rear.py).
+- Don't patch kit panels with extra sheets. Push the STOCK panels out to the kit's width, fill open ends from the stock bumpers, and set normals = stock normal + the change from the push. Builder: `~/mt-work/diablo_kit5_1229/build.py`.
+- Seam slits: keep the seam triangles whole a second time, 0.35/0.8/1.5 cm further in (skip where they would poke through).
+- Ragged wheel-arch ends: use the stock outer skin at kit width and extrude its arch edge inward as one lip. Stay below the bumper seam, or it opens a hole in the fender.
+- Exported kit JSONs can be older than the game asset (Kit 1 skirt: 296 vs 196 faces). Compare counts before trusting a render.
+- Pop-up lamps must be a separate Headlight part; bumpers can't move lights. UAssetGUI mapping for the current game = MT721Dec.
+- Dotty's audits are good at finding spots, weak at causes: trace each one before fixing.
+
+## Kit shells over an always-visible stock body (Clio, 2026-12-30)
+- **Clio Kit 2 lessons (2026-12-30):** when a kit is mostly the stock shape, leave those areas to the stock paint and pin the kit edges onto it; lifting single buried points next to pinned ones makes dark chips. Limit strip/liner covers to the exact zone (a door-gap cover also caught the rear quarter and tore it). End a cover panel at the kit's own hard edge. Before "fixing" notches, compare with the original kit AND the stock car: Kit 2's slots beside the tail lights are real vents. pk.py names the faces at a pixel.
+- **Clio Kit 3/4 lessons (2026-12-30):** never mix stock normals into the kit skin along the window line (the stock seal ledge gives ragged bright marks in game). Check with ZEBRA=1.
+  - Shallow hollow (sill): make ONE smooth height sheet over the stock panel (max filter + blur) and soft-join the kit lip to it; run it right down to the lower lip. Slats/vents over a stock panel: keep the shape, flatter, all in front of it.
+  - Kit dips centimetres behind stock (wing by the headlight): do not lift it (it tears off the lamp); let the smooth stock panel show, lay only the near part on it, close V notches with a flush triangle.
+  - Measure first with tools/mw_kits/gapmap.py and matmap.py. Final renders with RAW=1: without it Blender averages normals and shows black stars that are not in the file.
+  - Render with RAW=1 METAL=1 from the user's own views: matte paint hides zigzags that game paint shows.
+  - Stock pokes through the kit: cover it with a copy of those stock triangles (+0.08 cm, 3 mm past open edges) carrying the ORIGINAL kit's normals. Shading then depends on position only and the crossing edge vanishes. Never blend toward stock normals there.
+  - Sill hollow: add the floor as a separate panel and let the kit lip cut it; moving kit points onto it leaves teeth. Drop DOORLINE strips that stand proud of the front flare (slivers).
+  - Select stock triangles for a cover by vertex overlap, not centroid (big ones get missed), run its edge behind a kit surface (no saw teeth), and offset it along one averaged direction per point (folds stay closed).
+  - A bigger kit arch leaves stock paint inside the opening: cover it with a copy of those triangles in slot Bottom, +0.15 cm.
+- Never drop kit triangles by distance to the stock body: it leaves saw teeth. Keep the kit's complete original shell, refine it near the stock surface, rest it 0.22 cm outside, blend normals to stock where they meet; leave out only large areas identical to stock. Tool + step list: ps2motortown/tools/mw_kits/README.md (START HERE for every torn MW kit).
+- Hollows deeper than ~1.4 cm behind stock: don't squash the kit outward. Let the stock panel be the floor, and put a mesh insert there if the kit has an intake.
+- Find recesses first (open.py: kit depth vs stock depth). Where the stock body all but fills one (Clio fuel-cap area), fill it flush and re-lay the decal on the new skin. Where the kit is open and stock shows behind (vent beside the tail light), put a mesh panel just inside the rim. In a sill hollow lift only what is within 5 mm and let stock be the floor.
+- Door shut lines: drop strips only where they truly match stock, never piecewise, or white squares appear.
+- Soft shadow decals (door-handle finger hollow in <CAR>_BADGING) become hard dark blobs with the masked badge material: drop them by UV, keep the lock and logos. Look at the badge texture on a coloured background first.
+- Always compare with a render of the ORIGINAL kit (K/BodyNoShell + K/shell_KITnn): some odd shapes are the kit's own.
+- Keep per-kit rules behind `if KIT==`; rebuild the finished kits afterwards and check they are byte-identical (Kit 5 rules leaked into Kit 4 twice).
+- Chain build && render: a failed build silently re-renders the old mesh.
+- Original MW meshes with real normals: read CARS/<CAR>/GEOMETRY.BIN with tools/mw_kits/mwgeo.py.
+- Line down the middle of a hood = left and right normals differ at y=0: average them mirrored.
+- Pop-up lenses dark (not only checkerboard) = M_Lamp_Head without used_with_skeletal_mesh. Check for FGPUSkinVertexFactoryShaderParameters in the cooked .uexp after every rebuild.
+
+### Kit shells over the stock body, more lessons (Clio Kit 2, 2026-12-30)
+- Reflection breaks: render with ZEBRA=1 from the user's angle; plain renders hide them. "Same as stock" needs a tight limit (0.4 mm where the kit bulges).
+- Stock sill thicker than the kit: lift the kit's own faces 45 degrees outwards with a smoothed lift and original normals. Resampled grids staircase at creases.
+- Kit has an open slot where stock is solid: dark face over the stock slope panels, the kit's painted tabs on top. Pick whole stock panels so the edge is straight; per-triangle tests give ragged edges.
+- Compare with the ORIGINAL kit render at every circled spot, not only with the previous build.
+
+### Stock body in front of the kit over a whole sill (Clio Kit 1, 2026-12-30)
+- Draw slices first (tools/mw_kits/sec.py: stock, original kit, result at chosen x). They show at once whether the kit should be covered, lifted or pushed; renders alone cost many rounds.
+- Best method so far: no cover panels. Split the kit's OWN faces fine (0.7 cm, 0.35 cm in a groove) and move only the points behind the stock paint to just in front of it, keeping the kit's original normals (post.py). Shape edges stay the kit's own, so nothing looks ragged.
+- Shelves go up (z), side walls go out (y). Fade each lift to zero at the kit's own edge, or it tears.
+- Keep the layer order: add a small extra offset that depends on the original depth (strip > paint > stock). Clamping everything to one offset makes layers flicker.
+- Do not move roofs/undersides of a groove; run the wall under them up behind the lip instead.
+- Skip steep lips and curves whose foot is behind the stock paint: pushing them folds faces over (black and white dashes). Check with dot(face normal, vertex normal) < 0.3.
+- Teeth with an even spacing = missing kit triangles: look for a "hidden behind stock" drop rule before moving points.
+- Split only what moves and keep untouched triangles whole (532k -> 189k triangles).
+- Use the same render mode for before and after (RAW=1 METAL=1 on both), or shadow noise looks like damage.
+- Dotty builds ragged covers when it has to design the fix; give it measurements and audits, keep the shape work here.

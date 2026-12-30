@@ -108,7 +108,7 @@ spec = {
         "cdo_names": {"BodyMaterialName": "Body"}},   # pods painted natively like the Panther's (Magis paint slot = Body)
     "extract": {"SteeringWheel": {"from": "Body", "center": [18.5, 39.85, 76.46], "radius": 17.5, "x_range": [8, 30],
                                   "uv_box": [-99, -99, 99, 99], "uv_slots": [T + "STEER", T + "STITCH"],
-                                  "socket": "SteeringWheel", "align_x": True, "reduce": 0.5}},
+                                  "socket": "SteeringWheel", "align_x": True, "reduce": 0.5, "static_behind": 7}},
     "signal_lamps": [{"tag": "_F", "from": "SigF", "box": [60, -100, 0, 260, 100, 120]},
                      {"tag": "_R", "from": "SigR", "box": [-260, -100, 0, -100, 100, 120]}],
     "lamp_slots": {k: {"kind": v, "texture_slot": T + "LIGHTS"} for k, v in

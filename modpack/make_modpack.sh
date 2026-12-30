@@ -6,8 +6,8 @@ set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 PAKS="${PAKS:-/d/SteamLibrary/steamapps/common/Motor Town/MotorTown/Content/Paks}"   # PAKS=<dir>: a release set instead of the installed paks
 OUT=~/OneDrive/Documents/"NFS Car Pack"
-STAGE=~/mt-work/modpack_stage
-rm -rf "$STAGE"; mkdir -p "$STAGE/NFS Car Pack" "$OUT"
+STAGE=$(mktemp -d "$HOME/mt-work/modpack_stage_XXXXXXXX")
+mkdir -p "$STAGE/NFS Car Pack" "$OUT"
 # zzKitFix_*: the friend's MW kit fitment fixes, renamed zzKitFix_X_50_P (priority 5100 > car paks 100, deterministic);
 # our per-car overrides are zzKitFix_E_<Car>_99_P (10000). Equal-priority paks resolve conflicts in an unstable order
 # ZZZZZ_FreeBuildings_P: our free depot / large garage materials (2026-11-18, also on the server)
@@ -31,7 +31,10 @@ ToggleKey=F8
 cp "$W/ue4ss/UE4SS.dll" "$W/ue4ss/UE4SS-settings.ini" "$W/ue4ss/LICENSE" "$W/ue4ss/MotorTown-5.5.4-0+UE5-1ba38db4.usmap" "$M/ue4ss/"
 cp -r "$W/ue4ss/UE4SS_SDK_Backends" "$M/ue4ss/"
 cp -r "$W/ue4ss/Mods/shared" "$W/ue4ss/Mods/Keybinds" "$M/ue4ss/Mods/"
-cp -r "$SP/lua/MTSpawner" "$M/ue4ss/Mods/"
+mkdir -p "$M/ue4ss/Mods/MTSpawner/Scripts"
+cp "$SP/lua/MTSpawner/Scripts/main.lua" "$M/ue4ss/Mods/MTSpawner/Scripts/"
+cp "$SP/lua/MTSpawner/enabled.txt" "$M/ue4ss/Mods/MTSpawner/"
+cp -r "$HERE/../freebuildings/FreeDepots" "$M/ue4ss/Mods/"
 printf 'MTSpawner : 1
 
 ; Built-in keybinds, do not move up!
@@ -43,7 +46,7 @@ cp "$HERE/installer/install.ps1" "$STAGE/NFS Car Pack/Install/"
 cp "$HERE/installer/Install NFS Pack.cmd" "$STAGE/NFS Car Pack/"
 py -3.13 "$HERE/installer/make_manifest.py" "$(cygpath -w "$STAGE/NFS Car Pack")" "$(cygpath -w "$STAGE/NFS Car Pack/Install/manifest.json")"
 D=$(date +%Y-%m-%d)
-rm -f "$STAGE/NFS_CarPack.zip"
+
 (cd "$STAGE" && /c/Windows/System32/tar.exe -a -c -f "NFS_CarPack.zip" "NFS Car Pack")   # Windows bsdtar: zip, no 2 GB limit
 # overwrite in place (never delete): OneDrive keeps the same item, so the shared link keeps working
 cat "$STAGE/NFS_CarPack.zip" > "$OUT/NFS_CarPack.zip"

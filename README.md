@@ -12,6 +12,8 @@ Cars converted from EA games are for personal use; don't publish them.
 | Folder | What |
 |---|---|
 | `skill/motortown-custom-cars/` | The Claude Code skill (copy to `%USERPROFILE%\.claude\skills\`). It is the full how-to and the list of every fix found so far. |
+| `skill/dotty-queue/` | Skill for handing side jobs (audits, checks) to a second AI assistant through a local file queue. |
+| `memories/` | The working rules and lessons learned per car, as Claude Code memory files. Start with `memories/README.md`. |
 | `tools/` | Python/shell pipeline: `ps_to_mt.py` (mesh conversion), `make_mt_assets.py` (blueprints, vehicle and part tables), `add_mw_parts.py`, `pack_car.py` / `pack_common.py`, renderers, rims, wings, liveries, `ue_build.sh`. |
 | `ue_scripts/` | Unreal Editor Python scripts run by `ue_build.sh` (`build_car.py`, `fix_rim_parents.py`, `import_sounds.py`). |
 | `cars/` | One spec per car (`350z.json` is the template) and per-car helper scripts. |
@@ -34,6 +36,14 @@ Cars converted from EA games are for personal use; don't publish them.
 
 Paths in the scripts and the skill are the original author's (`C:\Users\noust\...`, `D:\SteamLibrary\...`);
 change them to yours, or let Claude Code adapt them while it follows the skill.
+
+## What's new (2026-12-30)
+- **Seamless body kits** (`tools/mw_kits/`, see its README): lay a Most Wanted kit over Motor Town's always-visible stock body without torn edges, z-fighting or stock paint poking through. Used for the Diablo SV and Clio V6 kits. Includes slice, ray-pick and stock-in-front checkers.
+- **Detailed cabins** (`tools/spec_gen/*_accabin.py`): swap the rough 2005 cabins for a detailed cabin of the same real car.
+- **More gates:** `check_exterior.py`, `check_seethru.py`, `check_pokethru.py`, `check_seating.py`, `check_dial_centres.py`.
+- **Game updates:** `tools/game_update/` compares a new game build with your patched files; notes for 0.7.21 are in the skill.
+- **New spec:** Evo VIII (`cars/ac_evo8.json`); refreshed specs for most other cars. Large glass/fill mesh patches the specs may name (`cars/fill/`) are not included.
+- **Skill and memories:** the skill has all lessons up to today, and `memories/` holds the working rules.
 
 ## What's new (2026-11-20)
 - **Game 0.7.20:** turbo parts write both the Gasoline and Diesel fuel sub-structs (`make_mt_assets.py`); new paks start disabled in the game's mod review list.

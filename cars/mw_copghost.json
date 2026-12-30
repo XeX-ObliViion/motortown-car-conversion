@@ -114,25 +114,6 @@
    ],
    "clip_mode": "split",
    "clip_note": "cut the headlamp faces at the amber corner's inner edge (u 0.13 = |y| 73.3) so _F takes only the amber lens",
-   "inner_skin": {
-    "boxes": [
-     [
-      -20,
-      58,
-      90,
-      -6,
-      72,
-      112
-     ]
-    ],
-    "slot": "Tex_COPGHOST_SKIN1",
-    "uv": [
-     0.05,
-     0.05
-    ],
-    "inset": 0.0,
-    "note": "B-pillar inner face was single-sided (driver-eye raycast backface at -13,-64,103); uv = black texel"
-   },
    "recolor_boxes": [
     {
      "from": "Tex_COPGHOST_SKIN1",
@@ -228,6 +209,52 @@
       0.58
      ]
     }
+   ],
+   "inner_skin_replaced": {
+    "boxes": [
+     [
+      -20,
+      58,
+      90,
+      -6,
+      72,
+      112
+     ]
+    ],
+    "slot": "Tex_COPGHOST_SKIN1",
+    "uv": [
+     0.05,
+     0.05
+    ],
+    "inset": 0.0,
+    "note": "B-pillar inner face was single-sided (driver-eye raycast backface at -13,-64,103); uv = black texel"
+   },
+   "extra_tris": [
+    {
+     "file": "cars/fill/mw_copghost_glass.json",
+     "slot": "Tex_MWG_GRILL02",
+     "uv": [
+      0.82,
+      0.695
+     ]
+    },
+    {
+     "file": "cars/fill/mw_copghost_frit.json",
+     "slot": "Tex_MWG_GRILL02",
+     "uv": [
+      0.82,
+      0.695
+     ]
+    },
+    {
+     "file": "cars/fill/mw_copghost_lining.json",
+     "slot": "Tex_MWG_GRILL02",
+     "uv": [
+      0.82,
+      0.695
+     ],
+     "note": "dark lining of culled panel faces seen through cabin slits (tools/cockpit_patch.py --lining)"
+    }
    ]
   },
   "Wheel_L": {
@@ -310,8 +337,8 @@
   "SteeringWheel": "MW_COPGHOST"
  },
  "wheels": {
-  "front_x": 177.8,
-  "rear_x": -128.7,
+  "front_x": 177.9,
+  "rear_x": -128.8,
   "half_track": 80,
   "z": 22,
   "rear_z": 22,
@@ -1241,5 +1268,26 @@
  "base_row": "Police_01",
  "texture_upscale": {
   "Tex_COPGHOST_SKIN1": 4
+ },
+ "exterior_check": {
+  "dark": {
+   "slot": "Tex_MWG_GRILL02",
+   "uv": [
+    0.82,
+    0.695
+   ]
+  }
+ },
+ "vertex_moves": "cars/fix/mw_copghost_moves.json",
+ "fix_tris": "cars/fix/mw_copghost.json",
+ "lining": {
+  "slot": "Tex_MWG_GRILL02",
+  "uv": [
+   0.82,
+   0.695
+  ],
+  "z_min": -50.0,
+  "inset": 0.3,
+  "_sgn": 1.0
  }
 }

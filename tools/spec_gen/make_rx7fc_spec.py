@@ -114,7 +114,7 @@ s["blueprint"]["seats"] = {"DriverSeat_GEN_VARIABLE": [eye[0] + 3, eye[1], eye[2
 s["blueprint"]["cockpit_camera"] = list(eye)
 mir = (-2.0, 0.0, 93.5)   # the modelled mirror (glass x -1.7, y +-9, z 90.4..96.5) is dropped below
 d = [m - e for m, e in zip(mir, eye)]; dl = math.sqrt(sum(x * x for x in d)); d = [x / dl for x in d]
-r = [-1.0, 0.0, 0.02]; rl = math.sqrt(sum(x * x for x in r)); r = [x / rl for x in r]
+r = [-1.0, 0.0, -0.08]; rl = math.sqrt(sum(x * x for x in r)); r = [x / rl for x in r]   # 0.02 looked at the headliner (user 2026-11-26)
 n = [a - b for a, b in zip(r, d)]; nl = math.sqrt(sum(x * x for x in n)); X = [-x / nl for x in n]
 s["blueprint"]["components"]["RoomMirror_GEN_VARIABLE"] = list(mir)
 s["blueprint"]["component_rotations"]["RoomMirror_GEN_VARIABLE"] = [round(math.degrees(math.asin(X[2])), 1),
@@ -122,7 +122,7 @@ s["blueprint"]["component_rotations"]["RoomMirror_GEN_VARIABLE"] = [round(math.d
 s["blueprint"]["components"]["FrontDomeLightSlot_GEN_VARIABLE"] = [-30, 0, 98]
 s["meshes"]["Body"]["drop_boxes"] = [[-12, -12, 88, 3, 12, 97.5]]   # modelled rear-view mirror (the game supplies a working one)
 s["extract"] = {"SteeringWheel": {"from": "Body", "center": [7.0, 35.4, 57.8], "radius": 20.0, "x_range": [-3, 17],
-                                  "socket": "SteeringWheel", "align_x": True, "uv_slots": [T + "INTERIOR"]}}
+                                  "socket": "SteeringWheel", "align_x": True, "uv_slots": [T + "INTERIOR"], "static_behind": 7}}
 # gauges on the cluster (normal (-0.95, 0, 0.30): 17.5 deg back): uv (u, row) -> car space via uv_to_3d
 TILT = math.degrees(math.asin(0.30)); NRM = (-0.954, 0.0, 0.30)
 def sock(name, p):
@@ -133,7 +133,7 @@ s["dashboard"] = {"sockets": [sock("Niddle_Speed", (35.13, 45.31, 60.23)), sock(
 s["gauge_faces"] = {T + "INTERIOR": [
     {"center": [0.785, 0.355], "face": [0.785, 0.355, 0.2], "radius": 0.19, "min": 0, "max": 120, "text_step": 20,
      "line_step": 10, "start": 140, "end": 400, "font": 0.17, "captions": [["MPH", 0.32, 90]], "caption_font": 0.12}]}
-s["gauge_ranges"] = {"RPM": {"max": 8}, "Speed": {"max": 120}}
+s["gauge_ranges"] = {"RPM": {"max": 8}, "Speed": {"max": 120, "value_scale": 1.609344}}   # mph face: the game feeds km/h
 
 # ---- body kits + sockets
 s["mw_kits"] = {"front_split": 160.0, "rear_split": -160.0}

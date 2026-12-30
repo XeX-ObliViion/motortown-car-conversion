@@ -29,7 +29,42 @@
   "0x03C906EF": "Bottom",
   "0xE38806E3": "Bottom",
   "0x7811C147": "Bottom",
-  "0x4174A2DD": "Tex_M3GTR_MISC"
+  "0x4174A2DD": "Tex_M3GTR_MISC",
+  "INT_Leather": "Tex_ACE46_LEATHER",
+  "INT_Leather_Colored": "Tex_ACE46_LEATHER",
+  "INT_Plastic_Bump": "Tex_ACE46_PBUMP",
+  "INT_Plastic": "Tex_ACE46_PLASTIC",
+  "INT_Plastic_Red": "Tex_ACE46_PRED",
+  "INT_Trim": "Tex_ACE46_TRIM",
+  "INT_Rubber": "Tex_ACE46_RUBBER",
+  "INT_Metal": "Tex_ACE46_METAL",
+  "INT_Ceiling": "Tex_ACE46_CEIL",
+  "INT_Carpet": "Tex_ACE46_CARPET",
+  "INT_Plastic_Gauge": "Tex_ACE46_GAUGEPL",
+  "INT_SRS": "Tex_ACE46_NMINT",
+  "INT_Footrest": "Tex_ACE46_NMINT",
+  "INT_Leather_Logo": "Tex_ACE46_LOGO",
+  "INT_Pedals": "Tex_ACE46_BLACK",
+  "INT_Ridges": "Tex_ACE46_BLACK",
+  "INT_Tris": "Tex_ACE46_BLACK",
+  "EXT_Black": "Tex_ACE46_BLACK",
+  "INT_Gauge_Misc": "Tex_ACE46_BLACK",
+  "INT_Arrow_Plastic": "Tex_ACE46_BLACK",
+  "INT_Lights": "Tex_ACE46_LIGHTS",
+  "INT_Gauge": "Tex_ACE46_GAUGE",
+  "INT_Gauge_Symbol": "Tex_ACE46_SYMBOL",
+  "INT_Badge_1": "Tex_ACE46_BADGE1",
+  "INT_Badge_2": "Tex_ACE46_BADGE2",
+  "INT_Badge_3": "Tex_ACE46_BADGE3",
+  "INT_BMW_Emblem": "Tex_ACE46_EMBLEM",
+  "INT_Shifter": "Tex_ACE46_SHIFT",
+  "INT_Belt": "Tex_ACE46_BELT",
+  "INT_Speakers": "Tex_ACE46_SPEAKER",
+  "INT_Gauge_Screen": "Tex_ACE46_SCREEN",
+  "INT_Stitch": "Tex_ACE46_STITCH",
+  "INT_Chrome": "Trim",
+  "INT_Gauge_Glass": "Glass",
+  "INT_Lamp_Glass": "Glass"
  },
  "meshes": {
   "Body": {
@@ -63,7 +98,6 @@
      }
     },
     "BASE",
-    "KIT00_INTERIOR",
     "KIT00_ATTACHMENT4",
     "KIT00_ATTACHMENT9",
     "KIT00_ATTACHMENT0",
@@ -109,29 +143,264 @@
      "skip_groups": [
       1
      ]
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/e46m3/geo",
+     "prefix": "AC_E46",
+     "xform": {
+      "t": [
+       23.5,
+       0.0,
+       -17.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "COCKPIT_HR",
+     "skip_groups": [
+      29,
+      30,
+      33,
+      34,
+      37,
+      28,
+      31,
+      32,
+      35,
+      36,
+      1,
+      2,
+      51,
+      58,
+      46,
+      60,
+      61,
+      59,
+      63,
+      11,
+      71,
+      22,
+      40,
+      47,
+      48,
+      49,
+      70,
+      73,
+      74,
+      75,
+      76
+     ]
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/e46m3/geo",
+     "prefix": "AC_E46",
+     "xform": {
+      "t": [
+       23.5,
+       0.0,
+       -17.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      0
+     ],
+     "slot": "Tex_ACE46_SW_LEATHER"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/e46m3/geo",
+     "prefix": "AC_E46",
+     "xform": {
+      "t": [
+       23.5,
+       0.0,
+       -17.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      1
+     ],
+     "slot": "Tex_ACE46_SW_PLASTIC"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/e46m3/geo",
+     "prefix": "AC_E46",
+     "xform": {
+      "t": [
+       23.5,
+       0.0,
+       -17.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      2
+     ],
+     "slot": "Tex_ACE46_SW_PBUMP"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/e46m3/geo",
+     "prefix": "AC_E46",
+     "xform": {
+      "t": [
+       23.5,
+       0.0,
+       -17.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      3
+     ],
+     "slot": "Tex_ACE46_SW_EMBLEM"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/e46m3/geo",
+     "prefix": "AC_E46",
+     "xform": {
+      "t": [
+       23.5,
+       0.0,
+       -17.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      4
+     ],
+     "slot": "Tex_ACE46_SW_NMINT"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/e46m3/geo",
+     "prefix": "AC_E46",
+     "xform": {
+      "t": [
+       23.5,
+       0.0,
+       -17.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      5
+     ],
+     "slot": "Tex_ACE46_SW_BADGE1"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/e46m3/geo",
+     "prefix": "AC_E46",
+     "xform": {
+      "t": [
+       23.5,
+       0.0,
+       -17.0
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      6
+     ],
+     "slot": "Tex_ACE46_SW_STITCH"
     }
    ],
    "uv_split": [
     {
-     "from": "Tex_M3GTR_INTERIOR",
+     "from": "Tex_ACE46_GAUGE",
      "to": "Gauges",
      "box": [
-      0.645,
-      0.27,
-      0.765,
-      0.585
+      -0.1,
+      -1.1,
+      1.1,
+      0.1
      ]
     }
    ],
    "drop_boxes": [
     [
-     38,
-     -11,
-     99,
-     46,
-     11,
-     109
+     36,
+     -16,
+     98,
+     50,
+     16,
+     110
     ]
+   ],
+   "drop_slots": [
+    "Tex_M3GTR_INTERIOR"
+   ],
+   "drop_outside_shell": {
+    "prefix": [
+     "Tex_ACE46_"
+    ],
+    "z_min": 84,
+    "note": "headliner / pillar-top / stalk faces poking out of the MW roof (check_pokethru); lower = dash ends + vents at the doors get cut"
+   },
+   "boxes_union": true,
+   "drop_centroid_boxes": [
+    {
+     "boxes": [
+      [
+       -56,
+       -80,
+       78,
+       -44,
+       -56,
+       110
+      ],
+      [
+       -56,
+       56,
+       78,
+       -44,
+       80,
+       110
+      ],
+      [
+       -92,
+       -80,
+       78,
+       -56,
+       -56,
+       84
+      ],
+      [
+       -92,
+       56,
+       78,
+       -56,
+       80,
+       84
+      ]
+     ],
+     "prefix": "Tex_ACE46_RUBBER",
+     "note": "AC quarter-window seal front post + sill: sit out of line with the MW quarter glass/frame and showed as clipping lines through the glass (user 2026-12-12)"
+    }
+   ],
+   "shift_in_boxes": [
+    {
+     "boxes": [
+      [
+       12,
+       56,
+       84,
+       72,
+       76,
+       116
+      ]
+     ],
+     "prefix": [
+      "Tex_ACE46_RUBBER"
+     ],
+     "inward": 3.5,
+     "note": "AC A-pillar/door-top seal poked through the door glass (rubber y -67.9 vs glass -66.1) = jagged black/white teeth along the window's front top (user 2026-12-12)"
+    }
    ]
   },
   "Wheel_L": {
@@ -991,8 +1260,8 @@
    "planar_uv": {},
    "counter_rotate": {
     "rot": [
-     -16.3,
-     14.2,
+     -13.1,
+     13.2,
      0
     ]
    }
@@ -1021,8 +1290,8 @@
    "planar_uv": {},
    "counter_rotate": {
     "rot": [
-     -13.7,
-     -0.6,
+     -11.5,
+     -0.8,
      0
     ],
     "mirror_frame": true
@@ -1220,6 +1489,19 @@
   "Tex_M3GTR_WHEEL"
  ],
  "masked_texture_slots": [
+  "Tex_ACE46_BADGE1",
+  "Tex_ACE46_BADGE2",
+  "Tex_ACE46_BADGE3",
+  "Tex_ACE46_EMBLEM",
+  "Tex_ACE46_LOGO",
+  "Tex_ACE46_NMINT",
+  "Tex_ACE46_SHIFT",
+  "Tex_ACE46_STITCH",
+  "Tex_ACE46_SW_BADGE1",
+  "Tex_ACE46_SW_EMBLEM",
+  "Tex_ACE46_SW_NMINT",
+  "Tex_ACE46_SW_STITCH",
+  "Tex_ACE46_SYMBOL",
   "Tex_M3GTR_BADGING"
  ],
  "ai_upscale": [
@@ -1267,12 +1549,12 @@
    {
     "name": "SteeringWheel",
     "loc": [
-     53.4,
-     -40.16,
-     61.25
+     46.21,
+     -34.94,
+     72.31
     ],
     "rot": [
-     -7.71,
+     -23.6,
      0,
      0
     ]
@@ -1347,53 +1629,53 @@
    {
     "name": "Niddle_Speed",
     "loc": [
-     15.296,
-     -5.71,
-     19.549
+     24.344,
+     -3.74,
+     15.317
     ],
     "rot": [
      0.0,
      -90.0,
-     -91.91
+     -92.5
     ]
    },
    {
     "name": "Niddle_RPM",
     "loc": [
-     15.305,
-     6.04,
-     19.631
+     24.357,
+     5.43,
+     15.661
     ],
     "rot": [
      0.0,
      -90.0,
-     -91.91
+     -92.5
     ]
    },
    {
     "name": "Niddle_Fuel",
     "loc": [
-     15.369,
-     -15.12,
-     16.996
+     24.468,
+     -13.27,
+     12.436
     ],
     "rot": [
      0.0,
      -90.0,
-     -91.91
+     -92.5
     ]
    },
    {
     "name": "Niddle_Temp",
     "loc": [
-     15.395,
-     15.09,
-     17.251
+     24.476,
+     12.75,
+     14.24
     ],
     "rot": [
      0.0,
      -90.0,
-     -91.91
+     -92.5
     ]
    }
   ],
@@ -1437,14 +1719,14 @@
  "blueprint": {
   "seats": {
    "DriverSeat_GEN_VARIABLE": [
-    -8,
-    -38,
-    12
+    -8.0,
+    -35.2,
+    12.0
    ],
    "PassengerSeat1_GEN_VARIABLE": [
-    -8,
-    38,
-    12
+    -8.0,
+    35.2,
+    12.0
    ],
    "PassengerSeat2_GEN_VARIABLE": [
     -75,
@@ -1459,9 +1741,9 @@
   },
   "components": {
    "RoomMirror_GEN_VARIABLE": [
-    42,
-    0,
-    104
+    43.0,
+    0.0,
+    104.0
    ],
    "FrontDomeLightSlot_GEN_VARIABLE": [
     10,
@@ -1506,25 +1788,25 @@
   },
   "keep_body_materials": 1,
   "cockpit_camera": [
-   -6,
-   -38,
-   101
+   -6.0,
+   -35.2,
+   93.0
   ],
   "body_mass": 914,
   "component_rotations": {
    "RoomMirror_GEN_VARIABLE": [
-    3.4,
-    19.2,
+    4.8,
+    17.7,
     0
    ],
    "LeftSideMirror_GEN_VARIABLE": [
-    -16.3,
-    14.2,
+    -13.1,
+    13.2,
     0
    ],
    "RightSideMirror_GEN_VARIABLE": [
-    -13.7,
-    -0.6,
+    -11.5,
+    -0.8,
     0
    ]
   }
@@ -1638,35 +1920,72 @@
   "Tex_M3GTR_BRAKELIGHT": "0xB1A80AF1",
   "Tex_M3GTR_WHEEL": "0x09BDCC99",
   "Tex_M3GTR_BADGING": "0x33CCB33D",
-  "Tex_M3GTR_MISC": "0x4174A2DD"
+  "Tex_M3GTR_MISC": "0x4174A2DD",
+  "Tex_ACE46_LEATHER": "baked/ACE46_LEATHER.png",
+  "Tex_ACE46_PBUMP": "baked/ACE46_PBUMP.png",
+  "Tex_ACE46_PLASTIC": "baked/ACE46_PLASTIC.png",
+  "Tex_ACE46_PRED": "baked/ACE46_PRED.png",
+  "Tex_ACE46_TRIM": "baked/ACE46_TRIM.png",
+  "Tex_ACE46_RUBBER": "baked/ACE46_RUBBER.png",
+  "Tex_ACE46_METAL": "baked/ACE46_METAL.png",
+  "Tex_ACE46_CEIL": "baked/ACE46_CEIL.png",
+  "Tex_ACE46_CARPET": "baked/ACE46_CARPET.png",
+  "Tex_ACE46_GAUGEPL": "baked/ACE46_GAUGEPL.png",
+  "Tex_ACE46_NMINT": "baked/ACE46_NMINT.png",
+  "Tex_ACE46_LOGO": "baked/ACE46_LOGO.png",
+  "Tex_ACE46_BLACK": "baked/ACE46_BLACK.png",
+  "Tex_ACE46_LIGHTS": "baked/ACE46_LIGHTS.png",
+  "Tex_ACE46_GAUGE": "baked/ACE46_GAUGEFACE.png",
+  "Tex_ACE46_SYMBOL": "int_gauge_xmas.dds",
+  "Tex_ACE46_BADGE1": "int_badge_1.dds",
+  "Tex_ACE46_BADGE2": "int_badge_2.dds",
+  "Tex_ACE46_BADGE3": "int_badge_3.dds",
+  "Tex_ACE46_EMBLEM": "rim_badge.dds",
+  "Tex_ACE46_SHIFT": "int_shift.dds",
+  "Tex_ACE46_BELT": "cinture.dds",
+  "Tex_ACE46_SPEAKER": "speaker.dds",
+  "Tex_ACE46_SCREEN": "head_unit.dds",
+  "Tex_ACE46_STITCH": "110.dds",
+  "Tex_ACE46_SW_LEATHER": "baked/ACE46_LEATHER.png",
+  "Tex_ACE46_SW_PLASTIC": "baked/ACE46_PLASTIC.png",
+  "Tex_ACE46_SW_PBUMP": "baked/ACE46_PBUMP.png",
+  "Tex_ACE46_SW_EMBLEM": "rim_badge.dds",
+  "Tex_ACE46_SW_NMINT": "baked/ACE46_NMINT.png",
+  "Tex_ACE46_SW_BADGE1": "int_badge_1.dds",
+  "Tex_ACE46_SW_STITCH": "110.dds"
  },
  "extract": {
   "SteeringWheel": {
    "from": "Body",
    "center": [
-    50,
-    -40.2,
-    69.2
+    45.8,
+    -35.2,
+    72.3
    ],
-   "radius": 19,
+   "radius": 21,
    "x_range": [
-    44,
-    60
+    34.5,
+    57.5
    ],
    "socket": "SteeringWheel",
    "align_x": true,
+   "reduce": 0.5,
+   "static_behind": 7,
+   "uv_slots": [
+    "Tex_ACE46_SW_BADGE1",
+    "Tex_ACE46_SW_EMBLEM",
+    "Tex_ACE46_SW_LEATHER",
+    "Tex_ACE46_SW_NMINT",
+    "Tex_ACE46_SW_PBUMP",
+    "Tex_ACE46_SW_PLASTIC",
+    "Tex_ACE46_SW_STITCH"
+   ],
    "pivot": [
-    53.401650000000004,
-    -40.161049999999996,
-    69.24965
+    46.208800000000004,
+    -34.94335,
+    72.3141
    ],
-   "tilt_deg": 7.71,
-   "socket_offset": [
-    0,
-    0,
-    -8
-   ],
-   "scale": 1.12
+   "tilt_deg": 23.6
   }
  },
  "signal_lamps": [
@@ -1756,172 +2075,106 @@
    {
     "name": "Niddle_Speed",
     "loc": [
-     71.18,
-     -45.87,
-     78.57
+     74.65,
+     -38.68,
+     76.6
     ],
     "rot": [
      0,
      -90,
-     -84.2
+     -68.9
     ]
    },
    {
     "name": "Niddle_RPM",
     "loc": [
-     71.2,
-     -34.12,
-     78.65
+     74.8,
+     -29.51,
+     76.91
     ],
     "rot": [
      0,
      -90,
-     -84.2
+     -68.9
     ]
    },
    {
     "name": "Niddle_Fuel",
     "loc": [
-     70.91,
-     -55.28,
-     76.03
+     73.61,
+     -48.21,
+     73.91
     ],
     "rot": [
      0,
      -90,
-     -84.2
+     -68.9
     ]
    },
    {
     "name": "Niddle_Temp",
     "loc": [
-     70.97,
-     -25.07,
-     76.28
+     74.34,
+     -22.19,
+     75.56
     ],
     "rot": [
      0,
      -90,
-     -84.2
+     -68.9
     ]
    }
   ],
-  "mfd": {
-   "anchor": [
-    "Niddle_Speed",
-    "Niddle_RPM"
-   ],
-   "up": 5.5,
-   "width": 6.0,
-   "height": 1.5,
-   "out": 0.25
-  },
   "parent_socket": "SteeringWheel"
  },
  "gauge_faces": {
-  "Tex_M3GTR_INTERIOR": [
+  "Tex_ACE46_GAUGE": [
    {
     "center": [
-     0.6966,
-     0.4736
+     0.768,
+     0.247
     ],
     "face": [
-     0.6966,
-     0.4736,
-     0.039
+     0.768,
+     0.247,
+     0.24
     ],
-    "radius": 0.034,
-    "aspect": 1.11,
-    "rotate": 90,
+    "radius": 0.2,
     "min": 0,
-    "max": 200,
-    "text_step": 40,
+    "max": 160,
+    "text_step": 20,
     "line_step": 10,
     "start": 140,
     "end": 400,
-    "font": 0.17,
+    "font": 0.15,
     "captions": [
      [
       "MPH",
-      0.3,
+      0.42,
       90
      ]
     ],
-    "caption_font": 0.12
-   },
-   {
-    "center": [
-     0.6966,
-     0.3857
+    "caption_font": 0.08,
+    "face_color": [
+     28,
+     28,
+     30
     ],
-    "face": [
-     0.6966,
-     0.3857,
-     0.039
+    "ink": [
+     240,
+     240,
+     236
     ],
-    "radius": 0.034,
-    "aspect": 1.11,
-    "rotate": 90,
-    "min": 0,
-    "max": 10,
-    "text_step": 1,
-    "line_step": 0.5,
-    "start": 140,
-    "end": 400,
-    "red_from": 8.5,
-    "font": 0.24,
-    "captions": []
-   },
-   {
-    "center": [
-     0.7145,
-     0.5453
+    "minor_ink": [
+     220,
+     220,
+     216
     ],
-    "face": [
-     0.7145,
-     0.5453,
-     0.02
-    ],
-    "radius": 0.017,
-    "aspect": 1.11,
-    "rotate": 90,
-    "min": 0,
-    "max": 1,
-    "text_step": 1,
-    "line_step": 0.25,
-    "start": 210,
-    "end": 330,
-    "font": 0.34,
-    "labels": {
-     "0": "E",
-     "1": "F"
-    }
-   },
-   {
-    "center": [
-     0.7129,
-     0.3174
-    ],
-    "face": [
-     0.7129,
-     0.3174,
-     0.02
-    ],
-    "radius": 0.017,
-    "aspect": 1.11,
-    "rotate": 90,
-    "min": 40,
-    "max": 120,
-    "text_step": 80,
-    "line_step": 20,
-    "start": 210,
-    "end": 330,
-    "font": 0.34,
-    "labels": {
-     "40": "C",
-     "120": "H"
-    },
-    "red_from": 110
+    "glow_color": [
+     255,
+     120,
+     40
+    ]
    }
   ]
  },
@@ -1930,9 +2183,15 @@
  },
  "emissive_slots": {
   "Gauges": {
-   "texture_slot": "Tex_M3GTR_INTERIOR",
-   "glow": 1.5,
-   "mask_from_gauges": true
+   "texture_slot": "Tex_ACE46_GAUGE",
+   "glow": 2.5,
+   "mask_from_gauges": true,
+   "glow_base": "C:\\Users\\noust/nfs-work/ac/e46m3/textures/gauge_d.dds",
+   "glow_tint": [
+    255,
+    120,
+    40
+   ]
   },
   "NeedleGlow": {
    "texture_slot": "Tex_M3GTR_NEEDLE",
@@ -2366,53 +2625,12 @@
    "CE03": "Collector's Edition 3"
   }
  },
- "gauge_style": {
-  "face_color": [
-   232,
-   232,
-   228
-  ],
-  "ink": [
-   18,
-   18,
-   20
-  ],
-  "minor_ink": [
-   60,
-   60,
-   64
-  ],
-  "red_color": [
-   230,
-   80,
-   20
-  ],
-  "font_file": "bahnschrift.ttf",
-  "ring": [
-   [
-    90,
-    90,
-    95
-   ],
-   0.05
-  ],
-  "glow_face": [
-   190,
-   120,
-   70
-  ],
-  "glow_red": [
-   255,
-   50,
-   10
-  ]
- },
  "gauge_ranges": {
   "RPM": {
-   "max": 10
+   "max": 9
   },
   "Speed": {
-   "max": 200,
+   "max": 160,
    "value_scale": 1.609344
   }
  },
@@ -2440,5 +2658,39 @@
    57.0,
    45.0
   ]
- ]
+ ],
+ "texture_dirs": {
+  "Tex_ACE46_TRIM": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_SCREEN": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_EMBLEM": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_LOGO": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_SHIFT": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_LIGHTS": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_BADGE1": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_CARPET": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_NMINT": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_CEIL": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_SYMBOL": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_LEATHER": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_BADGE2": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_PBUMP": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_METAL": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_BLACK": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_GAUGEPL": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_BELT": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_GAUGE": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_SPEAKER": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_STITCH": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_BADGE3": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_PLASTIC": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_RUBBER": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_PRED": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_SW_LEATHER": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_SW_PLASTIC": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_SW_PBUMP": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_SW_EMBLEM": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_SW_NMINT": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_SW_BADGE1": "C:\\Users\\noust/nfs-work/ac/e46m3/textures",
+  "Tex_ACE46_SW_STITCH": "C:\\Users\\noust/nfs-work/ac/e46m3/textures"
+ }
 }

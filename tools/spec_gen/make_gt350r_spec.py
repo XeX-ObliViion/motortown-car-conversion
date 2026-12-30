@@ -14,6 +14,8 @@ mats = sorted({m for f in glob.glob(GEO + "/*.dae") for m in re.findall(r'<mater
 
 WHEEL = {"S550_WHEEL_02A_19X11", "TIRE_01A_19X11_25_S550"}
 STEER = "S550_STEER_GT350R"
+STEER_SLOTS = ["Tex_BNG_S550_BADGE_STEER_GT350", "Tex_BNG_S550_CARPET", "Tex_BNG_S550_LEATHER", "Tex_BNG_S550_LEATHER_STEER_GT350",
+               "Tex_BNG_S550_LEATHER_STITCHING", "Tex_BNG_S550_PLASTIC", "Tex_BNG_S550_STEERINGWHEEL", "Tex_BNG_S550_SYMBOLS_GT350"]
 MIRROR_HOUSINGS = {"S550_MIRROR_L", "S550_MIRROR_R"}
 # underbody/suspension the game never shows (or that would not move with the game's wheels): left out
 SKIP = {"S550_BRAKEDISC_FL_SPORT", "S550_BRAKEDISC_FR_SPORT", "S550_BRAKEDISC_RL_SPORT", "S550_BRAKEDISC_RR_SPORT",
@@ -75,18 +77,18 @@ spec = {
     "cost": 150000, "wheel_part": True, "base_wheel": "Vista", "wheel_display_name": "Shelby GT350R Stock (BeamNG)",
     "texture_slots": slots, "texture_sources": sources,
     "meshes": {
-        "Body": {"parts": body_parts + [{"part": STEER, "slot": tex_slot("s550_steeringwheel")}], "reduce": 0.4},
+        "Body": {"parts": body_parts + [STEER], "reduce": 0.8},   # wheel groups keep their own materials (one forced slot = speckled rim, user 2026-12-13)
         "SideMirror_L": {"parts": [{"part": "S550_MIRROR_L", "groups": [0], "slot": "Mirror"}], "planar_uv": {}},
         "SideMirror_R": {"parts": [{"part": "S550_MIRROR_R", "groups": [0], "slot": "Mirror"}], "planar_uv": {"flip_u": True}},
-        "Wheel_L": {"parts": [{"part": "S550_WHEEL_02A_19X11"}, {"part": "TIRE_01A_19X11_25_S550"}], "reduce": 0.5},
-        "Wheel_R": {"parts": [{"part": "S550_WHEEL_02A_19X11", "mirror": True}, {"part": "TIRE_01A_19X11_25_S550", "mirror": True}], "reduce": 0.5},
+        "Wheel_L": {"parts": [{"part": "S550_WHEEL_02A_19X11", "scale": [1, 0.98, 1]}, {"part": "TIRE_01A_19X11_25_S550"}]},   # rim face inside the tyre (user 2026-12-13)
+        "Wheel_R": {"parts": [{"part": "S550_WHEEL_02A_19X11", "mirror": True, "scale": [1, 0.98, 1]}, {"part": "TIRE_01A_19X11_25_S550", "mirror": True}]},
     },
     "mesh_names": {"Wheel_L": "BNG_GT350R_L", "Wheel_R": "BNG_GT350R_R", "SteeringWheel": "BNG_GT350R"},
     "final_slot_names": finals, "lamp_slots": lamps, "signal_lamps": signal_lamps,
     "wheels": {"front_x": 137.0, "rear_x": -134.5, "half_track": 80, "z": 32, "rear_z": 33, "radius": 32, "auto_arches": True},
-    "extract": {"SteeringWheel": {"from": "Body", "center": [17.2, -36.7, 85.7], "radius": 20, "x_range": [5, 32],
-                                  "uv_slots": [tex_slot(m) for m in mats if "steer" in m or m == "s550_steeringwheel"],
-                                  "uv_box": [-99, -99, 99, 99], "socket": "SteeringWheel", "align_x": True}},
+    "extract": {"SteeringWheel": {"from": "Body", "center": [17.2, -36.7, 88.0], "radius": 21.5, "x_range": [5, 32],
+                                  "uv_slots": STEER_SLOTS,   # every material of the wheel part (suede rim = carpet, leather, plastic, symbols)
+                                  "uv_box": [-1e6, -1e6, 1e6, 1e6], "socket": "SteeringWheel", "align_x": True, "static_behind": 7}},
     "mirror_sockets": {"SideMirror_L": "SideMirror_L", "SideMirror_R": "SideMirror_R"},
     # needle pivots = the BeamNG needle props' node origins; face tilt 27.4 deg (big dials) / 35.6 deg (small)
     "dashboard": {"sockets": [

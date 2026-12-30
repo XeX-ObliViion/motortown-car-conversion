@@ -249,6 +249,8 @@ static class P
         double x0 = -1e9, x1 = 1e9, y0 = -1e9, y1 = 1e9, px = 0, py = 0, pz = 0, tx = 0, ty = 0, tz = 0, tyaw = 0;
         var skip = new List<System.Text.RegularExpressions.Regex>(); string prefix = "NFSD_";
         var skipMesh = new List<System.Text.RegularExpressions.Regex>();
+        System.Text.RegularExpressions.Regex onlyMesh = null;
+        var texts = new List<string[]>();
         foreach (var line in System.IO.File.ReadAllLines(specPath))
         {
             var f = line.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
@@ -259,9 +261,13 @@ static class P
             if (f[0] == "skip") skip.Add(new System.Text.RegularExpressions.Regex(f[1]));
             if (f[0] == "prefix") prefix = f[1];
             if (f[0] == "skipmesh") skipMesh.Add(new System.Text.RegularExpressions.Regex(f[1]));
+            if (f[0] == "onlymesh") onlyMesh = new System.Text.RegularExpressions.Regex(f[1]);
+            if (f[0] == "text") texts.Add(f);
         }
         if (prefixOverride != null) prefix = prefixOverride;
         var srcLvl = src.Exports.OfType<LevelExport>().First();
+        var drop = new HashSet<int>();
+        foreach (var t in texts) Retext(src, srcLvl, t, drop);
         var imp = new Dictionary<int, int>();
         int lvlIdx = dst.Exports.IndexOf(lvl) + 1;
         int copied = 0;
@@ -272,7 +278,7 @@ static class P
         {
             int si = ai.Index - 1;
             var actor = src.Exports[si] as NormalExport;
-            if (actor == null) continue;
+            if (actor == null || drop.Contains(si)) continue;
             string cls = Cls(src, actor);
             if (skip.Any(r => r.IsMatch(cls))) continue;
             var rootP = actor.Data.OfType<ObjectPropertyData>().FirstOrDefault(p => p.Name.ToString() == "RootComponent");
@@ -286,6 +292,7 @@ static class P
             var meshP = root.Data.OfType<ObjectPropertyData>().FirstOrDefault(p => p.Name.ToString() == "StaticMesh");
             string meshName = meshP != null && meshP.Value.IsImport() ? meshP.Value.ToImport(src).ObjectName.ToString() : "";
             if (meshName != "" && skipMesh.Any(r => r.IsMatch(meshName))) continue;
+            if (onlyMesh != null && !onlyMesh.IsMatch(meshName)) continue;
             var group = new List<int> { si };
             for (bool grew = true; grew;)
             {
@@ -362,8 +369,19 @@ static class P
                 }
                 if (!hasRot && tyaw != 0)
                 {
-                    var rp = new StructPropertyData(new FName(dst, "RelativeRotation")) { StructType = new FName(dst, "Rotator"), SerializeNone = true,
-                        Value = new List<PropertyData> { new RotatorPropertyData(new FName(dst, "RelativeRotation")) { Value = new FRotator(0, tyaw, 0) } } };
+                    // clone an existing RelativeRotation of the target map: versioned (server) maps need its PropertyTypeName
+                    // on every tagged property; a hand-made one crashed the server dealer build (2026-11-13)
+                    rotTemplate ??= dst.Exports.OfType<NormalExport>().SelectMany(e => e.Data ?? new List<PropertyData>())
+                        .OfType<StructPropertyData>().FirstOrDefault(q => q.Name.ToString() == "RelativeRotation" && q.Value?.Count == 1 && q.Value[0] is RotatorPropertyData);
+                    StructPropertyData rp;
+                    if (rotTemplate != null)
+                    {
+                        rp = (StructPropertyData)rotTemplate.Clone();
+                        ((RotatorPropertyData)rp.Value[0]).Value = new FRotator(0, tyaw, 0);
+                    }
+                    else
+                        rp = new StructPropertyData(new FName(dst, "RelativeRotation")) { StructType = new FName(dst, "Rotator"), SerializeNone = true,
+                            Value = new List<PropertyData> { new RotatorPropertyData(new FName(dst, "RelativeRotation")) { Value = new FRotator(0, tyaw, 0) } } };
                     int at = nroot.Data.FindIndex(p => p.Name.ToString() == "RelativeLocation");
                     nroot.Data.Insert(at + 1, rp);
                 }
@@ -374,6 +392,63 @@ static class P
         }
         Console.WriteLine($"transplanted {copied} actors: " + string.Join(", ", classes.OrderByDescending(k => k.Value).Select(k => $"{k.Key} x{k.Value}")));
         Console.WriteLine($"map now has {dst.Exports.Count} exports, {dst.Imports.Count} imports");
+    }
+
+    // "text x0 x1 y0 y1 OLD NEW step": re-letter a 3D sign (SM_Sign_3dText_Letter_* actors whose root lies in the box,
+    // source coordinates). OLD = the letters as they read now (no spaces, & = And_01), NEW = the new letters; same count keeps
+    // the positions, otherwise NEW is laid out centred on the old sign, step cm apart; unused letter actors are dropped.
+    static void Retext(UAsset src, LevelExport srcLvl, string[] f, HashSet<int> drop)
+    {
+        double x0 = double.Parse(f[1]), x1 = double.Parse(f[2]), y0 = double.Parse(f[3]), y1 = double.Parse(f[4]);
+        string oldS = f[5], newS = f[6]; double step = f.Length > 7 ? double.Parse(f[7]) : 75;
+        var L = new List<(int si, ObjectPropertyData mesh, VectorPropertyData loc, string ch)>();
+        foreach (var ai in srcLvl.Actors.Where(a => a != null && a.IsExport()))
+        {
+            var actor = src.Exports[ai.Index - 1] as NormalExport;
+            var rootP = actor?.Data.OfType<ObjectPropertyData>().FirstOrDefault(p => p.Name.ToString() == "RootComponent");
+            if (rootP == null || !rootP.Value.IsExport() || !(rootP.Value.ToExport(src) is NormalExport root)) continue;
+            var m = root.Data.OfType<ObjectPropertyData>().FirstOrDefault(p => p.Name.ToString() == "StaticMesh");
+            var lp = root.Data.OfType<StructPropertyData>().FirstOrDefault(p => p.Name.ToString() == "RelativeLocation");
+            if (m == null || !m.Value.IsImport() || lp == null) continue;
+            string mn = m.Value.ToImport(src).ObjectName.ToString();
+            string ch = mn.StartsWith("SM_Sign_3dText_Letter_") ? mn.Substring(22) : mn.StartsWith("SM_Sign_3dText_And") ? "&" : null;
+            var v = (VectorPropertyData)lp.Value[0];
+            if (ch == null || v.Value.X < x0 || v.Value.X > x1 || v.Value.Y < y0 || v.Value.Y > y1) continue;
+            L.Add((ai.Index - 1, m, v, ch));
+        }
+        if (L.Count < 2) throw new Exception($"text {oldS}: only {L.Count} letters in the box");
+        var (a, b) = (from p in L from q in L orderby Math.Pow(p.loc.Value.X - q.loc.Value.X, 2) + Math.Pow(p.loc.Value.Y - q.loc.Value.Y, 2) descending select (p, q)).First();
+        double ax = b.loc.Value.X - a.loc.Value.X, ay = b.loc.Value.Y - a.loc.Value.Y, al = Math.Sqrt(ax * ax + ay * ay); ax /= al; ay /= al;
+        L = L.OrderBy(p => p.loc.Value.X * ax + p.loc.Value.Y * ay).ToList();
+        if (string.Concat(L.Select(p => p.ch)) != oldS) { L.Reverse(); ax = -ax; ay = -ay; }
+        if (string.Concat(L.Select(p => p.ch)) != oldS) throw new Exception($"text: box reads {string.Concat(L.Select(p => p.ch))}, expected {oldS}");
+        double cx = L.Average(p => p.loc.Value.X), cy = L.Average(p => p.loc.Value.Y);
+        var tmpl = L[0].mesh.Value.ToImport(src);
+        // '_' in NEW = a letter-wide gap (word break)
+        var slots = Enumerable.Range(0, newS.Length).Where(k => newS[k] != '_').ToList();
+        bool keep = newS.Length == L.Count && slots.Count == L.Count;
+        for (int i = 0; i < L.Count; i++)
+        {
+            if (i >= slots.Count) { drop.Add(L[i].si); continue; }
+            char c = newS[slots[i]];
+            string mesh = c == '&' ? "SM_Sign_3dText_And_01" : "SM_Sign_3dText_Letter_" + c;
+            int idx = src.Imports.FindIndex(im => im.ObjectName.ToString() == mesh && im.ClassName.ToString() == "StaticMesh");
+            if (idx < 0)
+            {
+                var pkgT = tmpl.OuterIndex.ToImport(src);
+                string pkgPath = pkgT.ObjectName.ToString(); pkgPath = pkgPath.Substring(0, pkgPath.LastIndexOf('/') + 1) + mesh;
+                var pk = src.AddImport(new Import(new FName(src, pkgT.ClassPackage.Value.Value), new FName(src, pkgT.ClassName.Value.Value), new FPackageIndex(0), new FName(src, pkgPath), false));
+                var ob = src.AddImport(new Import(new FName(src, tmpl.ClassPackage.Value.Value), new FName(src, tmpl.ClassName.Value.Value), pk, new FName(src, mesh), false));
+                idx = -ob.Index - 1;
+            }
+            L[i].mesh.Value = new FPackageIndex(-(idx + 1));
+            if (!keep)
+            {
+                double o = (slots[i] - (newS.Length - 1) / 2.0) * step;
+                L[i].loc.Value = new FVector(cx + o * ax, cy + o * ay, L[i].loc.Value.Z);
+            }
+        }
+        Console.WriteLine($"  text {oldS} -> {newS} ({L.Count} letters)");
     }
 
     static void Label(UAsset a, string actorName, string t0, string t1)
@@ -396,6 +471,33 @@ static class P
             Console.WriteLine($"label of {actorName}: {t0} / {t1}");
         }
     }
+
+    // null entries in property lists can't be serialized (server transplants that skip dynamic-material actors left some,
+    // NullReferenceException in MainSerializer.Write, 2026-11-13): drop them and say where
+    static void DropNullProps(UAsset a)
+    {
+        int n = 0;
+        void Clean(IList<PropertyData> list, string where)
+        {
+            for (int i = list.Count - 1; i >= 0; i--)
+            {
+                var p = list[i];
+                if (p == null) { list.RemoveAt(i); n++; Console.WriteLine($"  dropped null property in {where}"); continue; }
+                if (p is StructPropertyData sp && sp.Value != null) Clean(sp.Value, where + "." + p.Name);
+                if (p is ArrayPropertyData ap && ap.Value != null && ap.Value.Any(x => x == null))
+                {
+                    ap.Value = ap.Value.Where(x => x != null).ToArray(); n++; Console.WriteLine($"  dropped null array items in {where}.{p.Name}");
+                }
+                if (p is ArrayPropertyData ap2 && ap2.Value != null)
+                    foreach (var x in ap2.Value.OfType<StructPropertyData>()) if (x.Value != null) Clean(x.Value, where + "." + p.Name + "[]");
+            }
+        }
+        foreach (var e in a.Exports.OfType<NormalExport>())
+            if (e.Data != null) Clean(e.Data, e.ObjectName.ToString());
+        if (n > 0) Console.WriteLine($"dropped {n} null properties");
+    }
+
+    static StructPropertyData rotTemplate;
 
     static int Main(string[] args)
     {
@@ -439,6 +541,7 @@ static class P
         {
             var cell = new UAsset(args[4], EngineVersion.VER_UE5_5, map);
             Transplant(a, lvl, cell, args[5], args.Length > 6 ? args[6] : null);
+            DropNullProps(a);
             a.Write(args[3]);
             Console.WriteLine("wrote " + args[3]);
         }

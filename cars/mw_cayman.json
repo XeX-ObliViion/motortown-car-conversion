@@ -17,26 +17,26 @@
  "blueprint": {
   "seats": {
    "DriverSeat_GEN_VARIABLE": [
-    -39.0,
-    -34.0,
-    9.0
+    -37.0,
+    -37.4,
+    12.0
    ],
    "PassengerSeat1_GEN_VARIABLE": [
-    -39.0,
-    34.0,
-    9.0
+    -37.0,
+    37.4,
+    12.0
    ]
   },
   "cockpit_camera": [
-   -42.0,
-   -34.0,
-   88.0
+   -40.0,
+   -37.4,
+   86.5
   ],
   "components": {
    "RoomMirror_GEN_VARIABLE": [
-    8.5,
+    9.0,
     0.0,
-    93.3
+    95.0
    ],
    "FrontDomeLightSlot_GEN_VARIABLE": [
     -30,
@@ -86,18 +86,18 @@
   },
   "component_rotations": {
    "RoomMirror_GEN_VARIABLE": [
-    2.0,
-    16.9,
+    3.5,
+    18.6,
     0
    ],
    "LeftSideMirror_GEN_VARIABLE": [
-    -4.7,
-    21.0,
+    -4.3,
+    21.6,
     0
    ],
    "RightSideMirror_GEN_VARIABLE": [
-    -6.8,
-    -10.4,
+    -6.4,
+    -10.0,
     0
    ]
   },
@@ -176,7 +176,28 @@
   "0x32283A11": "Bottom",
   "0x076F035E": "Tex_CAYMAN_TIRE",
   "0x010CB64A": "Bottom",
-  "0x03C906EF": "Bottom"
+  "0x03C906EF": "Bottom",
+  "bump_leather": "Tex_ACCAY_LEATHER",
+  "leather": "Tex_ACCAY_LEATHER",
+  "cloth": "Tex_ACCAY_LEATHER",
+  "mottled": "Tex_ACCAY_LEATHER",
+  "bump_plastic": "Tex_ACCAY_PLASTIC",
+  "bump_plastic2": "Tex_ACCAY_PLASTIC",
+  "plastic": "Tex_ACCAY_PLASTIC",
+  "headliner": "Tex_ACCAY_HEADLINER",
+  "metal": "Tex_ACCAY_METAL",
+  "black": "Tex_ACCAY_BLACK",
+  "carbon_fiber": "Tex_ACCAY_CARBON",
+  "digital_gauge": "Tex_ACCAY_LCD",
+  "bump_stitching": "Tex_ACCAY_STITCH",
+  "gauge_emissive": "Tex_ACCAY_LOD0",
+  "reflector_cp": "Tex_ACCAY_LOD0",
+  "badge_cp": "Tex_ACCAY_LOD0",
+  "metal_cp": "Tex_ACCAY_LOD0",
+  "headliner_tex": "Tex_ACCAY_LOD0",
+  "plastic_cp": "Tex_ACCAY_LOD0",
+  "rubber_cp": "Tex_ACCAY_LOD0",
+  "glass": "Glass"
  },
  "texture_sources": {
   "Tex_CAYMAN_MISC": "0x076B2CD6",
@@ -185,7 +206,21 @@
   "Tex_CAYMAN_INTERIOR": "0xC2C515D6",
   "Tex_CAYMAN_ENGINE": "0x7C947F20",
   "Tex_CAYMAN_TIRE": "0x076F035E",
-  "Tex_CAYMAN_HEADLAMP": "0xCE1FFED0"
+  "Tex_CAYMAN_HEADLAMP": "0xCE1FFED0",
+  "Tex_ACCAY_LEATHER": "baked/ACCAY_LEATHER.png",
+  "Tex_ACCAY_PLASTIC": "baked/ACCAY_PLASTIC.png",
+  "Tex_ACCAY_HEADLINER": "baked/ACCAY_HEADLINER.png",
+  "Tex_ACCAY_METAL": "baked/ACCAY_METAL.png",
+  "Tex_ACCAY_BLACK": "baked/ACCAY_BLACK.png",
+  "Tex_ACCAY_CARBON": "Carbon_AO.dds",
+  "Tex_ACCAY_LCD": "digital_gauge.dds",
+  "Tex_ACCAY_STITCH": "Stitches.dds",
+  "Tex_ACCAY_LOD0": "interior_lod0.dds",
+  "Tex_ACCAY_SW_LOD0": "interior_lod0.dds",
+  "Tex_ACCAY_SW_LEATHER": "baked/ACCAY_LEATHER.png",
+  "Tex_ACCAY_SW_PLASTIC": "baked/ACCAY_PLASTIC.png",
+  "Tex_ACCAY_SW_STITCH": "Stitches.dds",
+  "Tex_ACCAY_SW_METAL": "baked/ACCAY_METAL.png"
  },
  "meshes": {
   "Body": {
@@ -222,6 +257,134 @@
       "axis": 0,
       "min": -0.75
      }
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/cayman987/geo",
+     "prefix": "AC_CAYMAN",
+     "xform": {
+      "t": [
+       -9.5,
+       0.0,
+       -16.6
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "COCKPIT_HR",
+     "skip_groups": [
+      7,
+      27,
+      29,
+      30,
+      41,
+      12,
+      26,
+      28,
+      31,
+      33
+     ],
+     "note": "AC needles + their black centre caps (26/28/31/33: the black spots the game needles clipped, user 2026-11-26) out, light-glow layer and room-mirror glass out"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/cayman987/geo",
+     "prefix": "AC_CAYMAN",
+     "xform": {
+      "t": [
+       -9.5,
+       0.0,
+       -16.6
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      0
+     ],
+     "slot": "Tex_ACCAY_SW_LOD0"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/cayman987/geo",
+     "prefix": "AC_CAYMAN",
+     "xform": {
+      "t": [
+       -9.5,
+       0.0,
+       -16.6
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      1
+     ],
+     "slot": "Tex_ACCAY_SW_LEATHER"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/cayman987/geo",
+     "prefix": "AC_CAYMAN",
+     "xform": {
+      "t": [
+       -9.5,
+       0.0,
+       -16.6
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      2
+     ],
+     "slot": "Tex_ACCAY_SW_PLASTIC"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/cayman987/geo",
+     "prefix": "AC_CAYMAN",
+     "xform": {
+      "t": [
+       -9.5,
+       0.0,
+       -16.6
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      3
+     ],
+     "slot": "Tex_ACCAY_SW_STITCH"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/cayman987/geo",
+     "prefix": "AC_CAYMAN",
+     "xform": {
+      "t": [
+       -9.5,
+       0.0,
+       -16.6
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      4
+     ],
+     "slot": "Tex_ACCAY_SW_METAL"
+    },
+    {
+     "geo": "C:\\Users\\noust/nfs-work/ac/cayman987/geo",
+     "prefix": "AC_CAYMAN",
+     "xform": {
+      "t": [
+       -9.5,
+       0.0,
+       -16.6
+      ]
+     },
+     "src_scale": 100.0,
+     "part": "STEER_HR",
+     "groups": [
+      5
+     ],
+     "slot": "Tex_ACCAY_SW_LOD0"
     }
    ],
    "drop_slots": [],
@@ -233,8 +396,92 @@
      19,
      12,
      98.5
+    ],
+    [
+     4,
+     -14,
+     89,
+     14,
+     14,
+     101
     ]
-   ]
+   ],
+   "inner_skin": [
+    {
+     "boxes": [
+      [
+       -195,
+       -96,
+       15,
+       -88,
+       96,
+       100
+      ]
+     ],
+     "slot": "Bottom",
+     "uv": [
+      0.5,
+      0.5
+     ],
+     "inset": 0.0,
+     "note": "rear luggage area walls were see-through from the seat (check_seethru)"
+    },
+    {
+     "mirror_cup": true,
+     "boxes": [
+      [
+       -0.3,
+       69.7,
+       62.6,
+       18.0,
+       105.4,
+       89.3
+      ]
+     ],
+     "slot": "Tex_ACCAY_BLACK",
+     "uv": [
+      0.055,
+      0.945
+     ],
+     "only_slots": [
+      "Paint",
+      "Bottom",
+      "Trim",
+      "Tex_CAYMAN_MISC"
+     ],
+     "inset": 0.15,
+     "note": "side-mirror housing cups are single-sided: the rim past the glass edge showed sky from the seat (like the Viper, 2026-11-27)"
+    }
+   ],
+   "drop_outside_shell": {
+    "prefix": [
+     "Tex_ACCAY_"
+    ],
+    "z_min": 84,
+    "note": "headliner / pillar-top / stalk faces poking out of the MW roof (check_pokethru); lower = dash ends + vents at the doors get cut"
+   },
+   "uv_split": [
+    {
+     "from": "Tex_ACCAY_LOD0",
+     "to": "Gauges",
+     "box": [
+      0.62,
+      -1.0,
+      1.0,
+      -0.07
+     ],
+     "box3d": [
+      30,
+      -56,
+      56,
+      42,
+      -18,
+      76
+     ],
+     "note": "AC v runs 1..2: uv_split row = 1 - v"
+    }
+   ],
+   "boxes_union": true
   },
   "LeftSideMirror": {
    "parts": [
@@ -262,8 +509,8 @@
    "planar_uv": {},
    "counter_rotate": {
     "rot": [
-     -4.7,
-     21.0,
+     -4.3,
+     21.6,
      0
     ]
    }
@@ -892,8 +1139,8 @@
    "planar_uv": {},
    "counter_rotate": {
     "rot": [
-     -6.8,
-     -10.4,
+     -6.4,
+     -10.0,
      0
     ],
     "mirror_frame": true
@@ -1108,6 +1355,24 @@
     102,
     64
    ]
+  },
+  {
+   "meshes": [
+    "Body"
+   ],
+   "from": "Tex_CAYMAN_INTERIOR",
+   "to": "OldCabin",
+   "box": [
+    -90,
+    -120,
+    -20,
+    250,
+    120,
+    200
+   ],
+   "drop": true,
+   "centroid": true,
+   "old_cabin": true
   }
  ],
  "signal_lamps": [
@@ -1195,269 +1460,139 @@
   "SteeringWheel": {
    "from": "Body",
    "center": [
-    -3.1,
-    -34.0,
-    65.7
+    14.0,
+    -37.4,
+    60.8
    ],
-   "radius": 15.0,
+   "radius": 21,
    "x_range": [
-    -9,
-    3
+    3,
+    26
    ],
    "socket": "SteeringWheel",
    "align_x": true,
-   "discard": true,
-   "note": "MW wheel = an opaque flat disc that hid the dials in first person: only its pivot/tilt are kept",
-   "pivot": [
-    -1.7694,
-    -33.72925,
-    65.74395000000001
+   "uv_slots": [
+    "Tex_ACCAY_SW_LEATHER",
+    "Tex_ACCAY_SW_LOD0",
+    "Tex_ACCAY_SW_METAL",
+    "Tex_ACCAY_SW_PLASTIC",
+    "Tex_ACCAY_SW_STITCH"
    ],
-   "tilt_deg": 14.67
+   "static_behind": 7,
+   "pivot": [
+    13.861699999999999,
+    -37.44415,
+    60.80045
+   ],
+   "tilt_deg": 15.67,
+   "double_sided": true
   }
  },
- "add_shapes": [
-  {
-   "mesh": "SteeringWheel",
-   "type": "torus",
-   "note": "leather rim",
-   "center": [
-    -1,
-    0,
-    0
-   ],
-   "normal": [
-    1,
-    0,
-    0
-   ],
-   "R": 17.0,
-   "r": [
-    1.6,
-    2.0
-   ],
-   "seg": 48,
-   "tseg": 12,
-   "slot": "Bottom"
-  },
-  {
-   "mesh": "SteeringWheel",
-   "type": "spokes",
-   "note": "3 spokes: 3, 9 and 6 o'clock",
-   "center": [
-    0,
-    0,
-    0
-   ],
-   "angles": [
-    -5,
-    185,
-    -90
-   ],
-   "r0": 5.0,
-   "r1": 16.0,
-   "x0": 1.2,
-   "x1": -0.8,
-   "section": [
-    1.0,
-    3.0
-   ],
-   "slot": "Bottom"
-  },
-  {
-   "mesh": "SteeringWheel",
-   "type": "cylinder",
-   "note": "airbag hub",
-   "center": [
-    0.2,
-    0,
-    0
-   ],
-   "axis": [
-    3.4,
-    0,
-    0
-   ],
-   "r": [
-    6.2,
-    5.6
-   ],
-   "seg": 28,
-   "slot": "Bottom"
-  },
-  {
-   "mesh": "SteeringWheel",
-   "type": "ellipsoid",
-   "note": "padded hub face",
-   "center": [
-    -0.2,
-    0,
-    0
-   ],
-   "r": [
-    1.4,
-    6.0,
-    5.4
-   ],
-   "seg": 20,
-   "slot": "Bottom"
-  }
- ],
  "dashboard": {
   "sockets": [
    {
     "name": "Niddle_Speed",
     "loc": [
-     19.37,
-     -43.81,
-     64.85
+     33.31,
+     -46.9,
+     65.19
     ],
     "rot": [
      0,
      -90,
-     -90
+     -72.5
     ]
    },
    {
     "name": "Niddle_RPM",
     "loc": [
-     19.37,
-     -35.44,
-     66.62
+     34.31,
+     -36.9,
+     66.59
     ],
     "rot": [
      0,
      -90,
-     -90
+     -72.5
     ]
    },
    {
     "name": "Niddle_Fuel",
     "loc": [
-     19.37,
-     -26.83,
-     65.01
+     33.78,
+     -24.92,
+     66.41
     ],
     "rot": [
      0,
      -90,
-     -90
+     -72.5
     ]
    },
    {
     "name": "Niddle_Temp",
     "loc": [
-     19.37,
-     -26.83,
-     65.01
+     33.78,
+     -24.92,
+     66.41
     ],
     "rot": [
      0,
      -90,
-     -90
+     -72.5
     ]
    }
   ],
   "parent_socket": "SteeringWheel"
  },
  "gauge_faces": {
-  "Tex_CAYMAN_INTERIOR": [
+  "Tex_ACCAY_LOD0": [
    {
     "center": [
-     0.155,
-     0.296
+     0.8436,
+     0.4946
     ],
     "face": [
-     0.155,
-     0.296,
-     0.024
+     0.8436,
+     0.4946,
+     0.14
     ],
-    "radius": 0.022,
+    "radius": 0.112,
     "min": 0,
     "max": 180,
     "text_step": 20,
     "line_step": 10,
     "start": 140,
     "end": 400,
-    "font": 0.17,
+    "font": 0.15,
     "captions": [
      [
       "MPH",
-      0.32,
+      0.36,
       90
      ]
     ],
-    "caption_font": 0.12
-   },
-   {
-    "center": [
-     0.203,
-     0.285
+    "caption_font": 0.09,
+    "face_color": [
+     188,
+     189,
+     187
     ],
-    "face": [
-     0.203,
-     0.285,
-     0.029
+    "ink": [
+     22,
+     22,
+     24
     ],
-    "radius": 0.027,
-    "min": 0,
-    "max": 8,
-    "text_step": 1,
-    "line_step": 0.5,
-    "start": 140,
-    "end": 400,
-    "red_from": 7.2,
-    "font": 0.2,
-    "captions": [
-     [
-      "x1000 RPM",
-      0.32,
-      90
-     ]
+    "minor_ink": [
+     40,
+     40,
+     42
     ],
-    "caption_font": 0.1
-   },
-   {
-    "center": [
-     0.252,
-     0.295
-    ],
-    "face": [
-     0.252,
-     0.295,
-     0.024
-    ],
-    "radius": 0.021,
-    "min": 0,
-    "max": 1,
-    "text_step": 1,
-    "line_step": 0.25,
-    "start": 210,
-    "end": 330,
-    "font": 0.4,
-    "labels": {
-     "0": "E",
-     "1": "F"
-    }
-   },
-   {
-    "center": [
-     0.252,
-     0.295
-    ],
-    "radius": 0.021,
-    "min": 40,
-    "max": 120,
-    "text_step": 80,
-    "line_step": 20,
-    "start": 30,
-    "end": 150,
-    "font": 0.4,
-    "labels": {
-     "40": "C",
-     "120": "H"
-    },
-    "red_from": 110
+    "glow_color": [
+     235,
+     235,
+     230
+    ]
    }
   ]
  },
@@ -1466,7 +1601,18 @@
    "max": 8
   },
   "Speed": {
-   "max": 180
+   "max": 180,
+   "value_scale": 1.609344
+  },
+  "Temp": {
+   "min": 40,
+   "max": 120,
+   "start": 243,
+   "end": 301.5
+  },
+  "Fuel": {
+   "start": 27.5,
+   "end": -19
   }
  },
  "skins": {
@@ -1560,12 +1706,12 @@
    {
     "name": "SteeringWheel",
     "loc": [
-     -1.77,
-     -33.73,
-     65.74
+     13.86,
+     -37.44,
+     60.8
     ],
     "rot": [
-     -14.67,
+     -15.67,
      0,
      0
     ]
@@ -1640,53 +1786,53 @@
    {
     "name": "Niddle_Speed",
     "loc": [
-     20.676,
-     -10.08,
-     4.493
+     17.541,
+     -9.46,
+     9.48
     ],
     "rot": [
      0.0,
      -90.0,
-     -104.67
+     -88.17
     ]
    },
    {
     "name": "Niddle_RPM",
     "loc": [
-     20.228,
-     -1.71,
-     6.205
+     18.126,
+     0.54,
+     11.098
     ],
     "rot": [
      0.0,
      -90.0,
-     -104.67
+     -88.17
     ]
    },
    {
     "name": "Niddle_Fuel",
     "loc": [
-     20.636,
-     6.9,
-     4.648
+     17.664,
+     12.52,
+     10.782
     ],
     "rot": [
      0.0,
      -90.0,
-     -104.67
+     -88.17
     ]
    },
    {
     "name": "Niddle_Temp",
     "loc": [
-     20.636,
-     6.9,
-     4.648
+     17.664,
+     12.52,
+     10.782
     ],
     "rot": [
      0.0,
      -90.0,
-     -104.67
+     -88.17
     ]
    }
   ]
@@ -1967,5 +2113,35 @@
  },
  "mirror_meshes": {
   "RightSideMirror_GEN_VARIABLE": "RightSideMirror"
+ },
+ "texture_dirs": {
+  "Tex_ACCAY_BLACK": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_LOD0": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_CARBON": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_LCD": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_LEATHER": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_PLASTIC": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_STITCH": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_HEADLINER": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_METAL": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_SW_LOD0": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_SW_LEATHER": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_SW_PLASTIC": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_SW_STITCH": "C:\\Users\\noust/nfs-work/ac/cayman987/textures",
+  "Tex_ACCAY_SW_METAL": "C:\\Users\\noust/nfs-work/ac/cayman987/textures"
+ },
+ "masked_texture_slots": [
+  "Tex_ACCAY_STITCH",
+  "Tex_ACCAY_SW_LOD0",
+  "Tex_ACCAY_SW_STITCH"
+ ],
+ "texture_upscale": {},
+ "emissive_slots": {
+  "Gauges": {
+   "texture_slot": "Tex_ACCAY_LOD0",
+   "glow": 2.5,
+   "mask_from_gauges": true,
+   "glow_base": "C:\\Users\\noust/nfs-work/ac/cayman987/textures/interior_light.dds"
+  }
  }
 }

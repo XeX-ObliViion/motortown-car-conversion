@@ -5565,18 +5565,18 @@
    ],
    "PassengerSeat1_GEN_VARIABLE": [
     -25,
-    37,
+    40,
     20
    ],
    "PassengerSeat2_GEN_VARIABLE": [
-    -75,
-    30,
-    30
+    -25,
+    40,
+    20
    ],
    "PassengerSeat3_GEN_VARIABLE": [
-    -75,
-    -30,
-    30
+    -25,
+    40,
+    20
    ]
   },
   "cockpit_camera": [

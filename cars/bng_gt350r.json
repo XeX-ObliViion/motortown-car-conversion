@@ -235,12 +235,98 @@
     "S550_WINDSHIELD",
     "S550_WIPERS",
     "S550_WIPERSTALK",
-    {
-     "part": "S550_STEER_GT350R",
-     "slot": "Tex_BNG_S550_STEERINGWHEEL"
-    }
+    "S550_STEER_GT350R"
    ],
-   "reduce": 0.4
+   "reduce": 0.8,
+   "extra_tris": [],
+   "drop_slots": [],
+   "recolor_boxes": [
+    {
+     "from": "Tex_BNG_ABS",
+     "to": "Tex_BNG_S550_INTERIOR",
+     "uv": [
+      0.27,
+      0.24
+     ],
+     "box": [
+      40,
+      38,
+      80,
+      48,
+      58,
+      96
+     ],
+     "note": "tach warning-light plates -> plain dial colour (user 43.png 2026-12-13)"
+    },
+    {
+     "from": "Tex_BNG_CHECKENGINE",
+     "to": "Tex_BNG_S550_INTERIOR",
+     "uv": [
+      0.27,
+      0.24
+     ],
+     "box": [
+      40,
+      38,
+      80,
+      48,
+      58,
+      96
+     ],
+     "note": "tach warning-light plates -> plain dial colour (user 43.png 2026-12-13)"
+    },
+    {
+     "from": "Tex_BNG_HIGHBEAM",
+     "to": "Tex_BNG_S550_INTERIOR",
+     "uv": [
+      0.27,
+      0.24
+     ],
+     "box": [
+      40,
+      38,
+      80,
+      48,
+      58,
+      96
+     ],
+     "note": "tach warning-light plates -> plain dial colour (user 43.png 2026-12-13)"
+    },
+    {
+     "from": "Tex_BNG_LOWPRESSURE",
+     "to": "Tex_BNG_S550_INTERIOR",
+     "uv": [
+      0.27,
+      0.24
+     ],
+     "box": [
+      40,
+      38,
+      80,
+      48,
+      58,
+      96
+     ],
+     "note": "tach warning-light plates -> plain dial colour (user 43.png 2026-12-13)"
+    },
+    {
+     "from": "Tex_BNG_PARKINGBRAKE",
+     "to": "Tex_BNG_S550_INTERIOR",
+     "uv": [
+      0.27,
+      0.24
+     ],
+     "box": [
+      40,
+      38,
+      80,
+      48,
+      58,
+      96
+     ],
+     "note": "tach warning-light plates -> plain dial colour (user 43.png 2026-12-13)"
+    }
+   ]
   },
   "SideMirror_L": {
    "parts": [
@@ -271,26 +357,34 @@
   "Wheel_L": {
    "parts": [
     {
-     "part": "S550_WHEEL_02A_19X11"
+     "part": "S550_WHEEL_02A_19X11",
+     "scale": [
+      1,
+      0.98,
+      1
+     ]
     },
     {
      "part": "TIRE_01A_19X11_25_S550"
     }
-   ],
-   "reduce": 0.5
+   ]
   },
   "Wheel_R": {
    "parts": [
     {
      "part": "S550_WHEEL_02A_19X11",
-     "mirror": true
+     "mirror": true,
+     "scale": [
+      1,
+      0.98,
+      1
+     ]
     },
     {
      "part": "TIRE_01A_19X11_25_S550",
      "mirror": true
     }
-   ],
-   "reduce": 0.5
+   ]
   },
   "Aero_FrontBumper_GT350R": {
    "parts": [
@@ -987,32 +1081,38 @@
    "center": [
     17.2,
     -36.7,
-    85.7
+    88.0
    ],
-   "radius": 20,
+   "radius": 21.5,
    "x_range": [
     5,
     32
    ],
    "uv_slots": [
     "Tex_BNG_S550_BADGE_STEER_GT350",
+    "Tex_BNG_S550_CARPET",
+    "Tex_BNG_S550_LEATHER",
     "Tex_BNG_S550_LEATHER_STEER_GT350",
-    "Tex_BNG_S550_STEERINGWHEEL"
+    "Tex_BNG_S550_LEATHER_STITCHING",
+    "Tex_BNG_S550_PLASTIC",
+    "Tex_BNG_S550_STEERINGWHEEL",
+    "Tex_BNG_S550_SYMBOLS_GT350"
    ],
    "uv_box": [
-    -99,
-    -99,
-    99,
-    99
+    -1000000.0,
+    -1000000.0,
+    1000000.0,
+    1000000.0
    ],
    "socket": "SteeringWheel",
    "align_x": true,
    "pivot": [
-    17.116565,
+    17.205815,
     -36.69215,
-    88.00479999999999
+    88.2663
    ],
-   "tilt_deg": 16.54
+   "tilt_deg": 17.29,
+   "static_behind": 7
   }
  },
  "mirror_sockets": {
@@ -1514,12 +1614,12 @@
    {
     "name": "SteeringWheel",
     "loc": [
-     17.12,
+     17.21,
      -36.69,
-     88.0
+     88.27
     ],
     "rot": [
-     -16.54,
+     -17.29,
      0,
      0
     ]
@@ -1960,5 +2060,11 @@
   "Tex_BNG_S550_COLORPALETTE_2_EMISSIVE": "C:/Users/noust/nfs-work/bng/s550drag/textures",
   "Tex_BNG_S550_DECALS_MACH1": "C:/Users/noust/nfs-work/bng/s550drag/textures",
   "Tex_BNG_GT350_BADGE": "C:/Users/noust/nfs-work/bng/s550drag/textures"
- }
+ },
+ "masked_texture_slots": [
+  "Tex_BNG_S550_SYMBOLS_GT350",
+  "Tex_BNG_S550_BADGE_STEER_GT350"
+ ],
+ "notes_tach": "user 43.png 2026-12-13: warning-light plates in the tach showed as grey squares (the game never lights them) -> recoloured to the dial background",
+ "notes_wheels": "user 2026-12-13: rim lip poked through the tyre edges -> rim width x0.98 (face 0.4 cm inside the sidewall), no wheel reduce (3k tris; halving faceted the tyre edge)"
 }

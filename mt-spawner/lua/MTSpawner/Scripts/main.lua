@@ -4,7 +4,7 @@
 -- Spawning uses the game's own MotorTownPlayerController:ServerSpawnVehicle, so spawned vehicles are real,
 -- replicated to everyone and saved like any other. Only the host or a server admin may spawn.
 
-local VERSION = "0.9.8"
+local VERSION = "0.9.9"
 local DIR = (os.getenv("LOCALAPPDATA") or ".") .. "\\MTSpawner\\"
 local CMD_FILE, STATE_FILE, LIST_FILE = DIR .. "cmd.txt", DIR .. "state.txt", DIR .. "vehicles.txt"
 
@@ -151,6 +151,28 @@ local ATTEMPTS = {
     { z = 180, extra = 0, rebase = false },
     { z = 300, extra = 5, rebase = true },
 }
+-- Game 0.7.21 rejects a spawn unless two lists are full length: LevelRequirementsToDrive (7) and ToggleFunctions (9).
+-- UE4SS drops arrays inside nested tables, so fill them in the call itself; the game's own spawns are never empty.
+local spawn_hooked = false
+local function hook_spawn()
+    if spawn_hooked then return end
+    RegisterHook("/Script/MotorTown.MotorTownPlayerController:ServerSpawnVehicle", function(_, sp)
+        local ok, err = pcall(function()
+            local s = sp:get()
+            local levels, toggles = s.OwnerSetting.LevelRequirementsToDrive, s.VehicleColdState.ToggleFunctions
+            if #levels == 0 then for i = 1, 7 do levels[i] = 0 end end
+            if #toggles == 0 then for i = 1, 9 do toggles[i] = false end end
+        end)
+        if not ok then log("spawn lists: %s", tostring(err)) end
+    end)
+    spawn_hooked = true
+end
+
+local function vehicle_set()
+    local set = {}
+    for _, v in ipairs(FindAllOf("MTVehicle") or {}) do pcall(function() set[v:GetAddress()] = true end) end
+    return set
+end
 local function spawn(key, dist, use_cheat, attempt)
     attempt = attempt or 1
     local A = ATTEMPTS[attempt]
@@ -170,6 +192,7 @@ local function spawn(key, dist, use_cheat, attempt)
         log("%s", message)
         return
     end
+    local before = vehicle_set()
     if admin and not host then
         -- dedicated server (0.7.20): a client's ServerSpawnVehicle is dropped, so the server mod spawns it
         local abs = A.rebase and to_absolute(pc, at) or at
@@ -178,7 +201,7 @@ local function spawn(key, dist, use_cheat, attempt)
         end)
         message = ok and string.format("asked the server to spawn %s %.0f m ahead (try %d)...", key, d, attempt)
             or ("spawn failed: " .. tostring(err))
-        if ok then pending = { key = key, at = at, deadline = os.clock() + 4, dist = dist, attempt = attempt } end
+        if ok then pending = { key = key, at = at, before = before, deadline = os.clock() + 4, dist = dist, attempt = attempt } end
         log("%s", message)
         return
     end
@@ -191,10 +214,10 @@ local function spawn(key, dist, use_cheat, attempt)
         bForceSimulate = true,
     }
     params_of("/Script/MotorTown.MotorTownPlayerController:ServerSpawnVehicle")   -- logs the 0.7.20 parameter struct once
-    local ok, err = pcall(function() pc:ServerSpawnVehicle(params) end)
+    local ok, err = pcall(function() hook_spawn(); pc:ServerSpawnVehicle(params) end)
     if ok then
         message = string.format("spawning %s %.0f m ahead (try %d)...", key, d, attempt)
-        pending = { key = key, at = at, deadline = os.clock() + 3, dist = dist, attempt = attempt }
+        pending = { key = key, at = at, before = before, deadline = os.clock() + 3, dist = dist, attempt = attempt }
     else
         message = "spawn failed: " .. tostring(err)
     end
@@ -232,7 +255,7 @@ local function despawn_nearest()
 end
 
 -- Adjustable turbo: the garage sells PS_Turbo_Adjustable; the Tuning tab then swaps the Turbocharger part to one of
--- the hidden PS_Boost_<psi*10>psi rows (1.0 - 51.5 psi, 0.5 steps). Net_Parts is read field by field (ForEach + get),
+-- the hidden PS_Boost_<psi*10>psi rows (1.0 - 106 psi, 0.5 steps). Net_Parts is read field by field (ForEach + get),
 -- which was safe in the server test; the swap goes through the game's own ServerUpdateVehiclePart, so the server
 -- checks ownership as for any garage change.
 local TURBO_SLOT = 7   -- EMTVehiclePartSlot::Turbocharger
@@ -273,7 +296,7 @@ local function set_boost(psi)
     local t = read_turbo(pc)
     if t.psi == 0 then message = "fit the ProStreet Adjustable Turbo in the garage first"; return end
     psi = math.floor((tonumber(psi) or 10) * 2 + 0.5) / 2
-    psi = math.max(1, math.min(51.5, psi))
+    psi = math.max(1, math.min(106, psi))
     local key = string.format("PS_Boost_%03dpsi", math.floor(psi * 10 + 0.5))
     local ok, err = pcall(function()
         pc:ServerUpdateVehiclePart(v, TURBO_SLOT, { ID = t.id or 0, Key = FName(key), Slot = TURBO_SLOT, Damage = 0 })
@@ -577,6 +600,121 @@ local function refuel()
     log("%s", message)
 end
 
+
+-- The in-game single-player menu may start a local listen world, so NM_Standalone alone is too narrow.
+-- Allow only the locally authoritative controller in a world with no other player controllers.
+local function solo_wash_context(pc)
+    if not (pc:IsLocalController() and pc:HasAuthority()) then
+        return false, "Wash Car is only available in your local game"
+    end
+    local world = pc:GetWorld()
+    if not valid(world) then return false, "could not verify the local game" end
+    local statics = StaticFindObject("/Script/Engine.Default__GameplayStatics")
+    if valid(statics) then
+        local ok, n = pcall(function() return statics:GetNumPlayerControllers(pc) end)
+        if ok and type(n) == "number" and n > 1 then
+            return false, "Wash Car is only available when you are playing alone"
+        end
+    end
+    local controllers = FindAllOf("MotorTownPlayerController")
+    if not controllers then return false, "could not verify the player list" end
+    local here, mine, found = world:GetAddress(), pc:GetAddress(), false
+    for _, c in ipairs(controllers) do
+        if valid(c) then
+            local cw = c:GetWorld()
+            if valid(cw) and cw:GetAddress() == here then
+                if c:GetAddress() ~= mine then
+                    return false, "Wash Car is only available when you are playing alone"
+                end
+                found = true
+            end
+        end
+    end
+    if not found then return false, "could not verify your local controller" end
+    return true, "verified solo local host"
+end
+
+local active_wash_volume
+local function wash_car()
+    local pc = local_controller()
+    if not valid(pc) then message = "not in a game"; return end
+    local ok_host, authority = pcall(function() return pc:HasAuthority() end)
+    if not ok_host then message = "could not verify wash permissions"; return end
+    if not authority then
+        local ok_admin, admin = pcall(function() return valid(pc.PlayerState) and pc.PlayerState.bIsAdmin == true end)
+        if not (ok_admin and admin) then message = "only server admins can use Wash Car"; return end
+        if not valid(driven_vehicle(pc)) then message = "get in the driver's seat first"; return end
+        local sent = pcall(function() pc:ServerCommand("mta wash_car") end)
+        message = sent and "server wash requested; watch for its response" or "could not send wash request"
+        return
+    end
+    local ok_context, solo, detail = pcall(solo_wash_context, pc)
+    if not ok_context then
+        message = "could not verify the local session"
+        log("wash session check failed: %s", tostring(solo))
+        return
+    end
+    if not solo then
+        message = detail
+        log("wash not started: %s", detail)
+        return
+    end
+    log("wash session: %s", detail)
+    local v = driven_vehicle(pc)
+    if not valid(v) then message = "get in the driver's seat first"; return end
+    if valid(active_wash_volume) then message = "a wash is already running"; return end
+    local ok_target, can_wash = pcall(function()
+        if not v:HasAuthority() then return false end
+        local owner = v.Net_OwnerPlayerState
+        local ps = pc.PlayerState
+        return not valid(owner) or (valid(ps) and owner:GetAddress() == ps:GetAddress())
+    end)
+    if not (ok_target and can_wash) then message = "you can only wash your current car"; return end
+    local at
+    local ok_space, why = pcall(function()
+        local speed = v:GetVelocity()
+        if speed.X^2 + speed.Y^2 + speed.Z^2 > 50^2 then return "park before washing" end
+        at = v:K2_GetActorLocation()
+        local vehicles = FindAllOf("MTVehicle")
+        if not vehicles then return "could not check for nearby vehicles" end
+        local own = v:GetAddress()
+        for _, other in ipairs(vehicles) do
+            if valid(other) and other:GetAddress() ~= own then
+                local p = other:K2_GetActorLocation()
+                -- Standalone only, with a wide buffer around the wash box.
+                if (p.X-at.X)^2 + (p.Y-at.Y)^2 + (p.Z-at.Z)^2 < 1400^2 then
+                    return "move away from nearby vehicles before washing"
+                end
+            end
+        end
+    end)
+    if not ok_space then message = "could not check wash space"; return end
+    if why then message = why; return end
+    if not at then message = "could not locate your vehicle"; return end
+
+    local volume
+    local ok, err = pcall(function()
+        local cls = StaticFindObject("/Script/MotorTown.MTVehicleDirtWashVolume")
+        local world = pc:GetWorld()
+        if not (valid(world) and valid(cls)) then error("native wash volume unavailable") end
+        volume = world:SpawnActor(cls, {X=at.X,Y=at.Y,Z=at.Z}, {Pitch=0,Yaw=0,Roll=0})
+        if not valid(volume) then error("native wash volume did not spawn") end
+        volume:SetLifeSpan(3.0)
+        local box = volume.WashArea
+        if not valid(box) then error("native wash box missing") end
+        box.WashRatePerSecond = 1.0
+        box.bWheelWashOnly = false
+        box:SetBoxExtent({X=350.0,Y=350.0,Z=200.0}, true)
+    end)
+    if not ok then
+        if valid(volume) then pcall(function() volume:K2_DestroyActor() end) end
+        message = "wash failed: " .. tostring(err)
+    else
+        active_wash_volume = volume
+        message = "washing your car; stay parked for 3 seconds"
+    end
+    log("%s", message)
+end
 
 local function flip()
     local pc = require_admin(); if not pc then return end
@@ -1248,6 +1386,7 @@ local function run(line)
     elseif cmd == "bring_car" then bring_car(parts[3])
     elseif cmd == "repair" then repair()
     elseif cmd == "refuel" then refuel()
+    elseif cmd == "wash_car" then wash_car()
     elseif cmd == "flip" then flip()
     elseif cmd == "despawn_player" then despawn_player(parts[3])
     elseif cmd == "world" then world_cmd(parts[3], parts[4])
@@ -1336,7 +1475,7 @@ local function tick()
                 local found = false
                 for _, v in ipairs(FindAllOf("MTVehicle") or {}) do
                     local okp, p = pcall(function() return v:K2_GetActorLocation() end)
-                    if okp and (p.X - pending.at.X) ^ 2 + (p.Y - pending.at.Y) ^ 2 < 600 * 600 then found = true break end
+                    if okp and not pending.before[v:GetAddress()] and (p.X - pending.at.X) ^ 2 + (p.Y - pending.at.Y) ^ 2 < 600 * 600 then found = true break end
                 end
                 if found then
                     message = "spawned " .. pending.key .. " (try " .. pending.attempt .. ")"; log("%s", message); pending = nil

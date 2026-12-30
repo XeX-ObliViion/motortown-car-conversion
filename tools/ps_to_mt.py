@@ -662,6 +662,22 @@ def build(spec):
                 for k in dst: dst[k] += src[k]
         for k in mdef.get("drop_slots", []):   # e.g. the tyre on a wheel: Motor Town draws its own tyre around the rim
             slots.pop(k, None)
+        if mesh_name.startswith("Wheel_"):
+            # MW stock tyres carry a flat 2-triangle square behind the rim (an alpha shadow card in MW); without the alpha
+            # it shows as a big black square whose corners poke out of the tyre (user 2026-12-13). Drop big flat-in-y tris.
+            for sl in slots.values():
+                P = sl["positions"]; keep = []
+                for t in range(0, len(P), 3):
+                    a, b, c = P[t], P[t + 1], P[t + 2]
+                    ys = (a[1], b[1], c[1])
+                    u = [b[k] - a[k] for k in range(3)]; v = [c[k] - a[k] for k in range(3)]
+                    area = 0.5 * sum((u[(k + 1) % 3] * v[(k + 2) % 3] - u[(k + 2) % 3] * v[(k + 1) % 3]) ** 2 for k in range(3)) ** 0.5
+                    if not (area > 800 and max(ys) - min(ys) < 0.5):   # before the 1/wheel_mesh_scale enlargement (squares ~1100-3200 here)
+                        keep.append(t)
+                if len(keep) * 3 < len(P):
+                    print("%s: dropped %d flat wheel-backing tris" % (mesh_name, len(P) // 3 - len(keep)))
+                    for k in sl:
+                        sl[k] = [x for t in keep for x in sl[k][t:t + 3]]
         cb = mdef.get("clip_boxes")
         if cb:
             # clip_boxes [[x0,y0,z0,x1,y1,z1], ...] + clip_mode keep|drop: cut triangles exactly at the box faces. One-piece
@@ -690,7 +706,8 @@ def build(spec):
                 return ins, outs
             def tris_of(poly):
                 return [(poly[0], poly[k], poly[k + 1]) for k in range(1, len(poly) - 1)] if len(poly) >= 3 else []
-            for b in slots.values():
+            # clip_skip_prefix: slots the cut leaves alone (a swapped AC cabin's door cards stay in the Body: R34)
+            for b in [v for k_, v in slots.items() if not (mdef.get("clip_skip_prefix") and k_.startswith(tuple(mdef["clip_skip_prefix"])))]:
                 pieces = [tuple((b["positions"][i + j], b["normals"][i + j], b["uvs"][i + j]) for j in range(3))
                           for i in range(0, len(b["positions"]), 3)]
                 inside_all = []
@@ -720,6 +737,25 @@ def build(spec):
                         for k in b:
                             keep[k] += b[k][i:i + 3]
                 b.update(keep)
+        _dcbs = mdef.get("drop_centroid_boxes") or []
+        for dcb in (_dcbs if isinstance(_dcbs, list) else [_dcbs]):
+            # {boxes, prefix?}: drop faces whose CENTRE is in a box (big swapped-cabin faces of a stalk/mirror housing
+            # straddle a vertex-test box and stayed: AC Z33 / C6 room-mirror remnants clipping the game's mirror)
+            n0 = n1 = 0
+            for sname, b in slots.items():
+                if dcb.get("prefix") and not sname.startswith(tuple(dcb["prefix"])):
+                    continue
+                keep = {k: [] for k in b}
+                for i in range(0, len(b["positions"]), 3):
+                    c_ = [sum(b["positions"][i + j][a] for j in range(3)) / 3 for a in range(3)]
+                    n0 += 1
+                    if not any(all(bb[a] <= c_[a] <= bb[a + 3] for a in range(3)) for bb in dcb["boxes"]):
+                        for k in b:
+                            keep[k] += b[k][i:i + 3]
+                    else:
+                        n1 += 1
+                b.update(keep)
+            print("drop_centroid_boxes %s: %d faces dropped" % (mesh_name, n1))
         for db in mdef.get("drop_uv_boxes", []):
             # remove triangles of a slot whose UVs all fall in a box, e.g. a source model's own 3D gauge needles that
             # sample a colour swatch of the dial atlas (993 RWB: the "ghost" needles behind our live ones)
@@ -831,8 +867,8 @@ def build(spec):
                         b["positions"].append(list(b["positions"][i + j]))
                         b["normals"].append([-v for v in b["normals"][i + j]])
                         b["uvs"].append(list(b["uvs"][i + j]))
-        isk = mdef.get("inner_skin")
-        if isk:
+        _isk = mdef.get("inner_skin")   # one dict or a list (C6: black pillar backs + inset roof copy)
+        for isk in (_isk if isinstance(_isk, list) else [_isk] if _isk else []):
             # inner_skin {boxes [[x0,|y|0,z0,x1,|y|1,z1]], slot}: reversed copies of the outer panels in the boxes (both
             # sides), so from inside the cabin the door tops, the gap ahead of the door card and the mirror backs show a
             # dark inner surface instead of a hole (single-sided MW skin, culled from behind; Corvette 2026-11-06)
@@ -840,8 +876,8 @@ def build(spec):
             n_add = 0
             n0 = {sl: len(b["positions"]) for sl, b in slots.items()}   # the dst slot's own faces count too, not its new copies
             for sl, b in list(slots.items()):
-                if sl == "Glass":
-                    continue
+                if sl == "Glass" or (isk.get("only_slots") and sl not in isk["only_slots"]):
+                    continue   # only_slots: the outer shell only (a swapped AC cabin's seats were copied too, 350Z)
                 for i in range(0, n0[sl], 3):
                     c = [sum(b["positions"][i + j][k] for j in range(3)) / 3 for k in range(3)]
                     if not any(bx[0] <= c[0] <= bx[3] and bx[1] <= abs(c[1]) <= bx[4] and bx[2] <= c[2] <= bx[5] for bx in isk["boxes"]):
@@ -852,6 +888,15 @@ def build(spec):
                         dst["positions"].append([b["positions"][i + j][k] - nf_[k] / ln_ * isk.get("inset", 0.5) for k in range(3)])
                         dst["normals"].append([-v for v in b["normals"][i + j]]); dst["uvs"].append(list(isk.get("uv", [0.5, 0.5])))
                     n_add += 1
+            if isk.get("smooth") and n_add:
+                # smooth: average the copies' normals per shared corner (MW hardtop lining looked faceted, Elise 2026-12-12)
+                s0 = len(dst["positions"]) - n_add * 3; acc_ = {}
+                for i in range(s0, len(dst["positions"])):
+                    kk = tuple(round(v, 1) for v in dst["positions"][i]); a_ = acc_.setdefault(kk, [0.0, 0.0, 0.0])
+                    for k in range(3): a_[k] += dst["normals"][i][k]
+                for i in range(s0, len(dst["positions"])):
+                    a_ = acc_[tuple(round(v, 1) for v in dst["positions"][i])]; ln_ = sum(x * x for x in a_) ** 0.5 or 1
+                    dst["normals"][i] = [x / ln_ for x in a_]
             print("inner skin on %s: %d tris" % (mesh_name, n_add))
         for ub_ in mdef.get("uv_fill_boxes", []):
             # {slot, box [x0,|y|0,z0,x1,|y|1,z1], uv, min_lum}: faces of that slot in the box whose texel is brighter
@@ -885,11 +930,12 @@ def build(spec):
             b = slots.get(rb["from"])
             if not b:
                 continue
-            dst = slots.setdefault(rb["to"], {"positions": [], "normals": [], "uvs": []}); keep = {k: [] for k in b}; bx = rb["box"]; n_r = 0
+            dst = slots.setdefault(rb["to"], {"positions": [], "normals": [], "uvs": []}); keep = {k: [] for k in b}; bx = rb.get("box"); n_r = 0   # "boxes": a list instead of one box
+            # from == to drops the matched faces (dst is the slot being replaced by keep; MW Supra B-pillar relies on it)
             for i in range(0, len(b["positions"]), 3):
                 c = [sum(b["positions"][i + j][k] for j in range(3)) / 3 for k in range(3)]
                 ou = rb.get("only_uv")   # only faces sitting on this one texel (the inner_skin's black copies)
-                if bx[0] <= c[0] <= bx[3] and bx[1] <= abs(c[1]) <= bx[4] and bx[2] <= c[2] <= bx[5] and (
+                if any(bx[0] <= c[0] <= bx[3] and bx[1] <= abs(c[1]) <= bx[4] and bx[2] <= c[2] <= bx[5] for bx in rb.get("boxes") or [bx]) and (
                         not ou or all(abs(b["uvs"][i + j][0] - ou[0]) < 1e-3 and abs(b["uvs"][i + j][1] - ou[1]) < 1e-3 for j in range(3))) and (
                         not rb.get("outward_only") or _face_out(b["positions"][i:i + 3], c)) and (
                         not rb.get("side") or c[1] * rb["side"] > 0) and (   # side -1 = car's left only
@@ -1024,6 +1070,14 @@ def build(spec):
                 for b in slots.values():
                     b["positions"] = [[p[0] - c[0], p[1] - c[1], p[2] - c[2]] for p in b["positions"]]
                 spec.setdefault("recentered", {})[mesh_name] = [round(v, 2) for v in c]
+                gs = mdef.get("glass_scale")   # glass smaller than its housing opening: dark cup showed at a corner (997, 2026-12-12)
+                if gs:
+                    for b in slots.values():
+                        b["positions"] = [[v * gs for v in p] for p in b["positions"]]
+                gsh = mdef.get("glass_shift")   # [dx,dy,dz] local cm after glass_scale: centre it in the housing opening
+                if gsh:
+                    for b in slots.values():
+                        b["positions"] = [[p[k] + gsh[k] for k in range(3)] for p in b["positions"]]
         sn = mdef.get("smooth_normals")
         if sn:
             # flat-shaded source meshes (Diablo rim lip: every triangle edge showed as a grid line): per vertex, average
@@ -1064,7 +1118,7 @@ def build(spec):
                 c_ = P_.mean(0); nrm_ = np.array(b_["normals"], float).mean(0); nrm_ /= np.linalg.norm(nrm_) or 1
                 Q = P_ - c_; Q -= np.outer(Q @ nrm_, nrm_)
                 ax1 = np.linalg.svd(Q, full_matrices=False)[2][0]; ax2 = np.cross(nrm_, ax1)
-                a, bq = np.abs(Q @ ax1).max(), np.abs(Q @ ax2).max()
+                a, bq = np.abs(Q @ ax1).max() * so.get("grow", 1.0), np.abs(Q @ ax2).max() * so.get("grow", 1.0)   # grow: fill the housing opening (C6, 2026-11-27)
                 pw = so.get("power", 2.6); seg = so.get("segments", 32); ring = []
                 for k in range(seg):
                     t = 2 * np.pi * k / seg; ct, st = np.cos(t), np.sin(t)
@@ -1108,6 +1162,18 @@ def build(spec):
                 b["positions"] = [S(inv(S(q))) for q in b["positions"]]
                 b["normals"] = [S(inv(S(q))) for q in b["normals"]]
                 # (S R^-1 S is a proper rotation, det +1: the winding stays)
+        for et in mdef.get("extra_triangles", []):
+            # generated geometry (before uv_split so generated faces can be split too), e.g. flush glass covers over lamp recesses (car-space triangles, outward winding)
+            b = slots.setdefault(et["slot"], {"positions": [], "normals": [], "uvs": []})
+            P = et["positions"]
+            for i in range(0, len(P), 3):
+                a, c, d_ = P[i], P[i + 1], P[i + 2]
+                u = [c[k] - a[k] for k in range(3)]; w = [d_[k] - a[k] for k in range(3)]
+                nn = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
+                ln = sum(x * x for x in nn) ** 0.5 or 1
+                for j, q in enumerate((a, c, d_)):   # optional per-vertex "uvs" (json v), e.g. generated dial faces
+                    b["positions"].append(list(q)); b["normals"].append([x / ln for x in nn])
+                    b["uvs"].append(list(et["uvs"][i + j]) if et.get("uvs") else [0.5, 0.5])
         for sp in mdef.get("uv_split", []):
             # triangles of one slot whose UVs fall in a texture box (u0, row0, u1, row1; row = 1 - v) get their own
             # slot, e.g. the instrument faces so they can glow. box3d [x0,y0,z0,x1,y1,z1] (car space) limits it to one
@@ -1128,17 +1194,6 @@ def build(spec):
                 for k in src:
                     dst[k] += src[k][i:i + 3]
             slots[sp["from"]] = keep
-        for et in mdef.get("extra_triangles", []):
-            # generated geometry, e.g. flush glass covers over lamp recesses (car-space triangles, outward winding)
-            b = slots.setdefault(et["slot"], {"positions": [], "normals": [], "uvs": []})
-            P = et["positions"]
-            for i in range(0, len(P), 3):
-                a, c, d_ = P[i], P[i + 1], P[i + 2]
-                u = [c[k] - a[k] for k in range(3)]; w = [d_[k] - a[k] for k in range(3)]
-                nn = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
-                ln = sum(x * x for x in nn) ** 0.5 or 1
-                for q in (a, c, d_):
-                    b["positions"].append(list(q)); b["normals"].append([x / ln for x in nn]); b["uvs"].append([0.5, 0.5])
         sts = spec.get("stripes") or []
         for st in (sts if isinstance(sts, list) else [sts]):
             # painted stripes (a vinyl in ProStreet): cut the paint triangles along planes (axis 1 = y bands for
@@ -1406,8 +1461,16 @@ def build(spec):
             dst = slots.setdefault(sb["to"], {k: [] for k in src}); bx = sb["box"]
             for i in range(0, len(src["positions"]), 3):
                 ay = sb.get("abs_y")     # box y range applies to |y| (both sides)
-                inside = all(all(bx[a] <= (abs(src["positions"][i + j][a]) if ay and a == 1 else src["positions"][i + j][a]) <= bx[a + 3]
-                                 for a in range(3)) for j in range(3))
+                if sb.get("centroid"):   # big old-cabin faces poke out of any box: test the face centre only
+                    cq = [sum(src["positions"][i + j][a] for j in range(3)) / 3 for a in range(3)]
+                    inside = all(bx[a] <= (abs(cq[a]) if ay and a == 1 else cq[a]) <= bx[a + 3] for a in range(3))
+                else:
+                    inside = all(all(bx[a] <= (abs(src["positions"][i + j][a]) if ay and a == 1 else src["positions"][i + j][a]) <= bx[a + 3]
+                                     for a in range(3)) for j in range(3))
+                if inside and "keep_up_above" in sb:   # roof skin sharing the old cabin's atlas (MW Diablo): up-facing
+                    nz = sum(src["normals"][i + j][2] for j in range(3)) / 3      # faces high up stay
+                    cz = sum(src["positions"][i + j][2] for j in range(3)) / 3
+                    inside = not (nz > 0.5 and cz > sb["keep_up_above"])
                 if inside and "nx_max" in sb:   # only faces turned that way, e.g. a backing plate on the mirror glass
                     q = src["positions"][i:i + 3]
                     e1 = [q[1][a] - q[0][a] for a in range(3)]; e2 = [q[2][a] - q[0][a] for a in range(3)]
@@ -1420,6 +1483,253 @@ def build(spec):
                 slots.pop(sb["to"], None)
             for k in [k for k in (sb["from"], sb["to"]) if k in slots and not slots[k]["positions"]]:
                 slots.pop(k)
+        dos = mdef.get("drop_outside_shell")
+        if dos:
+            # a swapped-in cabin (AC) poking out of the source shell (pillar trims, headliner edges, mirror stalks): drop
+            # cabin faces above z_min whose centre has no shell face (body, glass) straight above it (check_pokethru.py)
+            import numpy as _np
+            sh_ = [_np.array(v["positions"], float).reshape(-1, 3, 3) for k, v in slots.items()
+                   if not k.startswith(tuple(dos["prefix"])) and v["positions"]]
+            # the doors (own meshes: their window glass covers the door cards) from the build dir - they don't change with
+            # the cabin; their JSONs exist from the previous conversion (a first conversion runs twice)
+            od_ = os.path.expanduser(spec["out_dir"])
+            for fn_ in sorted(os.listdir(od_)) if os.path.isdir(od_) else []:
+                if fn_.endswith(".json") and fn_[:-5] != mesh_name and fn_.startswith(("Door", "Hood", "Trunk", "Bonnet")):
+                    for s_ in json.load(open(os.path.join(od_, fn_))).get("slots", []):
+                        if not s_["slot"].startswith(tuple(dos["prefix"])) and s_["positions"]:
+                            sh_.append(_np.array(s_["positions"], float).reshape(-1, 3, 3))
+            sh_ = _np.concatenate(sh_) if sh_ else _np.zeros((0, 3, 3))
+            lo_, hi_ = sh_[:, :, :2].min(1), sh_[:, :, :2].max(1)
+            lo2_, hi2_ = sh_[:, :, [0, 2]].min(1), sh_[:, :, [0, 2]].max(1)
+            nd = 0
+            for k in [k for k in slots if k.startswith(tuple(dos["prefix"]))]:
+                P_ = _np.array(slots[k]["positions"], float).reshape(-1, 3, 3); C_ = P_.mean(1); keep_ = _np.ones(len(P_), bool)
+                for i in _np.where(C_[:, 2] > dos.get("z_min", 60))[0]:
+                    q = C_[i]; cand = _np.where((lo_[:, 0] <= q[0]) & (hi_[:, 0] >= q[0]) & (lo_[:, 1] <= q[1]) & (hi_[:, 1] >= q[1]))[0]
+                    hit = False
+                    for t in sh_[cand]:
+                        a, b, c = t[0], t[1], t[2]
+                        den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+                        if abs(den) < 1e-9: continue
+                        l0 = ((b[1] - c[1]) * (q[0] - c[0]) + (c[0] - b[0]) * (q[1] - c[1])) / den
+                        l1 = ((c[1] - a[1]) * (q[0] - c[0]) + (a[0] - c[0]) * (q[1] - c[1])) / den
+                        if min(l0, l1, 1 - l0 - l1) >= 0 and l0 * a[2] + l1 * b[2] + (1 - l0 - l1) * c[2] > q[2] - dos.get("tol", -0.3):
+                            hit = True; break
+                    if not hit and dos.get("side_ray", True):
+                        # second chance: a shell face outboard (+-y, the face's own side) in the x-z plane. Steep AC A-pillar
+                        # trims have no MW shell straight above them but sit behind the pillar/door glass: dropping them
+                        # left see-through holes (C6, user 2026-11-26). Faces poking out above the roof miss both rays.
+                        sgn = 1.0 if q[1] >= 0 else -1.0
+                        cand2 = _np.where((lo2_[:, 0] <= q[0]) & (hi2_[:, 0] >= q[0]) & (lo2_[:, 1] <= q[2]) & (hi2_[:, 1] >= q[2]))[0]
+                        for t in sh_[cand2]:
+                            a, b, c = t[0][[0, 2]], t[1][[0, 2]], t[2][[0, 2]]
+                            den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+                            if abs(den) < 1e-9: continue
+                            l0 = ((b[1] - c[1]) * (q[0] - c[0]) + (c[0] - b[0]) * (q[2] - c[1])) / den
+                            l1 = ((c[1] - a[1]) * (q[0] - c[0]) + (a[0] - c[0]) * (q[2] - c[1])) / den
+                            if min(l0, l1, 1 - l0 - l1) >= 0 and sgn * (l0 * t[0][1] + l1 * t[1][1] + (1 - l0 - l1) * t[2][1] - q[1]) > -0.3:
+                                hit = True; break
+                    if not hit:
+                        keep_[i] = False
+                if not keep_.all():
+                    nd += int((~keep_).sum()); idx = _np.repeat(_np.where(keep_)[0] * 3, 3) + _np.tile([0, 1, 2], int(keep_.sum()))
+                    for kk in slots[k]:
+                        slots[k][kk] = [slots[k][kk][j] for j in idx]
+            print("drop_outside_shell %s: %d cabin faces outside the shell dropped" % (mesh_name, nd))
+        frg = mdef.get("flatten_ridges")
+        if frg:
+            # {boxes [[x0,|y|0,z0,x1,|y|1,z1]], span, slots}: vertices standing proud of the skin (MW R34 rear door seam: the
+            # quarter panel's front lip 1.5-2 cm out = "door not flush", user 2026-11-26) are pulled in to the skin line
+            # interpolated between x - span and x + span at the same height (outermost faces of the slots, per side)
+            import numpy as _np
+            sl_ = frg.get("slots", ["Paint"]); sp_ = frg.get("span", 6.0)
+            T_ = _np.concatenate([_np.array(slots[k]["positions"], float).reshape(-1, 3, 3) for k in sl_ if slots.get(k) and slots[k]["positions"]])
+            def _outer(x, z, sgn):
+                t = T_[(T_[:, :, 1].mean(1) * sgn) > 0]; a, b_, c = t[:, 0][:, [0, 2]], t[:, 1][:, [0, 2]], t[:, 2][:, [0, 2]]
+                den = (b_[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b_[:, 0]) * (a[:, 1] - c[:, 1]); ok = _np.abs(den) > 1e-9
+                d_ = _np.where(ok, den, 1)
+                l0 = ((b_[:, 1] - c[:, 1]) * (x - c[:, 0]) + (c[:, 0] - b_[:, 0]) * (z - c[:, 1])) / d_
+                l1 = ((c[:, 1] - a[:, 1]) * (x - c[:, 0]) + (a[:, 0] - c[:, 0]) * (z - c[:, 1])) / d_
+                m = ok & (l0 >= 0) & (l1 >= 0) & (l0 + l1 <= 1)
+                y = (l0 * t[:, 0, 1] + l1 * t[:, 1, 1] + (1 - l0 - l1) * t[:, 2, 1])[m] * sgn
+                return y.max() if len(y) else None
+            cache = {}; nv = 0
+            for k in sl_:
+                for v in (slots.get(k) or {}).get("positions", []):
+                    if not any(bx[0] <= v[0] <= bx[3] and bx[1] <= abs(v[1]) <= bx[4] and bx[2] <= v[2] <= bx[5] for bx in frg["boxes"]):
+                        continue
+                    sgn = 1.0 if v[1] >= 0 else -1.0; key = (round(v[0], 2), round(v[2], 2), sgn)
+                    if key not in cache:
+                        y0, y1 = _outer(v[0] - sp_, v[2], sgn), _outer(v[0] + sp_, v[2], sgn)
+                        cache[key] = None if y0 is None or y1 is None else (y0 + y1) / 2
+                    ref = cache[key]
+                    if ref is not None and abs(v[1]) > ref + 0.2:
+                        v[1] = sgn * ref; nv += 1
+            print("flatten_ridges %s: %d vertices pulled in" % (mesh_name, nv))
+        for cz in mdef.get("clamp_z_boxes", []):
+            # {boxes [[x0,|y|0,z0,x1,|y|1,z1]], z, prefix}: swapped-cabin door-card tops pressed down to the shell's beltline
+            # (MW Supra: AC door tops stood 5 cm above the window line - light strip through the glass, hid the mirror)
+            ncz = 0
+            for sname, b_ in slots.items():
+                if not sname.startswith(tuple(cz["prefix"])): continue
+                for q in b_["positions"]:
+                    lo_ = cz.get("min")   # min: true = raise vertices below z (headliner lips sagging over the glass, RX-7 FC)
+                    if (q[2] < cz["z"] if lo_ else q[2] > cz["z"]) and any(bx[0] <= q[0] <= bx[3] and bx[1] <= abs(q[1]) <= bx[4] and bx[2] <= q[2] <= bx[5] for bx in cz["boxes"]):
+                        q[2] = cz["z"]; ncz += 1
+            print("clamp_z_boxes %s: %d vertices to z %s" % (mesh_name, ncz, cz["z"]))
+        dcp = mdef.get("drop_coplanar")
+        if dcp and dcp["slot"] in slots and dcp["with"] in slots:
+            # {slot, with}: drop faces of slot lying exactly on a face of 'with' (MW Supra: opaque copies of the
+            # glass panes z-fought with them = glass "clipping" at the quarter windows, user 2026-12-11)
+            w_ = slots[dcp["with"]]["positions"]
+            keys_ = set(tuple(round(sum(w_[i + j][k] for j in range(3)) / 3, 1) for k in range(3)) for i in range(0, len(w_) - 2, 3))
+            b_ = slots[dcp["slot"]]; keep_ = {k: [] for k in b_}; ndc = 0
+            for i in range(0, len(b_["positions"]) - 2, 3):
+                if tuple(round(sum(b_["positions"][i + j][k] for j in range(3)) / 3, 1) for k in range(3)) in keys_:
+                    ndc += 1; continue
+                for k in b_: keep_[k] += b_[k][i:i + 3]
+            slots[dcp["slot"]] = keep_
+            print("drop_coplanar %s: %d %s faces on %s dropped" % (mesh_name, ndc, dcp["slot"], dcp["with"]))
+        for db_ in mdef.get("double_boxes", []):
+            # {boxes [[x0,|y|0,z0,x1,|y|1,z1]], prefix}: reversed copies of faces centred in the boxes (swapped-cabin faces
+            # wound the wrong way are culled = see-through; C6 door-card top by the mirror foot, user 2026-12-11)
+            ndb = 0
+            for sname, b_ in slots.items():
+                if not sname.startswith(tuple(db_["prefix"])): continue
+                for i in range(0, len(b_["positions"]) - 2, 3):
+                    c_ = [sum(b_["positions"][i + j][k] for j in range(3)) / 3 for k in range(3)]
+                    if any(bx[0] <= c_[0] <= bx[3] and bx[1] <= abs(c_[1]) <= bx[4] and bx[2] <= c_[2] <= bx[5] for bx in db_["boxes"]):
+                        for j in (0, 2, 1):
+                            b_["positions"].append(list(b_["positions"][i + j])); b_["uvs"].append(list(b_["uvs"][i + j]))
+                            if "normals" in b_: b_["normals"].append([-v for v in b_["normals"][i + j]])
+                        ndb += 1
+            print("double_boxes %s: %d faces made two-sided" % (mesh_name, ndb))
+        for sb in mdef.get("shift_in_boxes", []):
+            # {boxes [[x0,|y|0,z0,x1,|y|1,z1]], prefix, inward cm, skip_uv}: swapped-cabin trim pulled toward the car centre
+            # where the MW shell's inner skin chewed it into shards (C6 B/C pillar, user 2026-12-11); skip_uv = skin faces
+            nsb = 0; su_ = [tuple(u) for u in sb.get("skip_uv", [])]
+            for sname, b_ in slots.items():
+                if not sname.startswith(tuple(sb["prefix"])): continue
+                for q, u in zip(b_["positions"], b_["uvs"]):
+                    if any(abs(u[0] - s0) < 1e-3 and abs(u[1] - s1) < 1e-3 for s0, s1 in su_): continue
+                    if any(bx[0] <= q[0] <= bx[3] and bx[1] <= abs(q[1]) <= bx[4] and bx[2] <= q[2] <= bx[5] for bx in sb["boxes"]):
+                        q[1] -= sb["inward"] if q[1] > 0 else -sb["inward"]; nsb += 1
+            print("shift_in_boxes %s: %d vertices moved in %s cm" % (mesh_name, nsb, sb["inward"]))
+        pnb = mdef.get("panel_normal_boxes")
+        if pnb:
+            # {boxes [[x0,|y|0,z0,x1,|y|1,z1]], slots}: vertex normals in the boxes set to the mean outboard normal of the
+            # slots' side faces there (per side) - shut-line groove walls shaded as dashed dark slivers (R34, user 2026-12-11)
+            import numpy as _np
+            inb = lambda c: any(bx[0] <= c[0] <= bx[3] and bx[1] <= abs(c[1]) <= bx[4] and bx[2] <= c[2] <= bx[5] for bx in pnb["boxes"])
+            for sgn in (1.0, -1.0):
+                ns_ = [b_["normals"][i] for k in pnb.get("slots", ["Paint"]) for b_ in [slots.get(k)] if b_
+                       for i in range(len(b_["positions"])) if inb(b_["positions"][i]) and b_["positions"][i][1] * sgn > 0 and b_["normals"][i][1] * sgn > 0.7]
+                if not ns_: continue
+                m_ = _np.mean(_np.array(ns_, float), 0); m_ = (m_ / _np.linalg.norm(m_)).tolist(); nn = 0
+                for k in pnb.get("slots", ["Paint"]):
+                    b_ = slots.get(k) or {"positions": []}
+                    for i, q in enumerate(b_["positions"]):
+                        if inb(q) and q[1] * sgn > 0:
+                            b_["normals"][i] = list(m_); nn += 1
+                print("panel_normal_boxes %s side %+d: %d normals -> %s" % (mesh_name, sgn, nn, [round(v, 2) for v in m_]))
+        _dnl = mdef.get("drop_near_skin")   # one dict or a list (R34: rear-deck teeth + door shut faces, 2026-11-27)
+        for dns in (_dnl if isinstance(_dnl, list) else [_dnl] if _dnl else []):
+            # {prefix, boxes [[x0,|y|0,z0,x1,|y|1,z1]], margin, shell_slots, skip_uv}: swapped-cabin faces in the boxes with a
+            # vertex outside the source skin or closer than margin cm behind it (side ray, outboard) are dropped - an AC
+            # B-pillar trim crossing the MW pillar showed as a jagged crack (C6, user 2026-11-26)
+            import numpy as _np
+            sh_ = _np.concatenate([_np.array(slots[k]["positions"], float).reshape(-1, 3, 3) for k in dns.get("shell_slots", ["Paint"])
+                                   if slots.get(k) and slots[k]["positions"]])
+            lo2_, hi2_ = sh_[:, :, [0, 2]].min(1), sh_[:, :, [0, 2]].max(1)
+            def _skin_dy(v):   # distance from v outboard to the nearest skin face in the x-z plane (None = no skin)
+                sgn = 1.0 if v[1] >= 0 else -1.0; best = None
+                for t in sh_[_np.where((lo2_[:, 0] <= v[0]) & (hi2_[:, 0] >= v[0]) & (lo2_[:, 1] <= v[2]) & (hi2_[:, 1] >= v[2]))[0]]:
+                    a, b_, c = t[0][[0, 2]], t[1][[0, 2]], t[2][[0, 2]]
+                    den = (b_[1] - c[1]) * (a[0] - c[0]) + (c[0] - b_[0]) * (a[1] - c[1])
+                    if abs(den) < 1e-9: continue
+                    l0 = ((b_[1] - c[1]) * (v[0] - c[0]) + (c[0] - b_[0]) * (v[2] - c[1])) / den
+                    l1 = ((c[1] - a[1]) * (v[0] - c[0]) + (a[0] - c[0]) * (v[2] - c[1])) / den
+                    if min(l0, l1, 1 - l0 - l1) < 0: continue
+                    dy = sgn * (l0 * t[0][1] + l1 * t[1][1] + (1 - l0 - l1) * t[2][1] - v[1])
+                    if dy > -1.0 and (best is None or dy < best): best = dy   # skin outboard (or within 1 cm inboard)
+                return best
+            if dns.get("mode") == "near3d":
+                from scipy.spatial import cKDTree as _KD
+                _w3 = _np.random.default_rng(0).dirichlet([1, 1, 1], size=(len(sh_), 8))
+                _kd3 = _KD(_np.vstack([_np.einsum("tkj,tjd->tkd", _w3, sh_).reshape(-1, 3), sh_.reshape(-1, 3)]))
+            nd = 0; su = dns.get("skip_uv")
+            for k in [k for k in slots if k.startswith(tuple(dns["prefix"]))]:
+                b = slots[k]; keep = {kk: [] for kk in b}
+                for i in range(0, len(b["positions"]), 3):
+                    P3 = b["positions"][i:i + 3]; c = [sum(p[j] for p in P3) / 3 for j in range(3)]
+                    drop = any(bx[0] <= c[0] <= bx[3] and bx[1] <= abs(c[1]) <= bx[4] and bx[2] <= c[2] <= bx[5] for bx in dns["boxes"]) and not (
+                        su and any(all(abs(b["uvs"][i + j][0] - u_[0]) < 1e-3 and abs(b["uvs"][i + j][1] - u_[1]) < 1e-3 for j in range(3)) for u_ in (su if isinstance(su[0], list) else [su])))
+                    if drop and dns.get("mode") == "near3d":
+                        # any vertex within margin cm of the shell surface in 3D (door shut faces lying across the seam
+                        # gap: the outboard ray misses them; z-fought black/light streaks, R34 user 2026-11-27)
+                        drop = bool(min(_kd3.query(P3)[0]) < dns.get("margin", 1.0))
+                    elif drop and dns.get("mode") == "over_skin":
+                        # lying on top of the skin (R34 parcel-shelf teeth over the rear deck): a shell face straight below
+                        # the centre within margin cm
+                        q = c; t3 = sh_[(sh_[:, :, 0].min(1) <= q[0]) & (sh_[:, :, 0].max(1) >= q[0]) & (sh_[:, :, 1].min(1) <= q[1]) & (sh_[:, :, 1].max(1) >= q[1])]
+                        hit = False
+                        for t in t3:
+                            a, b_, cc = t[0], t[1], t[2]
+                            den = (b_[1] - cc[1]) * (a[0] - cc[0]) + (cc[0] - b_[0]) * (a[1] - cc[1])
+                            if abs(den) < 1e-9: continue
+                            l0 = ((b_[1] - cc[1]) * (q[0] - cc[0]) + (cc[0] - b_[0]) * (q[1] - cc[1])) / den
+                            l1 = ((cc[1] - a[1]) * (q[0] - cc[0]) + (a[0] - cc[0]) * (q[1] - cc[1])) / den
+                            if min(l0, l1, 1 - l0 - l1) >= 0 and 0 <= q[2] - (l0 * a[2] + l1 * b_[2] + (1 - l0 - l1) * cc[2]) <= dns.get("margin", 1.0):
+                                hit = True; break
+                        drop = hit
+                    elif drop:
+                        dys = [_skin_dy(v) for v in P3]
+                        drop = any(d is None or d < dns.get("margin", 1.0) for d in dys)
+                    if drop:
+                        nd += 1
+                    else:
+                        for kk in b: keep[kk] += b[kk][i:i + 3]
+                slots[k] = keep
+            print("drop_near_skin %s: %d cabin faces at/through the skin dropped" % (mesh_name, nd))
+        _et = mdef.get("extra_tris")   # one dict or a list
+        for et_ in (_et if isinstance(_et, list) else [_et] if _et else []):
+            if not os.path.exists(et_["file"]): continue
+            # {file, slot, uv}: triangles made by tools/blender_fill_gaps.py (slit seals between glass and pillars)
+            x_ = json.load(open(et_["file"]))
+            for i_ in range(len(x_["positions"]) // 3):   # slot_out: outward-facing copies in body colour (seen outside)
+                sl_ = et_.get("slot_out", et_["slot"]) if x_.get("outward", [False] * (i_ + 1))[i_] else et_["slot"]
+                d_ = slots.setdefault(sl_, {"positions": [], "normals": [], "uvs": []})
+                d_["positions"] += x_["positions"][3 * i_:3 * i_ + 3]; d_["normals"] += x_["normals"][3 * i_:3 * i_ + 3]
+                d_["uvs"] += x_["uvs"][3 * i_:3 * i_ + 3] if "uvs" in x_ else [list(et_.get("uv", [0.5, 0.5]))] * 3   # per-vertex uvs (blended body patches)
+            print("extra_tris %s: %d tris -> %s" % (mesh_name, len(x_["positions"]) // 3, et_["slot"]))
+        for sb_ in mdef.get("smooth_boxes", []):
+            # {boxes [x0,|y|0,z0,x1,|y|1,z1], prefix, deg}: faceted patches (fills, recoloured panels) shaded smooth by
+            # averaging normals at shared corners within deg of each other (Clio pillar bases, user 2026-12-12)
+            import math as _m
+            cos_ = _m.cos(_m.radians(sb_.get("deg", 60))); idx = []
+            for sk_, b_ in slots.items():
+                if not any(sk_.startswith(pf) for pf in sb_["prefix"]): continue
+                P_ = b_["positions"]
+                for i in range(0, len(P_), 3):
+                    c_ = [sum(P_[i + j][k] for j in range(3)) / 3 for k in range(3)]
+                    if any(bx[0] <= c_[0] <= bx[3] and bx[1] <= abs(c_[1]) <= bx[4] and bx[2] <= c_[2] <= bx[5] for bx in sb_["boxes"]):
+                        idx += [(b_, i + j) for j in range(3)]
+            grp = {}
+            for b_, i in idx:
+                grp.setdefault(tuple(round(v, 1) for v in b_["positions"][i]), []).append((b_, i))
+            new_ = []
+            for lst in grp.values():
+                for b_, i in lst:
+                    n0 = b_["normals"][i]; acc = [0.0, 0.0, 0.0]
+                    for b2, i2 in lst:
+                        n2 = b2["normals"][i2]
+                        if sum(n0[k] * n2[k] for k in range(3)) >= cos_:
+                            for k in range(3): acc[k] += n2[k]
+                    ln = _m.sqrt(sum(v * v for v in acc)) or 1.0
+                    new_.append((b_, i, [v / ln for v in acc]))
+            for b_, i, n_ in new_:
+                b_["normals"][i] = n_
+            print("smooth_boxes %s: %d corners smoothed" % (mesh_name, len(new_)))
         for br in spec.get("bulb_rules", []):
             # only the bulb lights (user 2026-11-13: "only the bulb should be lighting up in any light bar like this, it's
             # not a backlit texture unless it's flat or low poly"): triangles of a lamp slot inside a car-space box whose
@@ -1551,6 +1861,138 @@ def build(spec):
                             q = q[[0, 2, 1]]
                         for v in q:
                             d_["positions"].append(v.tolist()); d_["normals"].append(n.tolist()); d_["uvs"].append([0.5, 0.5])
+        vmf = spec.get("vertex_moves")
+        if vmf and os.path.exists(vmf):
+            # tools/blender_shell_clamp.py: cabin vertices outside / at the shell pulled just inside it (no deleted triangles)
+            mv_ = {(r[0],) + tuple(r[1:4]): r[4:7] for r in json.load(open(vmf)).get(mesh_name, [])}
+            nm_ = 0
+            for sl, b in slots.items():
+                for p in b["positions"]:
+                    w_ = mv_.get((sl,) + tuple(round(c, 3) for c in p))
+                    if w_ is not None:
+                        p[0], p[1], p[2] = w_; nm_ += 1
+            print("vertex_moves %s: %d vertices" % (mesh_name, nm_))
+        dfl = mdef.get("drop_face_list")
+        if dfl and os.path.exists(dfl):
+            # exact faces to drop, by final centroid (C6: seal/trim pieces visible in front of the door glass, found
+            # by ray tests from outside cameras; user 2026-11-27 'slight clipping in the window')
+            import numpy as _np
+            from scipy.spatial import cKDTree as _KDT
+            _J = json.load(open(dfl))   # [slot, centroid]: only that slot's face is dropped (a coincident Paint face
+            if len(_J):                 # under a dark lining copy must survive - C6 pillar 2026-11-27)
+                nd_ = 0
+                for sl, b in slots.items():
+                    P_ = _np.array(b["positions"], float).reshape(-1, 3, 3)
+                    _Ls = [c for _k, c in _J if _k == sl]
+                    if not len(P_) or not _Ls: continue
+                    hit_ = _KDT(_np.array(_Ls, float)).query(P_.mean(1))[0] < 0.01
+                    if hit_.any():
+                        keep_ = _np.repeat(~hit_, 3); nd_ += int(hit_.sum())
+                        for kk in b:
+                            b[kk] = [x for x, k_ in zip(b[kk], keep_) if k_]
+                print("drop_face_list %s: %d faces dropped" % (mesh_name, nd_))
+        lin = spec.get("lining")
+        if lin and (mesh_name == "Body" or mesh_name.startswith("Door")):
+            # full dark lining of the greenhouse (above z_min): every body face gets a reversed dark copy `inset` cm inside;
+            # faces whose normal points INTO the car (inverted MW faces) are flipped instead: paint copy outward, the
+            # original turns dark. Seen from inside / through the glass the shell is never see-through and never shows
+            # paint; spotty ray-picked copies made black shards (MW cars, user 2026-11-26).
+            import numpy as _np
+            ls_ = set(lin.get("slots") or [k for k in slots if k not in ("Glass", "Window", "Windows", "Mirror")
+                                                and not k.startswith(tuple(lin.get("skip_prefix", ["Tex_AC"])))
+                                                and k != lin["slot"]])
+            roof_ = [_np.array(slots[k]["positions"], float).reshape(-1, 3, 3) for k in ls_ if slots.get(k) and slots[k]["positions"]]
+            sgn_ = 1.0
+            if roof_ and mesh_name == "Body":
+                R_ = _np.concatenate(roof_); top_ = R_[R_[:, :, 2].mean(1) > R_[:, :, 2].max() - 6]
+                cz_ = _np.cross(top_[:, 1] - top_[:, 0], top_[:, 2] - top_[:, 0])[:, 2]
+                sgn_ = 1.0 if (cz_ > 0).sum() >= (cz_ < 0).sum() else -1.0     # front normal = sgn * winding cross
+                lin["_sgn"] = sgn_
+            else:
+                sgn_ = lin.get("_sgn", 1.0)
+            inv_ = None
+            if spec.get("vertex_moves") and os.path.exists(spec["vertex_moves"]):
+                _vm = json.load(open(spec["vertex_moves"]))
+                if "_orient_inverted" in _vm:
+                    inv_ = set(tuple(r) for r in _vm["_orient_inverted"].get(mesh_name, [])); sgn_ = _vm.get("_sgn", sgn_)
+            dl_ = slots.setdefault(lin["slot"], {"positions": [], "normals": [], "uvs": []})
+            zc_, zmin_, ins_ = lin.get("axis_z", 55.0), lin.get("z_min", 70.0), lin.get("inset", 0.3)
+            n_l = n_f = 0
+            for sl in list(ls_):
+                b = slots.get(sl)
+                if not b: continue
+                keep = {k: [] for k in b}
+                for i in range(0, len(b["positions"]), 3):
+                    t = _np.array(b["positions"][i:i + 3], float); c = t.mean(0)
+                    fn = _np.cross(t[1] - t[0], t[2] - t[0]) * sgn_; ln = _np.linalg.norm(fn)
+                    if c[2] < zmin_ or ln < 1e-9:
+                        for k in b: keep[k] += b[k][i:i + 3]
+                        continue
+                    fn /= ln
+                    if (inv_ is not None and (sl,) + tuple(round(float(x), 3) for x in t.reshape(-1)) not in inv_) or (
+                            inv_ is None and _np.dot(fn, c - _np.array([c[0], 0, zc_])) >= 0):
+                        for k in b: keep[k] += b[k][i:i + 3]
+                        q = t - fn * ins_                                     # outward face: dark copy behind it
+                        for j in (0, 2, 1):
+                            dl_["positions"].append(q[j].tolist()); dl_["normals"].append((-fn).tolist()); dl_["uvs"].append(list(lin["uv"]))
+                        n_l += 1
+                    else:
+                        for j in (0, 2, 1):                                   # inverted: reversed copy keeps the paint...
+                            keep["positions"].append(t[j].tolist()); keep["uvs"].append(list(b["uvs"][i + j]))
+                            if "normals" in b: keep["normals"].append((-fn).tolist())
+                        q = t - (-fn) * ins_                                   # ...the original turns dark, a bit inside
+                        for j in range(3):
+                            dl_["positions"].append(q[j].tolist()); dl_["normals"].append(fn.tolist()); dl_["uvs"].append(list(lin["uv"]))
+                        n_f += 1
+                slots[sl] = keep
+            print("lining %s: %d dark copies, %d inverted faces flipped" % (mesh_name, n_l, n_f))
+        ftf = mdef.get("fix_tris") or spec.get("fix_tris")   # spec-level: every mesh (kit bumpers too)
+        if ftf and os.path.exists(ftf):
+            # {"drop": [key], "double": [key]} from tools/check_exterior.py (key = sorted vertex positions rounded to 0.1 mm):
+            # cabin faces seen from outside without glass in front are dropped; body faces with inverted normals that let
+            # the cabin show through get a reversed copy (MW cars, black triangles around the windows, user 2026-11-26)
+            fall_ = json.load(open(ftf)); fx_ = fall_.get(mesh_name, {}); dk_ = fall_.get("_dark") or {"slot": "Bottom", "uv": [0.5, 0.5]}
+            kd_, k2_ = set(map(tuple, fx_.get("drop", []))), set(map(tuple, fx_.get("double", [])))
+            ks_ = set(map(tuple, fx_.get("skin", []))); kk_ = set(map(tuple, fx_.get("darken", []))); dark_ = []
+            kf_ = set(map(tuple, fx_.get("flip", [])))
+            dsl_ = slots.setdefault(dk_["slot"], {"positions": [], "normals": [], "uvs": []}); skin_ = []
+            nd_ = n2_ = 0
+            for sl, b in slots.items():
+                keep = {k: [] for k in b}; add = {k: [] for k in b}
+                for i in range(0, len(b["positions"]), 3):
+                    key = tuple(sorted(tuple(round(c, 3) for c in p) for p in b["positions"][i:i + 3]))
+                    flat = (sl,) + tuple(c for p in key for c in p)   # slot + geometry: a dark inner copy never drops its paint face
+                    if flat in kd_:
+                        nd_ += 1; continue
+                    if flat in kk_:   # cabin face right behind a seam -> black seal colour
+                        dark_.append([list(b["positions"][i + j]) for j in range(3)]); continue
+                    if flat in kf_:   # inverted body face: dark toward the cabin, reversed copy keeps its slot outside
+                        dark_.append([list(b["positions"][i + j]) for j in range(3)])
+                        for j in (0, 2, 1):
+                            keep["positions"].append(list(b["positions"][i + j])); keep["uvs"].append(list(b["uvs"][i + j]))
+                            if "normals" in b: keep["normals"].append([-v for v in b["normals"][i + j]])
+                        continue
+                    for k in b: keep[k] += b[k][i:i + 3]
+                    if flat in ks_:
+                        skin_.append([list(b["positions"][i + j]) for j in (0, 2, 1)])
+                    if flat in k2_:
+                        n2_ += 1
+                        for j in (0, 2, 1):
+                            add["positions"].append(list(b["positions"][i + j])); add["uvs"].append(list(b["uvs"][i + j]))
+                            if "normals" in b: add["normals"].append([-v for v in b["normals"][i + j]])
+                for k in b: keep[k] += add.get(k, [])
+                slots[sl] = keep
+            dsl_ = slots.setdefault(dk_["slot"], {"positions": [], "normals": [], "uvs": []})   # the loop replaced the dict
+            for t_ in dark_:
+                for q in t_:
+                    dsl_["positions"].append(q); dsl_["normals"].append([0, 0, 1]); dsl_["uvs"].append(list(dk_["uv"]))
+            for t_ in skin_:
+                u_ = [t_[1][k] - t_[0][k] for k in range(3)]; v_ = [t_[2][k] - t_[0][k] for k in range(3)]
+                n_ = [u_[1] * v_[2] - u_[2] * v_[1], u_[2] * v_[0] - u_[0] * v_[2], u_[0] * v_[1] - u_[1] * v_[0]]
+                l_ = sum(x * x for x in n_) ** 0.5 or 1
+                for q in t_:
+                    dsl_["positions"].append(q); dsl_["normals"].append([x / l_ for x in n_]); dsl_["uvs"].append(list(dk_["uv"]))
+            print("fix_tris %s: %d dropped, %d made two-sided, %d dark inner copies, %d darkened" % (mesh_name, nd_, n2_, len(skin_), len(dark_)))
         out = {"name": mesh_name, "slots": [{"slot": k, **v} for k, v in slots.items()]}
         with open(os.path.join(spec["out_dir"], mesh_name + ".json"), "w") as f:
             json.dump(out, f)
@@ -1587,6 +2029,47 @@ def extract_meshes(spec):
                 keep_slots.append(k)
             if t["positions"]:
                 take_slots.append(t)
+        sb = e.get("static_behind")
+        if sb is not None and take_slots:
+            # the source wheel mesh may carry the column shroud and indicator stalks behind it: the game would turn
+            # them with the wheel (user 2026-11-26, AC cabins). Faces more than sb cm in front of the rim plane stay
+            # static in the body. Rim plane x = a*z + b fitted on the outer ring; 2 passes so stalk tips near the
+            # rim radius don't skew the first fit.
+            moved = 0
+            for _pass in range(2):
+                pts = [p for sl in take_slots for p in sl["positions"]]
+                cy_ = (min(p[1] for p in pts) + max(p[1] for p in pts)) / 2
+                cz_ = (min(p[2] for p in pts) + max(p[2] for p in pts)) / 2
+                R = max(math.hypot(p[1] - cy_, p[2] - cz_) for p in pts)
+                rim = [p for p in pts if math.hypot(p[1] - cy_, p[2] - cz_) > 0.8 * R]
+                if _pass == 0:   # first pass: drop the forward-most third of the ring (stalk tips)
+                    rim = sorted(rim, key=lambda p: p[0])[:max(3, len(rim) * 2 // 3)]
+                mz = sum(p[2] for p in rim) / len(rim); mx = sum(p[0] for p in rim) / len(rim)
+                den = sum((p[2] - mz) ** 2 for p in rim) or 1.0
+                a_ = sum((p[2] - mz) * (p[0] - mx) for p in rim) / den
+                for sl in take_slots:
+                    P_ = sl["positions"]; keep_i = []
+                    back = {"slot": sl["slot"], "positions": [], "normals": [], "uvs": []}
+                    for i in range(0, len(P_), 3):
+                        c_ = [sum(P_[i + j][q] for j in range(3)) / 3 for q in range(3)]
+                        if c_[0] - (mx + a_ * (c_[2] - mz)) > sb:
+                            for key in ("positions", "normals", "uvs"):
+                                back[key] += sl[key][i:i + 3]
+                        else:
+                            keep_i.append(i)
+                    if back["positions"]:
+                        moved += len(back["positions"]) // 3
+                        for key in ("positions", "normals", "uvs"):
+                            sl[key] = [v for i in keep_i for v in sl[key][i:i + 3]]
+                        ks = next((k_ for k_ in keep_slots if k_["slot"] == sl["slot"]), None)
+                        if ks is None:
+                            keep_slots.append(back)
+                        else:
+                            for key in ("positions", "normals", "uvs"):
+                                ks[key] += back[key]
+                take_slots = [sl for sl in take_slots if sl["positions"]]
+            e["_rim_slope"] = a_
+            print("extract %s: %d column/stalk faces kept static (> %s cm in front of the rim)" % (name, moved, sb))
         allp = [p for sl in take_slots for p in sl["positions"]]
         if not allp:
             raise SystemExit("extract %s: nothing selected" % name)
@@ -1600,6 +2083,8 @@ def extract_meshes(spec):
             pts = [p for sl in take_slots for p in sl["positions"]]
             mz = sum(p[2] for p in pts) / len(pts); mx = sum(p[0] for p in pts) / len(pts)
             a = sum((p[2] - mz) * (p[0] - mx) for p in pts) / sum((p[2] - mz) ** 2 for p in pts)
+            if "_rim_slope" in e:   # fitted on the rim only: the hub/boss skewed the all-points fit (wheel wobbled)
+                a = e.pop("_rim_slope")
             tilt = math.atan(a)
             c, s_ = math.cos(tilt), math.sin(tilt)
             for sl in take_slots:
@@ -1609,6 +2094,7 @@ def extract_meshes(spec):
         if sc:
             for sl in take_slots:
                 sl["positions"] = [[v * sc for v in p] for p in sl["positions"]]
+        e.pop("_rim_slope", None)
         e["pivot"] = piv
         e["tilt_deg"] = round(math.degrees(tilt), 2)
         socks = spec.setdefault("sockets", {}).setdefault(e["from"], [])
@@ -1624,6 +2110,13 @@ def extract_meshes(spec):
         json.dump({"name": e["from"], "slots": keep_slots}, open(path, "w"))
         if e.get("discard"):   # the source wheel only gives the pivot/tilt; add_shapes builds a new one in its place
             take_slots = []
+        if e.get("double_sided"):   # one-sided AC wheel: see-through from outside the car (MW Cayman, 2026-12-12)
+            for sl in take_slots:
+                n_ = len(sl["positions"])
+                for i in range(0, n_, 3):
+                    for j in (0, 2, 1):
+                        sl["positions"].append(list(sl["positions"][i + j])); sl["normals"].append([-v for v in sl["normals"][i + j]])
+                        sl["uvs"].append(list(sl["uvs"][i + j]))
         json.dump({"name": name, "slots": take_slots}, open(os.path.join(spec["out_dir"], name + ".json"), "w"))
         print("extracted %s from %s: %d tris, pivot (%.1f, %.1f, %.1f), radius %.1f" % (
             name, e["from"], len(allp) // 3, piv[0], piv[1], piv[2],
@@ -1851,6 +2344,14 @@ def write_objs(spec, to_obj):
     meshes = []
     for mesh_name in list(spec["meshes"]) + list(spec.get("extract", {})) + (["Dashboard"] if spec.get("dashboard") else []) +             (["Needle", "SmallNeedle"] if spec.get("needle_color") else []):
         d = json.load(open(os.path.join(spec["out_dir"], mesh_name + ".json")))
+        ph = spec.get("meshes", {}).get(mesh_name, {}).get("placeholder")
+        if ph:
+            # door shown by the Body (MT doors never open; a separate door read as pushed in, R34 user 2026-11-26):
+            # the door component keeps a hidden 1 mm triangle + a collision box over the door for the game's traces
+            c = [(ph[k] + ph[k + 3]) / 2 for k in range(3)]
+            d["slots"] = [{"slot": "Glass", "positions": [c, [c[0] + 0.1, c[1], c[2]], [c[0], c[1], c[2] + 0.1]],
+                           "normals": [[0, 0, 1]] * 3, "uvs": [[0, 0]] * 3}]
+            json.dump(d, open(os.path.join(spec["out_dir"], mesh_name + ".json"), "w"))
         path = os.path.join(spec["out_dir"], mesh_name + ".obj")
         with open(path, "w") as f:
             f.write("# %s from ProStreet %s (converted on the player's PC)\n" % (mesh_name, spec["car"]))
@@ -1878,6 +2379,8 @@ def write_objs(spec, to_obj):
             # e.g. door components: one box round the mesh so the game can trace/interact with it
             ps_ = [q for s_ in d["slots"] for q in s_["positions"]]
             lo = [min(q[k] for q in ps_) for k in range(3)]; hi = [max(q[k] for q in ps_) for k in range(3)]
+            if ph:
+                lo, hi = ph[:3], ph[3:]
             m["collision_boxes"] = [{"center": [round((lo[k] + hi[k]) / 2, 2) for k in range(3)],
                                      "size": [round(max(1.0, hi[k] - lo[k]), 2) for k in range(3)]}]
         if mesh_name in spec.get("sockets", {}):
@@ -2066,7 +2569,9 @@ def write_textures(spec):
     out = {}
     tdir = os.path.join(os.path.dirname(spec["out_dir"]), "textures")
     os.makedirs(tdir, exist_ok=True)
-    for slot in set(spec["texture_slots"].values()):
+    # + texture_sources keys: slots assigned per part (the AC cabins' SW_* steering-wheel slots) have no material-name
+    # entry in texture_slots; they were never written and the wheels showed untextured grey in game (user 2026-11-26)
+    for slot in set(spec["texture_slots"].values()) | set(spec.get("texture_sources", {})):
         if not slot.startswith("Tex_"):
             continue
         tex_name = slot[4:]
@@ -2106,6 +2611,16 @@ def write_textures(spec):
             scale = max(1, scale // 4)
         if scale > 1:
             im = im.resize((im.width * scale, im.height * scale), Image.LANCZOS)
+        for af in spec.get("texture_alpha_fill", {}).get(slot, []):
+            # {box [x0,y0,x1,y1] image 0..1, min_alpha, dark [r,g,b]}: a soft shadow decal in a MASKED texture breaks up into
+            # ragged holes when alpha-clipped (MW R34 door handle pocket, user 2026-11-26) -> opaque, composited on dark
+            W, H = im.size; im = im.convert("RGBA"); px = im.load(); bx = af["box"]; dkc = af.get("dark", [28, 28, 30])
+            for y in range(int(bx[1] * H), int(bx[3] * H)):
+                for x in range(int(bx[0] * W), int(bx[2] * W)):
+                    R, G, B, A = px[x, y]
+                    if A >= af.get("min_alpha", 16):
+                        a = A / 255.0
+                        px[x, y] = (int(R * a + dkc[0] * (1 - a)), int(G * a + dkc[1] * (1 - a)), int(B * a + dkc[2] * (1 - a)), 255)
         for rg in spec.get("texture_region_gain", {}).get(slot, []):
             # darken one rectangle of an atlas (image coords 0..1): MW Diablo's light-grey cabin leather -> the real
             # car's black interior, leaving the rest of the atlas (lamps, dash art) alone. After the upscale: ai_upscale works from the cached source file, not from im
@@ -2136,6 +2651,13 @@ def write_textures(spec):
                 # glow mask: only the painted gauge faces light up, so the slot may cover the whole dash
                 from PIL import ImageDraw
                 glow = Image.new("RGBA", im.size, (0, 0, 0, 255))
+                if es.get("glow_base"):   # the source's own night-lighting art (AC interior_light: RGB x alpha)
+                    from PIL import ImageChops
+                    gb = Image.open(os.path.expanduser(es["glow_base"])).convert("RGBA").resize(im.size)
+                    glow.paste(Image.merge("RGB", [ImageChops.multiply(c, gb.getchannel("A")) for c in gb.split()[:3]]), (0, 0))
+                    if es.get("glow_tint"):   # white source markings -> the car's lighting colour (cube root: M_Glow cubes)
+                        tint = tuple(int(round(255 * (v / 255.0) ** (1 / 3.0))) for v in es["glow_tint"])
+                        glow = ImageChops.multiply(glow.convert("RGB"), Image.new("RGB", glow.size, tint)).convert("RGBA")
                 if any("glow_color" in g for g in faces):
                     # real backlighting: only the markings light up, in the car's own illumination colour (350Z amber,
                     # BMW orange-red...). M_Glow emits texture^3 x Glow, so colours are written as cube roots.
@@ -2160,6 +2682,15 @@ def write_textures(spec):
                         fx, fy, fr = fx * im.width, fy * im.height, fr * im.width
                         md.ellipse([fx - fr, fy - fr, fx + fr, fy + fr], fill=255)
                     glow.paste(im, (0, 0), mask)
+                    if es.get("glow_gain") and es.get("glow_circles"):
+                        # source-art dials have dim markings (Z33 tach ~150,60,30): M_Glow cubes the texture, so they
+                        # stayed near-black at night next to a redrawn dial (user 2026-11-26) -> brighten them
+                        cm = Image.new("L", im.size, 0); cd = ImageDraw.Draw(cm)
+                        for fx, fy, fr in es["glow_circles"]:
+                            fx, fy, fr = fx * im.width, fy * im.height, fr * im.width
+                            cd.ellipse([fx - fr, fy - fr, fx + fr, fy + fr], fill=255)
+                        k_ = float(es["glow_gain"])
+                        glow.paste(im.convert("RGB").point(lambda v: min(255, int(v * k_))), (0, 0), cm)
                 gpng = os.path.join(tdir, tex_name + "_GLOW.png")
                 glow.save(gpng)
                 out["Tex_" + tex_name + "_GLOW"] = gpng.replace(chr(92), "/")

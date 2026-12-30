@@ -10,7 +10,7 @@ OFF = [1.0, 0.0, -11.0]
 sh = lambda v: [round(v[k] + OFF[k], 2) for k in range(3)]
 shb = lambda b: sh(b[:3]) + sh(b[3:])
 AC_GEO, AC_TEX = ac["geometry_dir"], ac["texture_dir"]
-src = {"geo": AC_GEO, "prefix": "AC_SUPRA", "xform": {"t": [OFF[0], -OFF[1], OFF[2]]}}
+src = {"geo": AC_GEO, "prefix": "AC_SUPRA", "xform": {"t": [OFF[0], -OFF[1], OFF[2]]}, "src_scale": 100.0}
 
 body = s["meshes"]["Body"]
 body["parts"] = [q for q in body["parts"] if (q if isinstance(q, str) else q["part"]) != "KIT00_INTERIOR"]
