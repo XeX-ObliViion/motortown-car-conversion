@@ -1,0 +1,25 @@
+# Dotty: start here
+
+Read this before any Motor Town job, then use the parts the job names. The job text always wins over this page.
+
+| Need | Read |
+|---|---|
+| How anything was done, every known fix | `skill/motortown-custom-cars/SKILL.md` (search it, it is long) |
+| How the user wants cars to look and work | `memories/README.md`, then the files it lists |
+| Body kits over the stock body | `tools/mw_kits/README.md`; whole examples in `tools/mw_kits/viper/` and `tools/mw_kits/skyline/` |
+| Broken door lines, wheels, lamps, brake discs | `tools/mw_kits/skyline/door.py`, `kitnorm.py`, `wheel.py`, `lamps.py`, `disc.py` |
+| Engine idle | `tools/mw_kits/viper/idle/` |
+| A new game build came out | `docs/game_update/README.md`, `tools/game_update/` |
+| Queue rules | `skill/dotty-queue/SKILL.md` |
+
+## Facts that save time
+- Mesh JSON: `{materials: [[slot, path]], triangles: {id: [slot index, [3 points], [3 uvs]]}, normals: {id: [3 normals]}}`.
+  Units cm, x forward, y right (left side = negative y), z up. Outward face normal = `-cross(p1-p0, p2-p0)`. The game hides back faces.
+- Texture row = the raw `v` of the dumped meshes. Older notes that say `1 - v` are about the OBJ pipeline.
+- Paint is the slot `Body_01` (or `Body`, `Body_0`, per car). Lamps need exactly one live slot per lamp name.
+- The stock `Body` mesh is always drawn. Kits are separate parts on top of it.
+
+## Rules
+- Write only inside the job's `write_paths`. Never open or stop the game, install, upload, publish or delete.
+- Never print the game's archive key, and never put game files, models, paks or server details in this public repository.
+- Report facts with ids and numbers. Say "not checked: reason" when a step did not run. If a step is unclear, stop and say so.

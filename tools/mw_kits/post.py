@@ -28,7 +28,7 @@ for s in(1,-1):
     S=BT[(BT[:,:,1].mean(1)*s>60)];Sf=fn(S);sd=q[:,1]*s>0
     # 1. sill shelf at the front corner: raised over the stock shelf, running out to the kit's own outer edge
     led=paint&(f[:,2]>.6)&(P[:,:,0].min(1)>40)&(P[:,:,0].max(1)<84)&(P[:,:,2].min(1)>7.5)&(P[:,:,2].max(1)<13.5)&(P[:,:,1].mean(1)*s>76);v=np.unique(iv[led])
-    top=S[(Sf[:,2]>.5)&(S[:,:,2].min(1)>7)&(S[:,:,2].max(1)<14)&(S[:,:,0].max(1)>38)];zs=height(0,1,2,top,q[v][:,:2]);lf=np.where(np.isfinite(zs),np.maximum(zs+.12-q[v,2],0),0);lf=np.where(np.isfinite(zs),np.array([lf[(abs(q[v,:2]-p[:2])<.6).all(1)].max() for p in q[v]]) if len(v) else lf,0)
+    top=S[(Sf[:,2]>.5)&(S[:,:,2].min(1)>7)&(S[:,:,2].max(1)<14)&(S[:,:,0].max(1)>38)];zs=height(0,1,2,top,q[v][:,:2]);lf=np.where(np.isfinite(zs),np.maximum(zs+.2-q[v,2],0),0);lf=np.where(np.isfinite(zs),np.array([lf[(abs(q[v,:2]-p[:2])<.6).all(1)].max() for p in q[v]]) if len(v) else lf,0)
     y=q[v,1]*s;Lf=lf.copy()
     for i in range(len(v)):      # beyond the stock edge: fall to zero at the kit's edge
         n=abs(q[v,0]-q[v[i],0])<.8;c=n&np.isfinite(zs)
@@ -42,9 +42,16 @@ for s in(1,-1):
     for i in ins:
         n=np.where(abs(q[v,0]-q[i,0])<.9)[0]
         if len(n):n=n[y[n]<y[n].min()+1.5];Q[i,2]+=Lf[n].max()*np.clip((18-q[i,2])/5.5,0,1)*np.clip((76-q[i,0])/3.5,0,1)
+    # the wall beside the shelf stretches up with it, or a crack opens along its foot
+    w=np.where(rg&sd&~st&(q[:,0]>40)&(q[:,0]<84)&(q[:,2]>8)&(q[:,2]<18)&~np.isin(np.arange(len(q)),v))[0]
+    for i in w:
+        dd=np.linalg.norm(q[v]-q[i],axis=1);j=dd.argmin()
+        if dd[j]<5:Q[i,2]+=np.average(Lf,weights=np.exp(-((dd-dd[j])/.4)**2))*(1-dd[j]/5)*np.clip((q[i,0]-71)/2,0,1)
     # 2. everything else on the side: moved sideways to just outside the stock paint
-    k=np.where(rg&sd&(q[:,0]>np.where(q[:,2]<18,-52,-38))&(q[:,0]<81)&(q[:,2]>-5)&(q[:,2]<50))[0];hs=height(0,2,1,S[Sf[:,1]*s>.02]*[1,s,1],Q[k][:,[0,2]]);e=q[k,1]*s-hs;d=.03+.1*np.exp(np.minimum(e-.13,0))+.06*st[k]-e
-    shelf=np.isin(k,v);H=height(0,1,2,S[(Sf[:,2]>.3)&(S[:,:,2].min(1)>7)&(S[:,:,2].max(1)<17)&(S[:,:,0].max(1)>38)],np.stack([q[k,0],0*k+84.5*s],1));g=np.isfinite(hs)&(d>0)&(d<3)&~shelf&~((q[k,0]<-35)&(q[k,2]>12)&(q[k,2]<18)&((e>.02)|~st[k]))&~(Q[k,2]<np.where(q[k,2]>7.5,H,-99)+.05);Q[k[g],1]+=s*d[g];print('pushed',s,g.sum(),'max',d[g].max().round(2),'median',np.median(d[g]).round(2))
+    k=np.where(rg&sd&(q[:,0]>np.where(q[:,2]<18,-52,np.where((q[:,2]>41)&(q[:,2]<53),-41,-38)))&(q[:,0]<81)&(q[:,2]>-5)&(q[:,2]<50))[0];hs=height(0,2,1,S[Sf[:,1]*s>.02]*[1,s,1],Q[k][:,[0,2]]);e=q[k,1]*s-hs;d=.03+.1*np.exp(np.minimum(e-.13,0))+.06*st[k]-e
+    shelf=np.isin(k,v);H=height(0,1,2,S[(Sf[:,2]>.3)&(S[:,:,2].min(1)>7)&(S[:,:,2].max(1)<17)&(S[:,:,0].max(1)>38)],np.stack([q[k,0],0*k+84.5*s],1));g=np.isfinite(hs)&(d>0)&(d<3)&~shelf&~((q[k,0]<-35)&(q[k,2]>12)&(q[k,2]<18)&((e>.02)|~st[k]))&~(Q[k,2]<np.where(q[k,2]>7.5,H,-99)+.05);o=np.where((q[k,0]<-6)&(q[k,2]>35)&(q[k,2]<53))[0];need=np.where(g[o],d[o],0)      # door panel: gentle slope round every push, decals go along
+    src=np.where(need>0)[0];d[o]=np.array([max(0,(need[src]-.12*np.linalg.norm(q[k[o[src]]][:,[0,2]]-p[[0,2]],axis=1)).max()) for p in q[k[o]]]) if len(src) else 0;d[o]*=np.clip((q[k[o],0]+41)/2.4,0,1);g[o]=d[o]>0.002
+    Q[k[g],1]+=s*d[g];print('pushed',s,g.sum(),'max',d[g].max().round(2),'median',np.median(d[g]).round(2))
 for s in(1,-1):      # door-gap strips below the hollow lie on top of the paint, as in the kit
     sk_=P[(~strip)&paint&reg&(P[:,:,1].mean(1)*s>60)];T=np.concatenate([Q[iv[(~strip)&paint&reg&(P[:,:,1].mean(1)*s>60)]],BT[BT[:,:,1].mean(1)*s>60]]);T=T[(fn(T)[:,1]*s>.1)&(T[:,:,2].min(1)<25)&(T[:,:,2].max(1)>9)]
     st=np.zeros(len(q),bool);st[np.unique(iv[strip&reg])]=True;k=np.where(st&(q[:,1]*s>0)&(Q[:,2]>9)&(Q[:,2]<24)&(q[:,0]>-60)&(q[:,0]<81))[0];o=height(0,2,1,T*[1,s,1],Q[k][:,[0,2]])+.16-Q[k,1]*s;g=np.isfinite(o)&(o>0)&(o<.9)&(q[k,0]>-35);Q[k[g],1]+=s*o[g];print('strip points laid on top',g.sum())

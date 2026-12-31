@@ -982,8 +982,23 @@ UE4SS f58e8f84 leaves function parameters past 0x200 bytes uninitialised: Server
 - Shelves go up (z), side walls go out (y). Fade each lift to zero at the kit's own edge, or it tears.
 - Keep the layer order: add a small extra offset that depends on the original depth (strip > paint > stock). Clamping everything to one offset makes layers flicker.
 - Do not move roofs/undersides of a groove; run the wall under them up behind the lip instead.
+- When a shelf is lifted, stretch the wall beside it up with it, or a black crack opens along its foot. Lift decals on a pushed panel together with the panel, and end every push in a slope, or nicks show at its edge.
+- Render the inner corners (shelf end by the wheel arch, decal edges, both sides) close up. Dotty's ray table pointed at these; the wide views hid them.
 - Skip steep lips and curves whose foot is behind the stock paint: pushing them folds faces over (black and white dashes). Check with dot(face normal, vertex normal) < 0.3.
 - Teeth with an even spacing = missing kit triangles: look for a "hidden behind stock" drop rule before moving points.
 - Split only what moves and keep untouched triangles whole (532k -> 189k triangles).
 - Use the same render mode for before and after (RAW=1 METAL=1 on both), or shadow noise looks like damage.
 - Dotty builds ragged covers when it has to design the fix; give it measurements and audits, keep the shape work here.
+
+## MW kits: whole shell in the bumper parts (Viper, 2026-12-30: use this for the next MW car with kits)
+- Don't cut kits around a stock shell left in Body: it always pokes through. Take the outer shell out of Body; each FrontBumper part (KIT00 too) holds its kit's complete source shell in front of a cut plane, each RearBumper part the rest; skirts repeat the kit's own sill faces. Both bumper slots are always fitted, so stock cars stay whole. Mixing kits front/rear gives a step at the cut. Scripts: ps2motortown/tools/mw_kits/viper/ (build_all.py, cabin.py, make.sh, pack.py).
+- Then check the cabin against EVERY kit skin (poke.py): sill covers fitted 2 mm under the stock skin show as black slots on slimmer kits.
+- GeometryScript copy_mesh_to_static_mesh: set enable_recompute_tangents, else vertices never merge and the cooked mesh doubles in size.
+- Wheel centring: fit circles to the arch edges, then add the ~2.5 cm the game moves the hubs back (measured on the Viper); check that the wheelbase equals the real car's.
+- High idle: engine IdleThrottle. Idle settles where IdleThrottle x MaxTorque x curve(idle) balances FrictionCoulomb; the BMW M8 (.00021, 1052 Nm, 500000) idles just under 1000 rpm. Never edit a More Tuning asset: clone it under the car's name.
+- **Black sawtooth triangles inside a rim (MW R34, 2026-12-30):** the tyre's inner lining and the rim barrel share one surface. Remove both, add one clean barrel in the rim slot (`tools/mw_kits/skyline/wheel.py`). When the user circles a wheel, zoom into the screenshot first; don't assume brakes or position.
+- **MW kit panels share UV0 with the stock body:** move the stock faces to the kit's points (`skyline/kit5.py`) instead of patching the lifted leftovers; missing kit faces show as black triangles.
+- **Front bumper lamps in TailLight light up with the brakes:** check every kit's front bumper; TailLight at x > 0 is always wrong. Keep one live slot per lamp name.
+- **Idle:** rpm falls with IdleThrottle but the engine stalls below a limit (V10: .0004 = 1042 rpm, .00015 stalls). Check which engine the tested car really has (owned cars keep the old one).
+- **Brake discs belong on the wheel mesh, not the Body** (MW R34, `skyline/disc.py`): a disc on the Body never lines up once the suspension settles (the rear wheel rests ~4 cm off its mount) and shows as dark triangles. Calipers stay on the Body. Rims swapped at the garage then have no disc.
+- **Double / broken door lines (R34, 2026-12-31):** first look for door-FRAME panels (separate Body paint piece) standing out through the skin; push them .6 cm behind it (`tools/mw_kits/skyline/door.py`). Never hide a bad seam with `panel_normal_boxes` flat normals: the real gap fades out and the panel smudges. Kit panels copied from the stock skin need the same normals (`kitnorm.py`).

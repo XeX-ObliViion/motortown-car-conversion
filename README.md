@@ -14,6 +14,8 @@ Cars converted from EA games are for personal use; don't publish them.
 | `skill/motortown-custom-cars/` | The Claude Code skill (copy to `%USERPROFILE%\.claude\skills\`). It is the full how-to and the list of every fix found so far. |
 | `skill/dotty-queue/` | Skill for handing side jobs (audits, checks) to a second AI assistant through a local file queue. |
 | `memories/` | The working rules and lessons learned per car, as Claude Code memory files. Start with `memories/README.md`. |
+| `DOTTY.md` | Start page for the second AI assistant: where to look and the facts every job needs. |
+| `docs/game_update/` | The steps and scripts used when the game gets a new build. |
 | `tools/` | Python/shell pipeline: `ps_to_mt.py` (mesh conversion), `make_mt_assets.py` (blueprints, vehicle and part tables), `add_mw_parts.py`, `pack_car.py` / `pack_common.py`, renderers, rims, wings, liveries, `ue_build.sh`. |
 | `ue_scripts/` | Unreal Editor Python scripts run by `ue_build.sh` (`build_car.py`, `fix_rim_parents.py`, `import_sounds.py`). |
 | `cars/` | One spec per car (`350z.json` is the template) and per-car helper scripts. |
@@ -36,6 +38,12 @@ Cars converted from EA games are for personal use; don't publish them.
 
 Paths in the scripts and the skill are the original author's (`C:\Users\noust\...`, `D:\SteamLibrary\...`);
 change them to yours, or let Claude Code adapt them while it follows the skill.
+
+## What's new (2026-12-31)
+- **R34 kit and body fixes** (`tools/mw_kits/skyline/`): kit side panels made from the stock faces, clean door gaps, one rim barrel instead of overlapping ones, lamps on the right signals, brake discs on the wheel meshes.
+- **Viper kits** (`tools/mw_kits/viper/`): the whole outer shell lives in the bumper parts, so no stock paint pokes through; `idle/` holds the engine idle tools.
+- **Game updates:** `docs/game_update/` has the full procedure with the lab-copy and local server tests.
+- **`DOTTY.md`:** start page for handing jobs to a second assistant.
 
 ## What's new (2026-12-30)
 - **Seamless body kits** (`tools/mw_kits/`, see its README): lay a Most Wanted kit over Motor Town's always-visible stock body without torn edges, z-fighting or stock paint poking through. Used for the Diablo SV and Clio V6 kits. Includes slice, ray-pick and stock-in-front checkers.
