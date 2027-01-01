@@ -1059,3 +1059,12 @@ When assessing trim breakthrough, compare the entire visible trim patch over ext
 The small honeycomb triangles high on both front fenders are real vents of the kit (user, 2027-01-01), like the long vents below them. Never paint them. They were painted over once by mistake and restored.
 Before removing an odd detail a user circles, look at the original kit: if it is in the source and mirrored on the other side, it is a kit feature. Tell the user that and ask before changing it.
 Independent check when Dotty built the part and cannot be reset: a lead session that did not build it can do it. Blender shows dark door patches where a lining lies on the paint; cast culled side rays against the original shell to settle it.
+
+## MW M3 GTR (whole shell, Rework IV source)
+Scripts and steps: `tools/mw_kits/m3gtr/README.md`.
+- If the Remaster file lacks the kits, try the Rework IV file of the same car; match the installed panels to decide (M3 GTR: Rework IV, within .05 cm).
+- Cars with a mandatory Fender slot: whole-shell bumpers carry the fenders, so each fender mesh becomes one hidden triangle.
+- Look at every atlas the old build mapped to Bottom. Grilles, fog lamps, mesh and exhaust tips may be hidden in it.
+- Compare left and right by culled rays (`sides.py`). A difference can be a real part (Kit 4 scoop) or a slip in the source (Kit 1 arch notch). Call it a slip only if the other side is clean AND the rest equals the stock panel; tell the user what was changed.
+- Bright slits at door corners = flat-shaded door-gap strips. Copy the normals of the paint under those that lean more than 10 degrees (`shade.py`).
+- Blender: pass an absolute output folder, a relative one is resolved against the drive root.
