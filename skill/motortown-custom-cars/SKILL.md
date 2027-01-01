@@ -1057,3 +1057,4 @@ When assessing trim breakthrough, compare the entire visible trim patch over ext
 
 ## Elise Kit 3 fender
 The upper left grille triangle and lower vent use the same material. Select the upper island by connectivity and position, never by material alone. In the v2 front bumper dump only faces 22–24 and 34–37 need Body paint. Preserve the lower vent and opposite side. Check from the rear quarter because a front view can hide the patch.
+Check the opposite side for a mirrored twin before finishing and ask the user about it: here right-side faces 4-6 and 16-19 are the same triangle. If Dotty built the part and cannot be reset, a lead session that did not build it can do the independent check. Blender shows dark door patches where a lining lies on the paint; cast culled side rays against the original shell to settle it.
