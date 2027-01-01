@@ -1,6 +1,6 @@
 # BMW M3 GTR (MW_M3GTR), stock + Kits 1-6, whole shell per kit
 
-Status 2027-01-01: kits look good in game, final sign-off by the user pending.
+Status 2027-01-01: complete, signed off in game by the user.
 
 Code only. Run from a work folder of your own; the paths inside are examples.
 
