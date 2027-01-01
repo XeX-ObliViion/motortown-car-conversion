@@ -1054,3 +1054,6 @@ Testing only triangles with all three vertices inside the old stock cut misses 4
 
 ## Elise intake visibility
 When assessing trim breakthrough, compare the entire visible trim patch over exterior paint in matched before and after views. Counting only the original triangle IDs can report improvement when adjacent lining takes their place. The six initial Elise contacts are all on negative Y, including B22965. Group coincident corners across reversed lining and painted faces before testing movement. Use lateral clearance at the same X and Z, since oblique view depth overstates the required lateral movement.
+
+## Elise Kit 3 fender
+The upper left grille triangle and lower vent use the same material. Select the upper island by connectivity and position, never by material alone. In the v2 front bumper dump only faces 22–24 and 34–37 need Body paint. Preserve the lower vent and opposite side. Check from the rear quarter because a front view can hide the patch.
