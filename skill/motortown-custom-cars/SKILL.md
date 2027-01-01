@@ -1055,6 +1055,7 @@ Testing only triangles with all three vertices inside the old stock cut misses 4
 ## Elise intake visibility
 When assessing trim breakthrough, compare the entire visible trim patch over exterior paint in matched before and after views. Counting only the original triangle IDs can report improvement when adjacent lining takes their place. The six initial Elise contacts are all on negative Y, including B22965. Group coincident corners across reversed lining and painted faces before testing movement. Use lateral clearance at the same X and Z, since oblique view depth overstates the required lateral movement.
 
-## Elise Kit 3 fender
-The upper left grille triangle and lower vent use the same material. Select the upper island by connectivity and position, never by material alone. In the v2 front bumper dump only faces 22–24 and 34–37 need Body paint. Preserve the lower vent and opposite side. Check from the rear quarter because a front view can hide the patch.
-Check the opposite side for a mirrored twin before finishing and ask the user about it: here right-side faces 4-6 and 16-19 are the same triangle. If Dotty built the part and cannot be reset, a lead session that did not build it can do the independent check. Blender shows dark door patches where a lining lies on the paint; cast culled side rays against the original shell to settle it.
+## Elise Kit 3 fender vents
+The small honeycomb triangles high on both front fenders are real vents of the kit (user, 2027-01-01), like the long vents below them. Never paint them. They were painted over once by mistake and restored.
+Before removing an odd detail a user circles, look at the original kit: if it is in the source and mirrored on the other side, it is a kit feature. Tell the user that and ask before changing it.
+Independent check when Dotty built the part and cannot be reset: a lead session that did not build it can do it. Blender shows dark door patches where a lining lies on the paint; cast culled side rays against the original shell to settle it.
