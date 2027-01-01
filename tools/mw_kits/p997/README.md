@@ -53,3 +53,9 @@ Line numbers refer to the 997 files. The Viper folder lacks prep.py, so the prep
 - `python vis.py DIR KIT` counts cabin and lining visible from outside; every kit should match stock.
 
 Line numbers above are from the first 997 version (2026-12-31); later additions shift them by up to 8 lines.
+
+## Wider rear wheels (`wheel/`)
+1. `../wfit.py`: room under the fender per kit. `pose.py`: hub height from a screenshot.
+2. `dumpw.py` dumps the shipped wheel; widen it from its outer face (y' = face + (y - face) * k, divide normal y by k); `stage.py` duplicates the asset and stores the new mesh; cook.
+3. `tables.py`: part row, vehicle row, blueprint rear track, with read-back. `mapscan.py` then `deal.py`: showroom car. The name index in `deal.py` is for build 27713750; rerun `mapscan.py` after a game update.
+4. `pack.py`: three paks, asserts nothing else changed, keeps the old ones in `before/`.
