@@ -1032,6 +1032,8 @@ UE4SS f58e8f84 leaves function parameters past 0x200 bytes uninitialised: Server
 - Run a kit-against-stock diff first (`tools/mw_kits/p993/diffk.py`): some kits equal stock or change only one bumper.
 - Assign slots by the texel colour under each face (`p993/mapq.py`, `snap.py`): a badge sheet can hold the black seals, panel gaps and wheel wells; amber lamp texels = turn signal.
 - Check that every garage row's mesh exists in the pak (993 Kit 2 skirt row had none).
+- Every signal face must be seen from outside: lamp covers render solid, so amber behind a clear lens never shows (`p993/lip.py` ray test, `amber.py` fix).
+- Axle x = middle of the arch opening at several heights (`p993/lip.py`), checked front and rear on every car.
 
 ## Server build of a patched car (2027-01-01, no full rebuild)
 1. Cook the same Unreal project with `-targetplatform=WindowsServer` and WITHOUT `-unversioned`. Start from the live server pak and replace only the meshes that changed in the client pak. Check versioned flag, material slots, collision and sockets against the live file.

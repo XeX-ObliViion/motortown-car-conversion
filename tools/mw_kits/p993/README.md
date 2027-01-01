@@ -14,3 +14,5 @@ Lessons
 - **Classify lamps by texel colour.** Amber texels = turn signal. A box that fits the stock bumper misses the lamps of other kits.
 - **Compare the garage rows with the meshes in the pak.** A kit without its own sill got a side skirt row but no mesh.
 - Faces "missing" round the door mirrors are the source's mirror glass, replaced by the working mirrors.
+- **A signal behind a clear lens is invisible.** The game draws lamp covers solid. Shoot rays from the front, 45 degrees and the side at every signal face; if a lamp face blocks them, give the cover faces over the amber the signal slot and the amber art (`amber.py`).
+- **Measure the arch opening, not only the lip top.** Take the paint edges before and behind the axle at several heights (`lip.py`); their middle is the axle x. Here the rear axle stood 3.2 cm too far forward (`axle.py` moves it in the blueprint).
