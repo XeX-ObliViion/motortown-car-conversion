@@ -29,4 +29,4 @@ Read this before any Motor Town job, then use the parts the job names. The job t
 ## Before judging a kit render (Cayman S, 2027-01-01)
 - A whole panel missing in a render is not proof that it is missing in the car. Count the paint faces there first. Linings lying exactly on the paint make the Blender render see through it: leave opposite-facing non-paint faces within 0.3 cm out of a render-only copy.
 - Paint and glass slot names differ per car (`Body_01`/`Window` or `Body`/`Windows`): set them in the render script, or paint renders black.
-- Find the source of EVERY kit, not just stock. The Cayman's stock body and Kit 2 match the Rework IV KIT00 and KIT02, Kit 3 mostly matches Rework KIT04, and Kits 1, 4 and 5 match none of them.
+- Find the source of EVERY kit, not just stock. The Cayman's stock body and Kit 2 match the Rework IV KIT00 and KIT02, Kit 3 mostly matches Rework KIT04. Against the Remaster Edition file, ALL its kits match (KIT00-05, 91-96% of points at offset 0; the rest are cut edges). Try both games' files before saying a kit has no source.

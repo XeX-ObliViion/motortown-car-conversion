@@ -1016,6 +1016,11 @@ UE4SS f58e8f84 leaves function parameters past 0x200 bytes uninitialised: Server
 - **Kit source check (C6, 2026-12-31):** before rebuilding kits, match shipped vertices against every GEOMETRY.BIN version of the car (must be 1.00); some files are unpacked and part names may carry a stray leading letter. Steps: car-kit repo `tools/mw_kits/p997/README.md`. 997 kits + wide rear wheels confirmed in game 2026-12-31.
 - **Seam strips (C6):** MW shells draw panel seams as thin DOORLINE strips over the skin; in body paint they become spikes at the arch and bars across vents. `tools/mw_kits/c6/trim.py` removes them where paint lies within 1 cm behind.
 
+### 350Z, 2027-01-01: two additions to the whole-shell method
+- Cars with separate door meshes: stock door paint sticks through the kits. Door paint goes into the bumper shells, glass and mirror housings into Body, and Door_L/R keep one hidden triangle (the doors no longer swing).
+- Compare the new pak's size with the installed one. Dumps read the SOURCE model; a car with `reduce` in its spec ships a smaller render mesh. Take the cabin from RENDER_DATA (`tools/mw_kits/z350/dumpr.py`) or the cabin comes back in full detail.
+- Left/RightSignalLight use different materials front (`_F`) and rear (`_R`): pick by bumper half.
+
 ## Before judging a kit render (Cayman S, 2027-01-01)
 - A whole panel missing in a render is not proof that it is missing in the car. Count the paint faces there first. Linings lying exactly on the paint make the Blender render see through it: leave opposite-facing non-paint faces within 0.3 cm out of a render-only copy.
 - Paint and glass slot names differ per car (`Body_01`/`Window` or `Body`/`Windows`): set them in the render script, or paint renders black.
