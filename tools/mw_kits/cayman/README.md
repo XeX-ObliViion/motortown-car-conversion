@@ -1,6 +1,6 @@
 # Most Wanted Cayman S: whole shell per kit, kit art restored
 
-Same method as `../z350/`. Status 2027-01-01: installed on the PC, not yet confirmed in game.
+Same method as `../z350/`. Status 2027-01-01: complete, confirmed in game by the user.
 
 1. `snap.py`, then `snap2.py`: each kit's complete shell with its final game slot. Slots come from the spec's texture table by texture hash, no voting. `snap2.py` adds the three kit textures the port had as flat black.
 2. `common.py` + `build.py` (by Dotty): stock shell out of Body, kit shells into the bumpers, cut at x -10, skirts repeat the sill faces.
