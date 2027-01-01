@@ -1051,3 +1051,6 @@ RX7FC KIT05 shares all 2123 rear paint faces behind x=-100 cm with KIT00. KIT03 
 
 ## MW_ELISE shell boundary check
 Testing only triangles with all three vertices inside the old stock cut misses 49 same-facing shell matches. Also check retained faces with centroids in X [-135.5, 128.8] cm and vertices crossing the cut. Require the same material slot, cyclic vertex correspondence within 0.001 cm and outward normal dot above 0.97 against KIT00. The initial Elise pass left 32 Body, 11 Bottom, 4 MISC and 2 BADGING matches. Check the counts against the actual inputs before removal. Preserve opposing lining and cabin faces.
+
+## Elise intake visibility
+When assessing trim breakthrough, compare the entire visible trim patch over exterior paint in matched before and after views. Counting only the original triangle IDs can report improvement when adjacent lining takes their place. The six initial Elise contacts are all on negative Y, including B22965. Group coincident corners across reversed lining and painted faces before testing movement. Use lateral clearance at the same X and Z, since oblique view depth overstates the required lateral movement.
