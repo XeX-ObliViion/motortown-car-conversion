@@ -1029,6 +1029,9 @@ UE4SS f58e8f84 leaves function parameters past 0x200 bytes uninitialised: Server
 - Decode every texture the kits use (`tools/mw_kits/cayman/tex.py`): a hash missing from the spec's table became flat black (side markers, grille mesh).
 - A badge sheet is a cut-out: give its material M_TexMasked, or it draws black boxes round door handles.
 - Cabin poke test: count only faces that are outside the kit but not outside stock (`tools/mw_kits/cayman/poke2.py`).
+- Run a kit-against-stock diff first (`tools/mw_kits/p993/diffk.py`): some kits equal stock or change only one bumper.
+- Assign slots by the texel colour under each face (`p993/mapq.py`, `snap.py`): a badge sheet can hold the black seals, panel gaps and wheel wells; amber lamp texels = turn signal.
+- Check that every garage row's mesh exists in the pak (993 Kit 2 skirt row had none).
 
 ## Server build of a patched car (2027-01-01, no full rebuild)
 1. Cook the same Unreal project with `-targetplatform=WindowsServer` and WITHOUT `-unversioned`. Start from the live server pak and replace only the meshes that changed in the client pak. Check versioned flag, material slots, collision and sockets against the live file.
