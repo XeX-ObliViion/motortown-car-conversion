@@ -59,3 +59,10 @@ Line numbers above are from the first 997 version (2026-12-31); later additions 
 2. `dumpw.py` dumps the shipped wheel; widen it from its outer face (y' = face + (y - face) * k, divide normal y by k); `stage.py` duplicates the asset and stores the new mesh; cook.
 3. `tables.py`: part row, vehicle row, blueprint rear track, with read-back. `mapscan.py` then `deal.py`: showroom car. The name index in `deal.py` is for build 27713750; rerun `mapscan.py` after a game update.
 4. `pack.py`: three paks, asserts nothing else changed, keeps the old ones in `before/`.
+
+Confirmed in the game by the user on 2026-12-31 (kits and rear wheels).
+
+## Before the next car: find the right source file
+- The disc holds several versions of a car. Test which one the shipped panels came from: the share of shipped vertices that are also vertices of each candidate shell must be 1.00 (C6: the Rework file, not the Remaster).
+- Some `GEOMETRY.BIN` files are not packed (no `JDLZ` mark): read them as they are. Part names may have a stray letter in front.
+- Saw teeth round the arches, doubled lips and stepped skirts in the game all mean the stock panel is still in `Body` under the kit.
