@@ -1041,3 +1041,6 @@ UE4SS f58e8f84 leaves function parameters past 0x200 bytes uninitialised: Server
 3. Engine assets in PS_Common are the same file on both sides. Lamp materials are client only. Pack the map pak with Zlib.
 4. Test on a local server: rows exist, meshes load, each changed car spawns.
 5. The server pak may leave out the client's large texture files (.ubulk): compare its file list with the live pak plus the changed files, not with the client pak. New material and texture assets need the server cook too.
+
+## Most Wanted RX-7 FC kit preparation
+The Remaster RX7FC KIT00 through KIT05 body meshes carry the front lights. The FC uses separate F and P lamp materials under the same left and right slot names. Preserve each (slot, material path) pair and the existing lamp geometry when splitting the shells. Exclude both lamp textures 0x841740e6 and 0xddcdaa3f from the replacement shell to avoid a second layer. The installed front lamp triangle totals are 280, 190, 120, 172, 280 and 100. Kit 5 has 11 signals per side, including two per side on the first texture. Keep the pop-up lids and pod separate. These are mesh checks. In-game operation still needs a test.
