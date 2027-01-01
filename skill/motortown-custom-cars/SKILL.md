@@ -1017,7 +1017,7 @@ UE4SS f58e8f84 leaves function parameters past 0x200 bytes uninitialised: Server
 - **Seam strips (C6):** MW shells draw panel seams as thin DOORLINE strips over the skin; in body paint they become spikes at the arch and bars across vents. `tools/mw_kits/c6/trim.py` removes them where paint lies within 1 cm behind.
 
 ### 350Z, 2027-01-01: two additions to the whole-shell method
-- Cars with separate door meshes: stock door paint sticks through the kits. Door paint goes into the bumper shells, glass and mirror housings into Body, and Door_L/R keep one hidden triangle (the doors no longer swing).
+- Cars with separate door meshes: stock door paint sticks through the kits. Door paint goes into the bumper shells, glass and mirror housings into Body, and Door_L/R keep one hidden triangle (the doors no longer swing). **The door component must keep collision or nobody can get in** (350Z, user 2027-01-01): a box over the door (138x35x88 cm, outer side past the widest kit), `CollisionEnabled=QueryOnly`, trace flag UseSimpleAsComplex, hidden triangle at the box centre. Before installing any car whose door meshes changed, check the cooked Door has BoxElems (`tools/mw_kits/z350/stage.py`).
 - Compare the new pak's size with the installed one. Dumps read the SOURCE model; a car with `reduce` in its spec ships a smaller render mesh. Take the cabin from RENDER_DATA (`tools/mw_kits/z350/dumpr.py`) or the cabin comes back in full detail.
 - Left/RightSignalLight use different materials front (`_F`) and rear (`_R`): pick by bumper half.
 
