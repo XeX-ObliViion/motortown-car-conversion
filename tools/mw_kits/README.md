@@ -13,3 +13,6 @@ Not a one-click tool: car names, slot map and the per-kit blocks in build.py are
 
 ## Stock body in front of the kit over a large area (Clio Kit 1)
 `variants.py` turns build.py into the Kit 1 build (bD.py), then `post.py IN OUT` moves the kit's own faces just over the stock paint. `run_kit1.sh TAG` = build + move + renders. `sec.py out.png x,x,.. folder` draws slices (red stock, green original kit, blue result): look at these before choosing a method. Numbers in post.py are Clio boxes.
+
+## Before installing: check for overrides
+List every pak in the game folder that holds files of the same car. An older override with a higher priority number wins silently, and the game then shows old kit parts on the new body (M3 GTR: missing doors).

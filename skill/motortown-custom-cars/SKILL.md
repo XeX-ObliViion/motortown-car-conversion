@@ -1063,7 +1063,8 @@ Independent check when Dotty built the part and cannot be reset: a lead session 
 ## MW M3 GTR (whole shell, Rework IV source)
 Scripts and steps: `tools/mw_kits/m3gtr/README.md`.
 - If the Remaster file lacks the kits, try the Rework IV file of the same car; match the installed panels to decide (M3 GTR: Rework IV, within .05 cm).
-- Cars with a mandatory Fender slot: whole-shell bumpers carry the fenders, so each fender mesh becomes one hidden triangle.
+- **No separate fender option on a MW car (user, 2027-01-01).** The bumper halves carry the fenders and the skirt repeats the sill. If an old build already has Fender rows, leave the rows and make each fender mesh one hidden triangle (user kept them on the M3 GTR).
+- **Before installing, list every pak in the game folder that holds files of the same car** (`repak list`). An old override (`zzKitFix_*_50_P`) loads over the car pak: the M3 showed October bumpers on the new body, with no door. Mods are switched on and off in the game's own mod screen (state: `CustomPak.ini`, `UserEnabled`), so check that state too: a file in the folder may be off.
 - Look at every atlas the old build mapped to Bottom. Grilles, fog lamps, mesh and exhaust tips may be hidden in it.
 - Compare left and right by culled rays (`sides.py`). A difference can be a real part (Kit 4 scoop) or a slip in the source (Kit 1 arch notch). Call it a slip only if the other side is clean AND the rest equals the stock panel; tell the user what was changed.
 - Bright slits at door corners = flat-shaded door-gap strips. Copy the normals of the paint under those that lean more than 10 degrees (`shade.py`).
