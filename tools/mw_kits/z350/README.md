@@ -1,6 +1,6 @@
 # Most Wanted 350Z: whole shell per kit, separate doors
 
-Same method as `../c6/`, but simpler. Status 2027-01-01: installed on the PC, buddy check and in-game look pending.
+Same method as `../c6/`, but simpler. Status 2027-01-01: complete, confirmed in game by the user.
 
 1. `match.py GEOMETRY.BIN 'KIT0._BODY_A$'`: share of installed kit vertices found in each source shell. Bumpers must be 1.00; skirts are a little lower because we lifted their edges. A packed file (JDLZ blocks) must go through `mwgeo.unpacked` first. Delete `K/geo_unpacked.bin` when changing source files: it is a cache.
 2. `snap.py`: writes each shell with its FINAL game slot, voted from the installed meshes. Source materials are only numbered here (m0, m1, ...) and the numbers differ per kit. Groups with no match take the slot of the same group on stock.
