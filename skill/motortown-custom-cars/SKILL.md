@@ -1040,3 +1040,4 @@ UE4SS f58e8f84 leaves function parameters past 0x200 bytes uninitialised: Server
 2. Blueprints and tables: never copy client files. Apply the client's old -> new value changes to the live server file. Server rows leave out default fields, so match fields by name. `fromjson` writes nothing (no error) when a new name is missing from NameMap, soft paths (PackageName/AssetName) included.
 3. Engine assets in PS_Common are the same file on both sides. Lamp materials are client only. Pack the map pak with Zlib.
 4. Test on a local server: rows exist, meshes load, each changed car spawns.
+5. The server pak may leave out the client's large texture files (.ubulk): compare its file list with the live pak plus the changed files, not with the client pak. New material and texture assets need the server cook too.
