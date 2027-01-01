@@ -1,0 +1,3 @@
+# shot.sh TAG views mesh...
+T=$1;V=$2;shift 2;cd ~/mt-work/p997_1231;O=$(cygpath -m $PWD);A=();for m in "$@";do A+=("$O/$m.json");done
+VIEWS=$V ~/mt-work/diablo_kits_1220/blender_tool/blender-4.5.17-windows-x64/blender.exe -b -P $O/rc.py -- $O/out $T "${A[@]}" 2>&1 | grep -i -E "error|traceback|line" | head -5

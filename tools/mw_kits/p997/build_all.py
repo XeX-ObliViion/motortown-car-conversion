@@ -96,6 +96,9 @@ for k in KS:
     M,T,U,N=Sh[k];s=slots[k];g=(np.linalg.norm(norm_of(T),axis=1)>1e-4)
     if k=='KIT00':g&=~R
     T,U,N,s=T[g],U[g],N[g],s[g]
+    if k in('KIT01','KIT02'):   # the source game gives these two no cowl strip under the windscreen: use the stock one
+        c0=T0.mean(1);w=(slots['KIT00']=='Tex_997TT_MISC')&(c0[:,0]>55)&(c0[:,2]>67)&~on(T0,slots['KIT00'],T,s,.05);print(k,'stock cowl faces',w.sum(),T0[w].reshape(-1,3).min(0).round(1),T0[w].reshape(-1,3).max(0).round(1))
+        T,U,N,s=(np.concatenate([a,b]) for a,b in zip((T,U,N,s),(T0[w],U0[w],N0[w],slots['KIT00'][w])))
     if k in('KIT02','KIT03','KIT04'):   # their front arch back wall sits behind the cabin's footwell corner: add the stock black wall in front of it
         c0=T0.mean(1);w=(slots['KIT00']=='Bottom')&(fn(T0)[:,0]>.4)&(c0[:,0]>70)&(c0[:,0]<96)&(c0[:,2]<50)&~on(T0,slots['KIT00'],T,s,.05);print(k,'stock arch wall faces',w.sum(),T0[w].reshape(-1,3).min(0).round(1),T0[w].reshape(-1,3).max(0).round(1))
         T,U,N,s=(np.concatenate([a,b]) for a,b in zip((T,U,N,s),(T0[w],U0[w],N0[w],slots['KIT00'][w])))
@@ -109,6 +112,8 @@ for k in KS:
         T,U,N,s=T0k,U0k,N0k,s0k;c=T.mean(1);z=(c[:,0]>-90)&(c[:,0]<89)&(c[:,2]<24)&~on(T,s,T0,slots['KIT00'],.05);out('Aero_SideSkirt_'+k,T[z],U[z],N[z],s[z])
 dd,_=dist(BQ.mean(1),T0);left=~drop&(bs=='Body')&(dd<.1);print('stock scraps left in Body removed',left.sum());drop|=left
 z2=(bs=='Tex_AC997_BLACK')&~drop&(abs(BQ[:,:,1]).min(1)>79.5)&(BQ[:,:,2].max(1)<65);print('stock scoop lining scraps removed',z2.sum(),BQ[z2].reshape(-1,3).min(0).round(1),BQ[z2].reshape(-1,3).max(0).round(1));drop|=z2
+# seat-side panel reaches up to 2 cm through the rear arch's inner wall (y 51): tuck it behind
+v=np.array([x.startswith('Tex_AC') for x in bs])[:,None]&(BQ[:,:,0]>-95)&(BQ[:,:,0]<-81)&(abs(BQ[:,:,1])>50.4)&(abs(BQ[:,:,1])<56)&(BQ[:,:,2]<50);print('rear arch: cabin corners tucked',v.sum(),'max cm',(abs(BQ[v,1])-50.4).max().round(2));BQ[v,1]=np.sign(BQ[v,1])*50.4
 # mirror backing corner (black) came out through the slimmer doors of KIT03/04: tuck it 4 cm in
 v=(bs=='Tex_AC997_BLACK')[:,None]&(abs(BQ[:,:,0]-59.3)<.3)&(abs(BQ[:,:,1])>78)&(BQ[:,:,2]<67)&(BQ[:,:,2]>65);print('mirror backing corners tucked in',v.sum());BQ[v,1]=np.sign(BQ[v,1])*74.6
 z=~drop;out('Body',BQ[z],BU[z],BN[z],bs[z]);print('Body',len(BQ),'->',z.sum())

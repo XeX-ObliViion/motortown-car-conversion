@@ -1008,3 +1008,4 @@ UE4SS f58e8f84 leaves function parameters past 0x200 bytes uninitialised: Server
   - A kit's arch back wall can sit behind the cabin's footwell corner (black rectangle or shadow in the front arch). Add the stock car's black arch wall to that kit. Do NOT pull cabin faces back: it opened holes in the driver's footwell.
   - Kit bumper lamp strips: a `signal_lamps` box cut them (box top z 32, strips reach 35), so half lit as headlight. Select the whole strip by material and position, left/right by y.
   - Dark specks: `seeblack.py DIR KIT eye target half` lists the first surface seen per ray, `pick.py` lists everything along one ray. A face that faces away is invisible but still casts a shadow.
+  - After moving the shell out of Body run `lost.py` for every kit: the 997's Kits 1 and 2 had no cowl strip of their own under the windscreen (found by Dotty's boundary audit after the first install). `vis.py` = cabin/lining visible from outside, must match stock.
