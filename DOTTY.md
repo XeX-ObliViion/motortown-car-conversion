@@ -8,6 +8,7 @@ Read this before any Motor Town job, then use the parts the job names. The job t
 | How the user wants cars to look and work | `memories/README.md`, then the files it lists |
 | Body kits over the stock body | `tools/mw_kits/README.md`; whole examples in `tools/mw_kits/viper/` and `tools/mw_kits/skyline/` |
 | Next MW car with kits (whole shell per kit) | `tools/mw_kits/p997/README.md` (steps, traps) and `build_all.py`, newest version; `lost.py` / `vis.py` check a build; `seeblack.py` / `pick.py` find what shows through |
+| The newest car done that way (Corvette C6) | `tools/mw_kits/c6/README.md` |
 | Broken door lines, wheels, lamps, brake discs | `tools/mw_kits/skyline/door.py`, `kitnorm.py`, `wheel.py`, `lamps.py`, `disc.py` |
 | Engine idle | `tools/mw_kits/viper/idle/` |
 | A new game build came out | `docs/game_update/README.md`, `tools/game_update/` |

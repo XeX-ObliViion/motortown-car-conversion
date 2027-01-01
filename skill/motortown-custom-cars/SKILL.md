@@ -1014,3 +1014,4 @@ UE4SS f58e8f84 leaves function parameters past 0x200 bytes uninitialised: Server
   - Hub height at rest: fit the camera to a user screenshot (`p997/wheel/pose.py`); the same camera gives a before/after render from the user's angle.
   - A rear-wheel change touches car pak, PS_Common and PS_Dealers together; owned cars keep their old wheel until swapped.
 - **Kit source check (C6, 2026-12-31):** before rebuilding kits, match shipped vertices against every GEOMETRY.BIN version of the car (must be 1.00); some files are unpacked and part names may carry a stray leading letter. Steps: car-kit repo `tools/mw_kits/p997/README.md`. 997 kits + wide rear wheels confirmed in game 2026-12-31.
+- **Seam strips (C6):** MW shells draw panel seams as thin DOORLINE strips over the skin; in body paint they become spikes at the arch and bars across vents. `tools/mw_kits/c6/trim.py` removes them where paint lies within 1 cm behind.
