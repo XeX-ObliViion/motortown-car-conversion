@@ -1,6 +1,6 @@
 # Most Wanted 993 RWB: shared BASE plus a body per kit
 
-Status 2027-01-01: built, see the journal for the install state. Whole-shell method of `../cayman/`, with a source that has a `BASE` part (always shown) and `KIT0k_BODY` parts.
+Status 2027-01-01: complete, confirmed in game by the user. Whole-shell method of `../cayman/`, with a source that has a `BASE` part (always shown) and `KIT0k_BODY` parts.
 
 1. `lst.py <car folder>`: unpacks a JDLZ-packed GEOMETRY.BIN to `K/<car>.bin` and lists the parts. Part names here start with a digit (`993RWB_...`), so the name pattern in `mwgeo.py` must allow that.
 2. `diffk.py`: what each kit really changes against stock. Run this first: Kit 2 is identical to stock, Kits 1, 3 and 4 change only the front bumper, Kit 5 is a wide body with cage and banner.
