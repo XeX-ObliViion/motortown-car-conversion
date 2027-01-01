@@ -25,3 +25,8 @@ Read this before any Motor Town job, then use the parts the job names. The job t
 - Write only inside the job's `write_paths`. Never open or stop the game, install, upload, publish or delete.
 - Never print the game's archive key, and never put game files, models, paks or server details in this public repository.
 - Report facts with ids and numbers. Say "not checked: reason" when a step did not run. If a step is unclear, stop and say so.
+
+## Before judging a kit render (Cayman S, 2027-01-01)
+- A whole panel missing in a render is not proof that it is missing in the car. Count the paint faces there first. Linings lying exactly on the paint make the Blender render see through it: leave opposite-facing non-paint faces within 0.3 cm out of a render-only copy.
+- Paint and glass slot names differ per car (`Body_01`/`Window` or `Body`/`Windows`): set them in the render script, or paint renders black.
+- Find the source of EVERY kit, not just stock. The Cayman's stock body and Kit 2 match the Rework IV KIT00 and KIT02, Kit 3 mostly matches Rework KIT04, and Kits 1, 4 and 5 match none of them.

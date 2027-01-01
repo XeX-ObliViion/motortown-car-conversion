@@ -9,3 +9,8 @@ Same method as `../p997/`. Status 2026-12-31: installed on the PC, not yet confi
 
 A bumper cut off at a flat plane can leave a real hole in the hood (C6 Kit 1, x 158-162). The whole shell closes it.
 Dark patches round the roof in Blender renders come from lining that lies exactly on the paint. Check in the game before changing them.
+
+## Wheels (2027-01-01, car complete)
+Real base C6 widths: front 24.5 cm, rear 28.5 cm (the source wheel is 22.5 all round). `wheels/widen.py` stretches the mesh inward from its outer face, and the half track moves the face to about 1 cm inside the fender (80.2 front, 80.5 rear).
+Rear = new row `MW_CORVETTE_2` with its own meshes (`tables.py`); the showroom car only needs the name number changed on Wheel2/3 (`deal.py`; `mapscan.py` finds the map name index, which differs per car).
+`fit.py` checks the tyre against every kit at ride height and 5 cm up. Ride height must give 0 crossings; compare full bump with the old wheel.
