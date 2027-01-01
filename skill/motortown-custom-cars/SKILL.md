@@ -1024,7 +1024,11 @@ UE4SS f58e8f84 leaves function parameters past 0x200 bytes uninitialised: Server
 ## Before judging a kit render (Cayman S, 2027-01-01)
 - A whole panel missing in a render is not proof that it is missing in the car. Count the paint faces there first. Linings lying exactly on the paint make the Blender render see through it: leave opposite-facing non-paint faces within 0.3 cm out of a render-only copy.
 - Paint and glass slot names differ per car (`Body_01`/`Window` or `Body`/`Windows`): set them in the render script, or paint renders black.
-- Find the source of EVERY kit, not just stock. The Cayman's stock body and Kit 2 match the Rework IV KIT00 and KIT02, Kit 3 mostly matches Rework KIT04, and Kits 1, 4 and 5 match none of them.
+- Find the source of EVERY kit, not just stock. All six Cayman shells match the Remaster add-on (`CARS/CAYMANS`), not the Rework IV files.
+- Dark smudges on an arch lip: render again with `RAW=1` (exact file normals). The renderer otherwise averages the normals of touching faces.
+- Decode every texture the kits use (`tools/mw_kits/cayman/tex.py`): a hash missing from the spec's table became flat black (side markers, grille mesh).
+- A badge sheet is a cut-out: give its material M_TexMasked, or it draws black boxes round door handles.
+- Cabin poke test: count only faces that are outside the kit but not outside stock (`tools/mw_kits/cayman/poke2.py`).
 
 ## Server build of a patched car (2027-01-01, no full rebuild)
 1. Cook the same Unreal project with `-targetplatform=WindowsServer` and WITHOUT `-unversioned`. Start from the live server pak and replace only the meshes that changed in the client pak. Check versioned flag, material slots, collision and sockets against the live file.
