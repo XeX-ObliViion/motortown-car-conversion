@@ -1069,3 +1069,4 @@ Scripts and steps: `tools/mw_kits/m3gtr/README.md`.
 - Compare left and right by culled rays (`sides.py`). A difference can be a real part (Kit 4 scoop) or a slip in the source (Kit 1 arch notch). Call it a slip only if the other side is clean AND the rest equals the stock panel; tell the user what was changed.
 - Bright slits at door corners = flat-shaded door-gap strips. Copy the normals of the paint under those that lean more than 10 degrees (`shade.py`).
 - Blender: pass an absolute output folder, a relative one is resolved against the drive root.
+- **Only the user marks a car done.** "The kits look good" is feedback, not a sign-off. Keep the car open, and do not start the next one, until the user says it is done.
