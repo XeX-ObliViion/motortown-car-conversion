@@ -1083,3 +1083,5 @@ The seal ribbon overlaps the glass by 1 cm. `blender_shell_clamp.py --seal` can 
 ### MW Supra, 2027-01-01: painted door skins of a borrowed cabin
 
 A cabin from another mod can carry its own painted door skins just under the stock doors. With a whole-shell kit they come through slimmer doors as black patches. `tools/mw_kits/supra/seen.py` finds the ones never seen from the seats or outside; drop only those. Black patches on a door are leftovers of the body, not holes in the kit.
+
+**Most Wanted source geometry: y * -1 for positions and normals, never just a winding flip.** Reversed winding is the sign of a mirrored car. Nearly symmetric cars hide it; the exhaust side and the badges show it. Gate before building: about 96 percent of the installed bumper faces, and all badge and lamp faces, must match the source (`tools/mw_kits/supra/README.md`).

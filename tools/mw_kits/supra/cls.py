@@ -2,7 +2,7 @@
 import bpy,json,numpy as np;from mathutils import Vector;from mathutils.bvhtree import BVHTree;from collections import Counter
 j=json.load(open('raw/Body.json'));K=list(j['triangles']);T=np.array([j['triangles'][i][1] for i in K],float);s=np.array([j['materials'][j['triangles'][i][0]][0] for i in K]);U=np.array([j['triangles'][i][2] for i in K],float)
 n=lambda T:(lambda q:q/(np.linalg.norm(q,axis=1)[:,None]+1e-12))(-np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]))
-z=np.load('K/src_KIT00.npz');A=z['T'][:,::-1];M=z['M'];An=n(A);B=np.load('K/base.npz');BT=B['T'][:,::-1]
+z=np.load('K/src_KIT00.npz');A=z['T'];M=z['M'];An=n(A);B=np.load('K/base.npz');BT=B['T']
 bv=lambda T:BVHTree.FromPolygons(T.reshape(-1,3).tolist(),np.arange(len(T)*3).reshape(-1,3).tolist(),all_triangles=True)
 ta,tb=bv(A),bv(BT);N=n(T);W=np.array([[1,0,0],[0,1,0],[0,0,1],[1/3]*3,[.5,.5,0],[0,.5,.5],[.5,0,.5]])
 sel=np.where(~np.char.startswith(s,'Tex_AC')&(s!='Gauges'))[0];out=np.full(len(K),'cabin',object)
@@ -21,4 +21,4 @@ for o in('near','other','lining'):
 np.save('K/cls.npy',out.astype(str))
 i0=[i for i in sel if out[i]=='shell' and s[i]=='Body'][:3]
 for i in i0:
-    c=ta.find_nearest(Vector(T[i].mean(0)))[2];print('RAY uv',T[i].round(1).tolist(),U[i].round(3).tolist(),A[c].round(1).tolist(),z['U'][:,::-1][c].round(3).tolist())
+    c=ta.find_nearest(Vector(T[i].mean(0)))[2];print('RAY uv',T[i].round(1).tolist(),U[i].round(3).tolist(),A[c].round(1).tolist(),z['U'][c].round(3).tolist())

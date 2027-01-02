@@ -5,7 +5,7 @@ def shell(n):
     L,i,v=P[n];T=[];M=[]
     for m,f in L:
         c,s=f[16],f[17];q=i[s:s+3*c].reshape(-1,3);assert len(q)==c,(n,m,c,len(q));T.append(q);M+=[m]*c
-    q=np.concatenate(T);return v[:,:3][q]*100,v[:,3:6][q],v[:,7:9][q],np.array(M)
+    q=np.concatenate(T);return v[:,:3][q]*[100,-100,100],v[:,3:6][q]*[1,-1,1],v[:,7:9][q],np.array(M)
 def L(n):
     j=json.load(open(f'raw/{n}.json'));return list(j['triangles']),np.array([t[1] for t in j['triangles'].values()],float),[j['materials'][t[0]][0] for t in j['triangles'].values()],np.array([t[2] for t in j['triangles'].values()],float)
 fn=lambda T:-np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0])
