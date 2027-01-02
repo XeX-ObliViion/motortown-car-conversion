@@ -1,4 +1,4 @@
-"""hide the 27 garage rows MW_SUPRA Kit 06-14 (no meshes exist); rows stay so saved cars keep loading"""
+"""hide the 47 garage rows of MW_SUPRA without a mesh: Kit 06-14 and 20 bonnets; rows stay so saved cars keep loading"""
 import sys,json,re,hashlib,shutil,subprocess;from pathlib import Path
 sys.path.insert(0,str(Path.home()/'mt-work/viper_1230/eng'));from ej import *
 REL='MotorTown/Content/ReservedRegistration/Slots/Slot26/DT_VehicleParts.uasset'
@@ -9,9 +9,8 @@ yes=next(F(r)['bIsHidden'] for r in T(json.load(open('p25.json',encoding='utf-8-
 d=json.load(open('p26.json',encoding='utf-8-sig'));print('hidden row',yes,'\nshown row ',F(T(d)[0])['bIsHidden'])
 fj(d,'rt/a.uasset');print('untouched round trip identical',[(Path('rt/a').with_suffix(s).read_bytes()==src.with_suffix(s).read_bytes()) for s in('.uasset','.uexp')])
 have={p.stem for p in Path('../files/MotorTown/Content/Cars/Models/MW_SUPRA').glob('*.uasset')}
-hit=[r for r in T(d) if re.fullmatch(r'MW_SUPRA_(FrontBumper|RearBumper|SideSkirt)_KIT(0[6-9]|1[0-4])',r['Name'])];assert len(hit)==27
-assert not any('Aero_'+r['Name'][9:] in have for r in hit)
-dead=[r['Name'] for r in T(d) if r['Name'].startswith('MW_SUPRA_') and 'Aero_'+r['Name'][9:] not in have and r not in hit];print('other Supra rows without a mesh',len(dead),dead)
+hit=[r for r in T(d) if r['Name'].startswith('MW_SUPRA_') and 'Aero_'+r['Name'][9:] not in have]
+kit=[r for r in hit if re.fullmatch(r'MW_SUPRA_(FrontBumper|RearBumper|SideSkirt)_KIT(0[6-9]|1[0-4])',r['Name'])];bon=[r for r in hit if r['Name'].startswith('MW_SUPRA_Bonnet_STYLE')];assert (len(kit),len(bon),len(hit))==(27,20,47)
 for r in hit:
     q=F(r)['bIsHidden'];assert q['Value'] is False;q['Value']=True
     if 'IsZero' in q:q['IsZero']=yes['IsZero']
