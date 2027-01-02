@@ -1100,3 +1100,4 @@ A cabin from another mod can carry its own painted door skins just under the sto
 - Fit every camera with points on BOTH sides of the car, tyre contact points and the wing. A side photo fitted on the near side only looked right there and put the far side 10 cm off. Cross-check by triangulating one point from three photos.
 - Check the silhouette too (wid.py: widest point per picture row, ours against the photo). Widths given at the wheel centre only let a flare stay full width to the lamps: give limits at several x positions.
 - Corner tables do not prove a shape: look at photo crop and model crop side by side at the same scale.
+- Every correction round can break good parts: compare the new version with the PREVIOUS one as well as with the photo, name accepted parts as frozen, and take broken parts back from the older version instead of rebuilding them. For a curve give 10 or more points; five points come back as straight pieces.
