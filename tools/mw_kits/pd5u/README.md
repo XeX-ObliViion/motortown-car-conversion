@@ -12,3 +12,4 @@ Lessons
 - `flag.py` names the body faces seen first on a kit but not on the approved car. `v2.py` moves what it found: the lining of the stock BUMPER panels and the stock rear wheel-well tops. Look for reversed copies of the old bumper parts too, not only of the panels that moved.
 - `eye.py` compares what can be seen outside from both seats, before and after.
 - For clean side previews leave out inward black lining that lies on the paint.
+- `lab.py` + `seal.py`: black cubes around the windows. `slit.py` / `slit2.py` `-- <Body.json> <1-4>`: new gaps after the change, and whether they look through the glass (normal) or beside it.

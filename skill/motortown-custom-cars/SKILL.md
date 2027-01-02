@@ -1074,3 +1074,6 @@ Scripts and steps: `tools/mw_kits/m3gtr/README.md`.
 ## PD5U police Corvette (kits from the finished C6)
 Scripts: `tools/mw_kits/pd5u/`. Compare kit parts with finished sister cars first; identical old parts mean the approved new parts can be reused with the other car's materials.
 Everything fitted to the stock bumpers and fenders (lining, wheel-well tops, strobes) must leave the Body with them. Cast rays one direction at a time over viewer-facing faces only.
+
+## Black cubes around the windows (PD5U, 2027-01-01)
+The seal ribbon overlaps the glass by 1 cm. `blender_shell_clamp.py --seal` can leave part of that overlap in the glass surface (depth 0) and the rest 0.6 cm behind it; the parts in the surface show as black cubes. Put the overlap at one depth (0.6 cm) behind the glass (`tools/mw_kits/pd5u/seal.py`). Do not delete the ribbon or pull it to the glass edge: that opens slits in the pillars. Check every MW car after the shell clamp. When only one mesh changes, swap only that mesh into the last approved pak: a full re-cook changes the bytes of every kit file.
