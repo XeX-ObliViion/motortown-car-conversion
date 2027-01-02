@@ -15,7 +15,7 @@ def hit(M,o,d):      # only faces that look at the viewer, so coincident linings
     w,t=C[key];h=t.ray_cast(Vector(o),d)
     return None if h[0] is None else (h[0],s[w[h[2]]])
 parts=[f'Aero_{a}_KIT0{k}' for a in('FrontBumper','RearBumper')+(('SideSkirt',) if k else ())];C='../c6_0101/'
-A=rd('b1/Body.json','B:')+rd('raw/Aero_Bonnet_KIT00.json','H:')+[x for n in parts for x in rd(f'b1/{n}.json','K:')]
+A=rd('v2/Body.json','B:')+rd('raw/Aero_Bonnet_KIT00.json','H:')+[x for n in parts for x in rd(f'v2/{n}.json','K:')]
 if k:R=rd(C+'in/Body.new.json','B:')+rd(C+'raw/Aero_Bonnet_KIT00.json','H:')+[x for n in parts for x in rd(C+f'in/{n}.new.json','K:')]
 else:R=rd('raw/Body.json','B:')+rd('raw/Aero_Bonnet_KIT00.json','H:')+[x for n in parts for x in rd(f'raw/{n}.json','K:')]
 A,R=tree(A),tree(R);bad=[];n=0

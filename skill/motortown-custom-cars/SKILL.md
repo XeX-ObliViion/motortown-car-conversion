@@ -1070,3 +1070,7 @@ Scripts and steps: `tools/mw_kits/m3gtr/README.md`.
 - Bright slits at door corners = flat-shaded door-gap strips. Copy the normals of the paint under those that lean more than 10 degrees (`shade.py`).
 - Blender: pass an absolute output folder, a relative one is resolved against the drive root.
 - **Only the user marks a car done.** "The kits look good" is feedback, not a sign-off. Keep the car open, and do not start the next one, until the user says it is done.
+
+## PD5U police Corvette (kits from the finished C6)
+Scripts: `tools/mw_kits/pd5u/`. Compare kit parts with finished sister cars first; identical old parts mean the approved new parts can be reused with the other car's materials.
+Everything fitted to the stock bumpers and fenders (lining, wheel-well tops, strobes) must leave the Body with them. Cast rays one direction at a time over viewer-facing faces only.
