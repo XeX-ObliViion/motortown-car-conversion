@@ -1079,3 +1079,7 @@ Everything fitted to the stock bumpers and fenders (lining, wheel-well tops, str
 The seal ribbon overlaps the glass by 1 cm. `blender_shell_clamp.py --seal` can leave part of that overlap in the glass surface (depth 0) and the rest 0.6 cm behind it; the parts in the surface show as black cubes. Put the overlap at one depth (0.6 cm) behind the glass (`tools/mw_kits/pd5u/seal.py`). Do not delete the ribbon or pull it to the glass edge: that opens slits in the pillars. Check every MW car after the shell clamp. When only one mesh changes, swap only that mesh into the last approved pak: a full re-cook changes the bytes of every kit file.
 - Also look at the seal beside the glass: along the PD5U hatch the clamp had lifted its outer edge above the paint (24 cm black strip and a fleck). Lower it behind the glass plane, then recompute the normals of every moved seal face.
 - Blender previews lie about two-sided ribbons: a ray that meets a hidden back face can skip the front face lying on it, so an even seal looks like separate blocks. Use `tools/mw_kits/pd5u/ids.py` (back faces removed first) before calling it a defect.
+
+### MW Supra, 2027-01-01: painted door skins of a borrowed cabin
+
+A cabin from another mod can carry its own painted door skins just under the stock doors. With a whole-shell kit they come through slimmer doors as black patches. `tools/mw_kits/supra/seen.py` finds the ones never seen from the seats or outside; drop only those. Black patches on a door are leftovers of the body, not holes in the kit.

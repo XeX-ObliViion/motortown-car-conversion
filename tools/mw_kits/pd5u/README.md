@@ -1,6 +1,6 @@
 # PD5U police Corvette (MW_COPSPORT): kits taken from the finished C6
 
-Code only. Status 2027-01-01: installed on the PC, user look pending, not signed off.
+Code only. Status 2027-01-01: COMPLETE, signed off by the user.
 
 1. `cmp.py`: are the kit parts the same faces as a car that is already done? Here all of Kits 1-4 equal the old C6 parts, so the approved C6 shells are reused with this car's own materials. Run this before building any sister car.
 2. `build.py`: the body loses exactly the faces the C6 body lost; the stock halves get them back, cut at x = -10.
