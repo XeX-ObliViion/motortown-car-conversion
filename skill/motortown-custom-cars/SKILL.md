@@ -1097,3 +1097,6 @@ A cabin from another mod can carry its own painted door skins just under the sto
 - Use two photos per feature; agreement of 2 to 4 cm is normal from 750 px photos. A flat homography is not enough on a curved bonnet.
 - Blender is right handed, the game is left handed: negate y for display or the picture is mirrored.
 - Count slats and slots on an enlarged crop before writing a spec.
+- Fit every camera with points on BOTH sides of the car, tyre contact points and the wing. A side photo fitted on the near side only looked right there and put the far side 10 cm off. Cross-check by triangulating one point from three photos.
+- Check the silhouette too (wid.py: widest point per picture row, ours against the photo). Widths given at the wheel centre only let a flare stay full width to the lamps: give limits at several x positions.
+- Corner tables do not prove a shape: look at photo crop and model crop side by side at the same scale.
