@@ -812,7 +812,7 @@ door panels, blank dials, blocky window outlines). All specs were rolled back to
 exterior fitment pass" above is withdrawn: fix only the exact spots the user reports, per car, render that view and the
 cluster, show the user, then build that car.
 
-- Steering wheel floating behind its column on Zino/Fortem/Magis/Cora bases = base SteeringOffsetX (cm, moves the wheel toward the driver). make_mt_assets strips it whenever extract.SteeringWheel is set; never compensate with socket_offset.
+- Steering wheel floating behind its column on Zino/Fortem/Magis/Cora bases = base SteeringOffsetX (cm, moves the wheel toward the driver). make_mt_assets strips it whenever extract.SteeringWheel is set; never compensate with socket_offset. Cars built before 2026-12-12 keep it until rebuilt (AC Supra/RX-7 on Magis, -15 cm, 2027-01-01): read SteeringOffsetX in the INSTALLED blueprint; setting the float to 0 is enough, no cook. If UAssetAPI leaves the class defaults raw, the value is found by comparing with a sister car on the same base.
 
 - Driver view check (2026-12-13, MW Elise/Fortem): the in-game first-person head is NOT at blueprint cockpit_camera; a fit to the user's screenshot put it ~9 cm lower (+4 cm back). Fix the view by moving DriverSeat_GEN_VARIABLE (z/x), and verify by blending a render against the user's shot. A screenshot with the wheel off to one side is usually the player looking sideways, not a lateral offset.
 
