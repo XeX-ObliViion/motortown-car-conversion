@@ -1091,6 +1091,7 @@ A cabin from another mod can carry its own painted door skins just under the sto
 - Both the vehicle row AND the dealer spot list parts: change both. tools/map_edit/spots.py edits a cooked map exactly (names, 12 bytes per added part, offsets) in a second, with a full read back; the UAssetAPI rewrite takes minutes. Bump the spot version so the showroom car refreshes.
 - Added part record in a spot: 00 05 <slot> 00 + FName (slot 2 engine, 7 turbo). Inline data resource offsets are relative to their own export: no fix needed.
 - An owned car keeps the boosted engine: fitting a turbo on that one doubles the boost. Swap engine and turbo in one visit.
+- **Idle:** when MaxTorque is divided by the turbo factor, multiply IdleThrottle by the same factor, or the engine stalls (MW Supra, 2027-01-01: at .0017 it died at idle even with the turbo fitted, because there is no boost at idle).
 
 ## Matching a body to real photos (2027-01-01, Evo GTR)
 - Never place vents, creases or wings by eye. tools/photo_match: c.py solves the camera of a photo from 8 to 12 points known on the model (lamp, glass and door corners) and reads any photo pixel as a position on the car; match.py renders the model through that camera; blend.py lays it over the photo. Every ghost edge is an error.
