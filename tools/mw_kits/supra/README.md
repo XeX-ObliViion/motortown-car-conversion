@@ -14,3 +14,4 @@ Lessons
 - REVERSED WINDING MEANS A MIRRORED CAR. The first build forgot y * -1 and "fixed" the winding instead: the car looked fine because it is nearly symmetric, but the exhaust changed sides and badge faces did not match. Before building, compare every installed bumper face with the source: about 96 percent must match, and all badges and lamps (0 unmatched).
 - Source material BADGING holds both emblems and side markers: take the slot from the matching installed face.
 - Grille, intercooler and carbon have their own materials; the first conversion drew them plain black.
+- `hide_dead_rows.py`: garage rows without a mesh get `bIsHidden` in the parts table. Never delete part or vehicle rows that a saved car may use: old saves then report errors at load.
