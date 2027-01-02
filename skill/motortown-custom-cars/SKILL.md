@@ -1110,6 +1110,16 @@ A cabin from another mod can carry its own painted door skins just under the sto
 - **Do not chase "normal off its face" on slivers (Evo GTR, 2027-01-02):** narrow edge triangles need their neighbours' normals, not their own face's; forcing them to the face gave jagged glints. Dark dashes on them in a Cycles picture are ray tracing below the surface; check the same spot in an EEVEE picture, which shades like the game. Repair: copy the normals of the last smooth version by position.
 
 ## Own-shape cars without ps_to_mt (Evo GTR, 2027-01-02)
+
+**Widebody on a stock car: rules from the rejected first body (tools/evogtr/build.py, build2.py)**
+- Start from the UNTOUCHED source panels, never from a reshaped copy. Widening with a wide smoothstep and then smoothing made doors, lamps and bumpers fat and round.
+- Push out with a height field y' = y + side*D(x,z) that is exactly 0 at door gaps, lamp edge and bonnet gap, straight between two creases. Normals by the exact rule n' ~ (nx - s*Dx*ny, ny, nz - s*Dz*ny); never recompute or smooth them over the panel.
+- A grafted flare is its OWN panel: a small step at the join line, rising to full width at the arch, with rim walls and the door gap cut through. Do not widen the quarter.
+- Prove it: map |y| of the new body minus the original over the side view; doors must read 0.0. Compare photo / old / original side by side first: the stock panel often already fits the photo.
+- Ducts need depth plus a shaped lip, pipes need a wall, a lip and a bore and must stick out. A flush tube does not show in the game.
+- Parts of type RearWing hang on the body's RearWing socket: store wing and chute meshes relative to it. look.py must mount them on the socket, otherwise a floating wing looks right in the editor.
+- After moving a panel, neighbouring groups on one surface need the same normals, or a vertical shading line appears.
+
 - Look at the imported car in the real editor before cooking: `tools/evogtr/look.py` (start the editor with `-ExecCmds="py <file>"`, NOT `-ExecutePythonScript`, which quits before any tick; call `capture_scene()` each tick; destroy the template level's builder Brush). It caught a car imported inside out, which every mesh check had passed.
 - Winding: when the triangles already run opposite to their normals in game space (normal = -cross(p1-p0, p2-p0)) and y is negated for the OBJ, write faces in NATURAL order `a a+1 a+2`. ps_to_mt reverses them; copying that line here turned the car inside out.
 - Atlases baked in Blender may use v = 0 at the image top: flip v, check by eye.

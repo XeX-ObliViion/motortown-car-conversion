@@ -7,7 +7,8 @@ for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors():
 def act(c,l=(0,0,0),r=(0,0,0)):return W.spawn_actor_from_class(c,U.Vector(*l),U.Rotator(roll=r[2],pitch=r[0],yaw=r[1]))
 def mesh(p,l=(0,0,0),r=(0,0,0),s=1):
     a=act(U.StaticMeshActor,l,r);c=a.static_mesh_component;c.set_static_mesh(U.load_asset(p));a.set_actor_scale3d(U.Vector(s,s,s));return c
-for n in('Body','SideMirror_L','SideMirror_R','Aero_Wing'):mesh(D+n)
+for n in('Body','SideMirror_L','SideMirror_R'):mesh(D+n)
+q=U.load_asset(D+'Body').find_socket('RearWing').relative_location;mesh(D+'Aero_Wing',(q.x,q.y,q.z));U.log_warning('[LOOK] wing socket %s'%q)      # exactly how the game mounts it
 mesh('/Game/Cars/Parts/SteeringWheels/AC_EVOGTR',(17,37.8,76),(-19,0,0))
 for n,x,y in(('R',131.5,80.35),('L',131.5,-80.35),('REAR_R',-131,79.55),('REAR_L',-131,-79.55)):
     c=mesh('/Game/Cars/Parts/Wheels/AC_EVOGTR_'+n,(x,y,29.3),(0,0,0),.6466);i=K  # rim paint default near black

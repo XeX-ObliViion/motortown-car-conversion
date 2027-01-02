@@ -22,7 +22,9 @@ def merge(pt,src,rows):
     names(pt,*src['NameMap'],CAR,*(r['Name'] for r in rows))
 FW=G/'fw/MotorTown/Content/DataAsset';(HERE/'fw').mkdir(exist_ok=True);u.HERE=HERE/'fw'
 for a_,b_ in(('Vehicles','Vehicles/Vehicles'),('VehicleParts','VehicleParts/VehicleParts')):read(FW/(b_+'.uasset'),HERE/'fw'/(a_+'.json'))
-u.check_framework()
+try:u.check_framework()
+except AssertionError as e:      # a rebuild: only this car's own installed pak may hold the slot
+    if e.args!=(('Slot29 already in use',['AC_EVOGTR_P.pak']),):raise
 s=u.load(H/'OneDrive/Documents/claude/ps2motortown/cars/ac_evogtr.json')
 st=HERE/'stage';shutil.rmtree(st,ignore_errors=True);pay=st/'payload';wk=st/'work';gen=st/'gen';wk.mkdir(parents=True)
 m.clone_blueprint(s,str(wk),str(pay))

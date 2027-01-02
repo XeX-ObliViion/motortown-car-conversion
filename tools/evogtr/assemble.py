@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 H=Path.home();R=H/'mt-work/evogtr_0101';B=H/'mt-work/build/AC_EVOGTR';CAR='AC_EVOGTR';K=.6466
 TX=H/'nfs-work/ac/evo8/textures';P2=H/'OneDrive/Documents/claude/ps2motortown/cars'
-z=np.load(R/'lead2l/meshes.npz');c=np.load(R/'lead3c/cabin.npz')
+z=np.load(R/'v2/meshes.npz');c=np.load(R/'lead3c/cabin.npz')
 S=json.load(open(R/'lead2l/sockets.json'));CS=json.load(open(R/'lead3c/cabin_sockets.json'))
 def get(d,n,off=(0,0,0)):
     sl=np.array([str(x) for x in d['slots']]);p=d[n+'_pos'].astype(float)+np.array(off,float)
@@ -26,6 +26,11 @@ for a,t in(('SigEvoF','F'),('SigEvoR','R')):
 s[s=='Bottom']='MatteBlack';body=(p,n,u,s)
 M={'Body':body,**mir,'SteeringWheel':get(c,'SteeringWheel'),'Aero_Wing':get(z,'Wing'),'Aero_Chute':get(z,'Parachute')}
 for n_ in('Aero_Wing','Aero_Chute'):M[n_][3][M[n_][3]=='Bottom']='MatteBlack'
+WS=[-200,0,99.4]      # top of the boot lid, like the Evo VIII
+# the game hangs RearWing parts on the body's RearWing socket: meshes are relative to it
+for x in S['Body']:
+    if x['name']=='RearWing':x['loc']=WS
+for n_ in('Aero_Wing','Aero_Chute'):M[n_]=(M[n_][0]-np.array(WS),)+M[n_][1:]
 # wheels: slot 0 = one fixed slot (all fixed parts, colour chart), slot 1 = the paintable rim
 FIX=['Tyre','MatteBlack','BrakeDisc','Polished','CentreCap','CaliperSilver']
 for a,b_,ax in(('Wheel_L','FL','F'),('Wheel_R','FR','F'),('Wheel_RL','RL','R'),('Wheel_RR','RR','R')):
